@@ -178,6 +178,72 @@ def test_a_slash_inside_a_caption_is_not_a_choice() -> None:
     assert blocks[1]["alternatives"] == 3
 
 
+def _block(template_id: str, p: int) -> dict:
+    row = next(row for row in templates() if row.id == template_id)
+    return next(block for block in row.document["blocks"] if block["p"] == p)
+
+
+def _variants(block: dict) -> list[int]:
+    """The part of the "a/b" choice each blank sits in: slashes before it, captions aside."""
+    text = layout_ir._PAREN_GROUPS.sub(lambda m: " " * len(m.group(0)), block["text"])
+    return [text[: slot["start"]].count("/") for slot in block["slots"]]
+
+
+def test_a_contract_term_is_a_choice_between_two_dated_variants() -> None:
+    """ "na czas nieoznaczony od dnia …/oznaczony od … do …" has two parts, too few
+    for `_alternatives`: the template says it is a choice and names each date by
+    the variant it belongs to."""
+    for template_id, p in (
+        ("umowa_zlecenia", 27),
+        ("umowa_uslug/umowa_o_swiadczenie_uslug_sprzatania", 43),
+    ):
+        block = _block(template_id, p)
+        assert block["alternatives"] == 2, template_id
+        assert _variants(block) == [0, 1, 1], template_id
+        assert [(slot["id"], slot["type"], slot["hint"]) for slot in block["slots"]] == [
+            ("data_poczatku_umowy_na_czas_nieoznaczony", "date",
+             "data początku umowy na czas nieoznaczony"),
+            ("data_poczatku_umowy_na_czas_oznaczony", "date", "data początku umowy na czas oznaczony"),
+            ("data_konca_umowy_na_czas_oznaczony", "date", "data końca umowy na czas oznaczony"),
+        ], template_id
+
+
+def test_a_term_written_in_one_variant_leaves_no_date_of_the_other_unfilled() -> None:
+    row = next(row for row in templates() if row.id == "umowa_zlecenia")
+    candidate = layout_ir.from_text(
+        "Umowa zostaje zawarta na czas nieoznaczony od dnia 1 lutego 2027 r."
+    )
+    result = layout_ir.evaluate(layout_ir.text_lines(row.document), candidate, layout=False)
+    assert {s["id"]: s["status"] for s in result["slots"] if s["p"] == 27} == {
+        "data_poczatku_umowy_na_czas_nieoznaczony": "choice",
+        "data_poczatku_umowy_na_czas_oznaczony": "choice",
+        "data_konca_umowy_na_czas_oznaczony": "choice",
+    }
+
+
+def test_umowa_zlecenia_pays_by_the_hour_unless_the_month_is_chosen() -> None:
+    block = _block("umowa_zlecenia", 33)
+    assert block["alternatives"] == 2
+    assert block["text"].endswith(
+        "złotych) za każdą przepracowaną godzinę przez Zleceniobiorcę/miesięcznie."
+    )
+    # the amount and its words, typed as every other template types them
+    assert [(slot["id"], slot["type"]) for slot in block["slots"]] == [
+        ("p33_1", "amount"),
+        ("p33_2", "amount"),
+    ]
+
+
+def test_umowa_zlecenia_names_each_task_line() -> None:
+    slots = [_block("umowa_zlecenia", p)["slots"][0] for p in (21, 22, 23)]
+    assert [(slot["id"], slot["type"], slot["hint"]) for slot in slots] == [
+        ("czynnosc_1", "content", "czynność 1"),
+        ("czynnosc_2", "content", "czynność 2"),
+        ("czynnosci_do_ktorych_wykonania_bedzie_zobowiazan", "content",
+         "czynności, do których wykonania będzie zobowiązany Zleceniobiorca"),
+    ]
+
+
 def test_a_soft_line_break_splits_a_block_for_plain_text_comparison() -> None:
     first, blank = "reprezentowanym przez: ………………", "………………"
     ir = layout_ir.from_text(first)

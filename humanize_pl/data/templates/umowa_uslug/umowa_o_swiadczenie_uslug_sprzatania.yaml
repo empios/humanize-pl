@@ -200,9 +200,10 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Niniejsza umowa zawarta jest na czas nieoznaczony od dnia ……………… / czas oznaczony od dnia …… do dnia ……… .
   slots:
-  - {id: p43_1, span: [58, 64], type: date, context: czas nieoznaczony od dnia ▢ czas oznaczony}
-  - {id: p43_2, span: [90, 92], type: date, context: czas oznaczony od dnia ▢ do dnia}
-  - {id: p43_3, span: [101, 104], type: date, context: od dnia do dnia ▢}
+  - {id: data_poczatku_umowy_na_czas_nieoznaczony, span: [58, 64], type: date, hint: data początku umowy na czas nieoznaczony}
+  - {id: data_poczatku_umowy_na_czas_oznaczony, span: [90, 92], type: date, hint: data początku umowy na czas oznaczony}
+  - {id: data_konca_umowy_na_czas_oznaczony, span: [101, 104], type: date, hint: data końca umowy na czas oznaczony}
+  alternatives: 2
 - {p: 44, role: spacer}
 - p: 45
   role: clause_heading

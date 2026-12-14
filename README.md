@@ -777,6 +777,16 @@ trafia do `humanize_pl/data/templates/<kategoria>/` z kluczem `label_pl`; pola
 z identyfikatorem `pNN_k` warto nazwać. Pliki DOCX, z których powstały
 dostarczone wzory, nie są częścią repozytorium.
 
+Blok, w którym wzór każe wybrać jeden z wariantów („na czas nieoznaczony od
+dnia …/oznaczony od … do …”), wskazuje je kluczem `choices`: zakres znaków
+`[początek, koniec]` każdego wariantu, co najmniej dwa, po kolei i bez
+nakładania się; żadne pole nie może przecinać granicy wariantu. Tekst między
+wariantami (np. „/”) je rozdziela i odpada razem z wariantem niewybranym.
+Pola wariantów mają w raporcie status „wybór”; pole poza wariantami (kwota
+obok „miesięcznie”) jest sprawdzane jak każde inne. Bez `choices` wybór
+„a / b / c” rozpoznaje heurystyka (`alternatives`), która tylko liczy
+warianty i nie mówi, który fragment można usunąć.
+
 
 ## Odpowiedź na pismo przychodzące
 

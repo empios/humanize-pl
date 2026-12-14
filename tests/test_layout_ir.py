@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from io import BytesIO
 
+import pytest
 from docx import Document
 
 from humanize_pl import layout_ir
@@ -183,23 +184,37 @@ def _block(template_id: str, p: int) -> dict:
     return next(block for block in row.document["blocks"] if block["p"] == p)
 
 
-def _variants(block: dict) -> list[int]:
-    """The part of the "a/b" choice each blank sits in: slashes before it, captions aside."""
-    text = layout_ir._PAREN_GROUPS.sub(lambda m: " " * len(m.group(0)), block["text"])
-    return [text[: slot["start"]].count("/") for slot in block["slots"]]
+def _variants(block: dict) -> list[str]:
+    return [block["text"][a:z] for a, z in block["choices"]]
+
+
+def _variant_of(block: dict) -> list[int | None]:
+    """The variant each blank sits in, None for a blank outside the choice."""
+    return [
+        next(
+            (k for k, (a, z) in enumerate(block["choices"]) if a <= s["start"] and s["end"] <= z),
+            None,
+        )
+        for s in block["slots"]
+    ]
 
 
 def test_a_contract_term_is_a_choice_between_two_dated_variants() -> None:
     """ "na czas nieoznaczony od dnia …/oznaczony od … do …" has two parts, too few
-    for `_alternatives`: the template says it is a choice and names each date by
+    for `_alternatives`: the template marks each variant and names each date by
     the variant it belongs to."""
-    for template_id, p in (
-        ("umowa_zlecenia", 27),
-        ("umowa_uslug/umowa_o_swiadczenie_uslug_sprzatania", 43),
+    for template_id, p, variants in (
+        ("umowa_zlecenia", 27, ["nieoznaczony od dnia ……..…..", "oznaczony od …….… do …………"]),
+        (
+            "umowa_uslug/umowa_o_swiadczenie_uslug_sprzatania",
+            43,
+            ["nieoznaczony od dnia ………………", "oznaczony od dnia …… do dnia ………"],
+        ),
     ):
         block = _block(template_id, p)
+        assert _variants(block) == variants, template_id
         assert block["alternatives"] == 2, template_id
-        assert _variants(block) == [0, 1, 1], template_id
+        assert _variant_of(block) == [0, 1, 1], template_id
         assert [(slot["id"], slot["type"], slot["hint"]) for slot in block["slots"]] == [
             ("data_poczatku_umowy_na_czas_nieoznaczony", "date",
              "data początku umowy na czas nieoznaczony"),
@@ -223,15 +238,96 @@ def test_a_term_written_in_one_variant_leaves_no_date_of_the_other_unfilled() ->
 
 def test_umowa_zlecenia_pays_by_the_hour_unless_the_month_is_chosen() -> None:
     block = _block("umowa_zlecenia", 33)
-    assert block["alternatives"] == 2
-    assert block["text"].endswith(
-        "złotych) za każdą przepracowaną godzinę przez Zleceniobiorcę/miesięcznie."
-    )
-    # the amount and its words, typed as every other template types them
+    assert _variants(block) == ["za każdą przepracowaną godzinę przez Zleceniobiorcę", "miesięcznie"]
+    assert block["text"].endswith("Zleceniobiorcę/miesięcznie.")
+    # the amount and its words, typed as every other template types them, lie outside the choice
     assert [(slot["id"], slot["type"]) for slot in block["slots"]] == [
         ("p33_1", "amount"),
         ("p33_2", "amount"),
     ]
+    assert _variant_of(block) == [None, None]
+
+
+def test_a_blank_outside_the_choice_is_read_like_any_other() -> None:
+    """Only the blanks of the variants are left to the choice: the wage beside
+    "miesięcznie" is filled or not, whichever unit the document took."""
+    row = next(row for row in templates() if row.id == "umowa_zlecenia")
+    block = _block("umowa_zlecenia", 33)
+    (a, _), (b, z) = block["choices"]
+    first, second = block["slots"]
+    text = block["text"]
+
+    def written(amount: str, variant: tuple[int, int]) -> str:
+        return (
+            text[: first["start"]] + amount + text[first["end"] : second["start"]]
+            + "trzy tysiące" + text[second["end"] : a] + text[variant[0] : variant[1]] + text[z:]
+        )
+
+    bp = layout_ir.text_lines(row.document)
+    for amount, variant, status in (
+        ("3000", (b, z), "filled"),
+        ("3000", (a, block["choices"][0][1]), "filled"),
+        ("……………", (b, z), "unfilled"),
+    ):
+        result = layout_ir.evaluate(bp, layout_ir.from_text(written(amount, variant)), layout=False)
+        assert {s["id"]: s["status"] for s in result["slots"] if s["p"] == 33} == {
+            "p33_1": status,
+            "p33_2": "filled",
+        }, (amount, variant)
+
+
+CHOICE = """\
+category: umowa_uslug
+default_size: 11
+page: {size: [11906, 16838], margins: {}}
+blocks:
+- p: 0
+  role: body
+  layout: {}
+  text: Płatne ……… zł za godzinę / ……… zł miesięcznie.
+  slots:
+  - {id: stawka, span: [7, 10], type: amount, hint: stawka godzinowa}
+  - {id: pensja, span: [27, 30], type: amount, hint: pensja}
+  choices: [[7, 24], [27, 45]]
+"""
+
+
+def test_choices_are_read_checked_and_written_back() -> None:
+    ir = layout_ir.from_yaml(CHOICE)
+    block = ir["blocks"][0]
+    assert _variants(block) == ["……… zł za godzinę", "……… zł miesięcznie"]
+    assert block["alternatives"] == 2
+    again = layout_ir.to_yaml(ir, template=None, category="umowa_uslug")
+    assert "  choices: [[7, 24], [27, 45]]\n" in again
+    assert "alternatives" not in again
+    assert layout_ir.from_yaml(again) == ir
+
+
+def test_a_choice_must_mark_two_ordered_variants_without_cutting_a_blank() -> None:
+    for spans in (
+        "[[7, 24]]",  # one variant is no choice
+        "[[7, 24], [27, 47]]",  # past the end of the text
+        "[[27, 45], [7, 24]]",  # out of order
+        "[[7, 28], [27, 45]]",  # overlapping
+        "[[8, 24], [27, 45]]",  # cuts the first blank
+        "[[7, 24], [24, 24]]",  # an empty variant
+    ):
+        with pytest.raises(ValueError, match="choices"):
+            layout_ir.from_yaml(CHOICE.replace("[[7, 24], [27, 45]]", spans))
+
+
+def test_a_choice_stays_with_the_line_it_sits_on() -> None:
+    ir = layout_ir.from_yaml(
+        CHOICE.replace("text: Płatne", "text: \"Wynagrodzenie\\nPłatne")
+        .replace("miesięcznie.", "miesięcznie.\"")
+        .replace("[7, 10]", "[21, 24]")
+        .replace("[27, 30]", "[41, 44]")
+        .replace("[[7, 24], [27, 45]]", "[[21, 38], [41, 59]]")
+    )
+    head, line = layout_ir.text_lines(ir)["blocks"]
+    assert head["choices"] == [] and head["alternatives"] == 0
+    assert _variants(line) == ["……… zł za godzinę", "……… zł miesięcznie"]
+    assert line["alternatives"] == 2
 
 
 def test_umowa_zlecenia_names_each_task_line() -> None:

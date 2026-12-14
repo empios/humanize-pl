@@ -166,7 +166,7 @@ document:
     - {id: data_konca_umowy_na_czas_oznaczony, span: [80, 84], type: date, hint: data końca umowy na czas oznaczony}
     inline_hints:
     - {span: [87, 98], text: data/daty}
-    alternatives: 2
+    choices: [[30, 58], [59, 84]]
   - p: 28
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 14, bold: true}]}
@@ -197,7 +197,7 @@ document:
     slots:
     - {id: p33_1, span: [118, 126], type: amount, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ złotych brutto}
     - {id: p33_2, span: [177, 189], type: amount, context: kwocie złotych brutto słownie ▢ złotych za}
-    alternatives: 2
+    choices: [[199, 250], [251, 262]]
   - p: 34
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 72, end: 94, italic: true}]}

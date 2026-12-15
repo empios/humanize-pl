@@ -395,6 +395,7 @@ class Block:
     condition: str | None = None
     alias: str | None = None
     alternatives: int = 0
+    choices: list = field(default_factory=list)  # [start, end] of each variant of a choice
     field_label: str | None = None
 
 
@@ -1255,9 +1256,12 @@ def to_yaml(
         if b["hint_for"] is not None:
             row["hint_for"] = b["hint_for"]
             row["hint_kind"] = b["hint_kind"]
-        for key in ("alias", "alternatives"):
-            if b[key]:
-                row[key] = b[key]
+        if b["alias"]:
+            row["alias"] = b["alias"]
+        if b["choices"]:
+            row["choices"] = _FlowList(_FlowList(span) for span in b["choices"])
+        elif b["alternatives"]:
+            row["alternatives"] = b["alternatives"]
         if b["optional"]:
             row["optional"] = True
             row["condition"] = b["condition"]
@@ -1300,6 +1304,7 @@ def from_data(data: dict[str, Any]) -> dict[str, Any]:
                     )
                 )
             )
+        choices = _choices(row, body, slots)
         block = Block(
             p=row["p"],
             role=row["role"],
@@ -1327,7 +1332,8 @@ def from_data(data: dict[str, Any]) -> dict[str, Any]:
             optional=row.get("optional", False),
             condition=row.get("condition"),
             alias=row.get("alias"),
-            alternatives=row.get("alternatives", 0),
+            alternatives=len(choices) or row.get("alternatives", 0),
+            choices=choices,
         )
         blocks.append(asdict(block))
     return {
@@ -1338,6 +1344,34 @@ def from_data(data: dict[str, Any]) -> dict[str, Any]:
         "page": data.get("page", {}),
         "blocks": blocks,
     }
+
+
+def _choices(row: dict[str, Any], body: str, slots: list[dict]) -> list[list[int]]:
+    """The variants a block offers (`choices`: the [start, end] of each), checked.
+
+    Text between two variants separates them ("/") and goes with the one not
+    chosen; a blank belongs to one variant or to none."""
+    spans = row.get("choices") or []
+    if not spans:
+        return []
+    where = f"Blok p{row['p']}: `choices`"
+    if len(spans) < 2:
+        raise ValueError(f"{where} musi wskazywać co najmniej dwa warianty.")
+    last = 0
+    for span in spans:
+        if not (
+            isinstance(span, list) and len(span) == 2 and all(type(v) is int for v in span)
+        ):
+            raise ValueError(f"{where}: wariant to para [początek, koniec].")
+        if not last <= span[0] < span[1] <= len(body):
+            raise ValueError(
+                f"{where}: warianty muszą leżeć w tekście, po kolei i bez nakładania się."
+            )
+        last = span[1]
+    for slot in slots:
+        if any(slot["start"] < edge < slot["end"] for span in spans for edge in span):
+            raise ValueError(f"{where}: granica wariantu przecina pole {slot['id']}.")
+    return [list(span) for span in spans]
 
 
 # ------------------------------------------------------------------- fill ---
@@ -1448,11 +1482,19 @@ def text_lines(ir: dict[str, Any]) -> dict[str, Any]:
                         for h in b["inline_hints"]
                         if offset <= h["start"] and h["end"] <= end
                     ],
-                    "alternatives": _alternatives(line),
+                    **_line_choices(b["choices"], line, offset, end),
                 }
             )
             offset = end + 1
     return {**ir, "blocks": blocks}
+
+
+def _line_choices(choices: list, line: str, offset: int, end: int) -> dict[str, Any]:
+    """A choice stays with the line that holds all its variants."""
+    kept = [[a - offset, z - offset] for a, z in choices if offset <= a and z <= end]
+    if len(kept) == len(choices) and kept:
+        return {"choices": kept, "alternatives": len(kept)}
+    return {"choices": [], "alternatives": _alternatives(line)}
 
 
 def fixed_words(ir: dict[str, Any]) -> list[str]:
@@ -1481,10 +1523,28 @@ def _expected(b: dict[str, Any]) -> tuple[list[str], int]:
     text = static_text(b)
     toks = tokens(text)
     need = len(toks)
-    if b["alternatives"]:
+    if b["choices"]:
+        region = len(tokens(_static_part(b, b["choices"][0][0], b["choices"][-1][1])))
+        need = len(toks) - region + max(len(tokens(_static_part(b, a, z))) for a, z in b["choices"])
+    elif b["alternatives"]:
         segs = [len(tokens(part)) for part in re.split(r"\s*/\s*", text)]
         need = len(toks) - (sum(segs) - max(segs))
     return toks, max(need, 1)
+
+
+def _static_part(b: dict[str, Any], start: int, end: int) -> str:
+    """`static_text` of the stretch [start, end) of block b."""
+    spans = sorted(
+        [(s["start"], s["end"]) for s in b["slots"]]
+        + [(h["start"], h["end"]) for h in b["inline_hints"]]
+    )
+    out, last = [], start
+    for a, z in spans:
+        if a >= last and z <= end:
+            out.append(b["text"][last:a])
+            last = z
+    out.append(b["text"][last:end])
+    return "".join(out)
 
 
 def _sim(b: dict[str, Any], c: dict[str, Any], *, strict: bool = False) -> float:
@@ -1522,27 +1582,42 @@ def _sim(b: dict[str, Any], c: dict[str, Any], *, strict: bool = False) -> float
 
 def _template_regex(b: dict[str, Any]) -> tuple[str, dict[str, dict]]:
     """Regex that a filled copy of blueprint block b must satisfy: its static words
-    in order, slots as wildcards, inline hints optional."""
+    in order, slots as wildcards, inline hints optional. A choice is met by its
+    whole text or by any one variant; the blanks inside it are not read."""
     text = b["text"]
     marks = sorted(
         [(s["start"], s["end"], s) for s in b["slots"]]
         + [(h["start"], h["end"], None) for h in b["inline_hints"]]
     )
-    pattern, last, names = "", b["body_start"], {}
-    for k, (a, z, slot) in enumerate(marks):
-        if a < last:  # lies inside the list marker
-            continue
-        pattern += _static_words(text[last:a])
-        pattern += r"\s*"
-        if slot is None:
-            pattern += r"(?:\([^()]*\)|\[[^\[\]]*\])?\s*"
-        else:
-            pattern += f"(?P<g{k}>.*?)"
-            names[f"g{k}"] = slot
-        last = z
-    if text[last:].strip():
-        pattern += _static_words(text[last:])
+    names: dict[str, dict] = {}
+
+    def part(start: int, end: int, read: bool) -> tuple[str, int]:
+        pattern, last = "", start
+        for k, (a, z, slot) in enumerate(marks):
+            if a < last or z > end:  # inside the list marker, or outside this part
+                continue
+            pattern += _static_words(text[last:a])
+            pattern += r"\s*"
+            if slot is None:
+                pattern += r"(?:\([^()]*\)|\[[^\[\]]*\])?\s*"
+            elif read:
+                pattern += f"(?P<g{k}>.*?)"
+                names[f"g{k}"] = slot
+            else:
+                pattern += ".*?"
+            last = z
+        return pattern + _static_words(text[last:end]), last
+
+    if b["choices"]:
+        first, end = b["choices"][0][0], b["choices"][-1][1]
+        variants = [(first, end), *b["choices"]]
+        pattern = part(b["body_start"], first, True)[0] + r"\s*(?:"
+        pattern += "|".join(part(a, z, False)[0] for a, z in variants) + r")\s*"
+        tail, last = part(end, len(text), True)
+        pattern += tail
     else:
+        pattern, last = part(b["body_start"], len(text), True)
+    if not text[last:].strip():
         # nothing static after the last slot (inline hints aside): it owns the rest
         pattern += r"\s*$"
     return pattern, names
@@ -1678,13 +1753,19 @@ def evaluate(bp: dict[str, Any], cand: dict[str, Any], *, layout: bool = True) -
             rep["matched"] += 1
             c = C[matched[i]]
             got_words += sims[i, matched[i]] * len(_expected(b)[0])
-            if b["slots"] and b["alternatives"]:
+            if b["slots"] and b["alternatives"] and not b["choices"]:
                 for slot in b["slots"]:
                     rep["slots"].append(
                         {"id": slot["id"], "type": slot["type"], "status": "choice", "value": None, "p": b["p"]}
                     )
             elif b["slots"]:
-                for slot, status, value in _slot_values(b, c["text"][c["body_start"] :]):
+                # a blank inside a variant is left to the choice; the rest are read
+                read = {
+                    slot["start"]: (status, value)
+                    for slot, status, value in _slot_values(b, c["text"][c["body_start"] :])
+                }
+                for slot in b["slots"]:
+                    status, value = read.get(slot["start"], ("choice", None))
                     rep["slots"].append(
                         {"id": slot["id"], "type": slot["type"], "status": status, "value": value, "p": b["p"]}
                     )

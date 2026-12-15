@@ -325,6 +325,15 @@ _ALIAS = re.compile(
     r"(?:(?:dalej(?:\s+jako)?|w\s+(?:dalszej\s+)?(?:treści|części)\s+\w+)\s+)?"
     r"(?:łącznie\s+)?[„\"]?(?P<alias>[A-ZĄĆĘŁŃÓŚŹŻ][\wąćęłńóśźż]+(?:\s+(?:nr\s+)?(?:\d+|[A-Z])\b)?)"
 )
+# A bracket naming a term the document goes on to use: "(zwanego dalej „Przedmiot
+# najmu”)", "(dalej jako Przedsiębiorstwo)", "(dalej: „Umowa”)", "(zwanych dalej
+# łącznie Stronami)", "(określany dalej jako Wykonawca)". It is the text's own.
+_TERM_DEFINITION = _regex.compile(
+    r"\b(?i:zwan|określan|nazywan)\w*\s+(?:łącznie\s+)?"
+    r"(?:dalej|w\s+dalszej\s+(?:treści|części))\b"
+    r"|\b(?i:zwan|nazywan)\w*\s+(?:łącznie\s+)?[„\"]?\p{Lu}"
+    r"|\b(?i:dalej)\s*(?:łącznie\s+)?(?:jako\b|zwan|określan|:|[„\"]|\p{Lu})"
+)
 # The noun only: "(podpis Najemcy)" marks a signature, "data podpisania" a date.
 _SIGNATURE_WORD = r"\bpodpis(?:u|y|ie|em|ów|ami|ach|om)?\b"
 _SIGNATURE = re.compile(_SIGNATURE_WORD, re.IGNORECASE)
@@ -683,11 +692,12 @@ _CONNECTORS = {"a", "oraz", "i", "pomiędzy", "pomiedzy"}
 
 def _captions(text: str) -> list[tuple[int, int, str]]:
     """(start, end, inner text) of each caption. A square bracket asking for input
-    ("[wpisz …]") is a blank, not a caption."""
+    ("[wpisz …]") is a blank, not a caption, and a bracket defining a term is the
+    sentence's own: a filled document drops its captions, but must keep the term."""
     return [
         (m.start(), m.end(), (m.group(1) or m.group(2)).strip())
         for m in _PAREN_GROUPS.finditer(text)
-        if not _PLACEHOLDER.fullmatch(m.group(0))
+        if not _PLACEHOLDER.fullmatch(m.group(0)) and not _TERM_DEFINITION.search(m.group(0))
     ]
 
 
@@ -698,7 +708,7 @@ def _hint_groups(text: str) -> list[str] | None:
     if not stripped.startswith(("(", "[")):
         return None
     if stripped[0] == "(" and ")" not in stripped and _INSTRUCTION.search(stripped):
-        return [stripped[1:].strip()]
+        return None if _TERM_DEFINITION.search(stripped) else [stripped[1:].strip()]
     groups = _captions(stripped)
     rest = stripped
     for start, end, _inner in reversed(groups):

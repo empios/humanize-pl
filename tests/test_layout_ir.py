@@ -223,6 +223,62 @@ def test_check_reads_a_blank_with_the_text_after_it() -> None:
     assert layout_ir.check(source, layout_ir.extract(source)) == []
 
 
+def test_a_term_defined_in_brackets_is_the_documents_own_text() -> None:
+    """A filled document drops captions: a bracket defining a term the contract
+    goes on to use ("(zwanego dalej „Przedmiot najmu”)") is no caption and no
+    hint, and its blank is named as if the bracket were not there."""
+    forms = [
+        "zwany dalej Najemcą", "zwana dalej „Umową”", "zwane dalej Lokalem",
+        "zwanego dalej „Przedmiot najmu”", "zwanej dalej Nieruchomością",
+        "zwanym dalej Wynajmującym", "zwanymi dalej Stronami", "zwanych dalej łącznie Stronami",
+        "zwanym w dalszej części umowy Zleceniodawcą", "dalej jako Przedsiębiorstwo",
+        "dalej jako k.p.", "dalej: „Umowa”", "dalej „Umowa”", "określany dalej jako Wykonawca",
+    ]
+    lines = layout_ir.from_text("\n".join(f"Strona ……………… ({form})." for form in forms))["blocks"]
+    assert [b["inline_hints"] for b in lines] == [[]] * len(forms)
+    ir = extracted(
+        "Lokal położony przy ul. ……………… (zwanego dalej „Przedmiot najmu”).",
+        "Sprzedaż przedsiębiorstwa o nazwie ……………… (dalej jako Przedsiębiorstwo).",
+        "………………………………",
+        "(zwanym dalej „Wynajmującym”)",
+        "………………………………",
+        "(zwanych dalej łącznie Stronami)",
+        "Powyższy wniosek motywuję tym, że ………………",
+        "(dalej należy szczegółowo opisać powód.",
+    )
+    blocks = ir["blocks"]
+    assert [(s["id"], s["hint"]) for b in blocks[:2] for s in b["slots"]] == [
+        ("p0_1", None),
+        ("p1_1", None),
+    ]
+    assert written(blocks[0]) == "Lokal położony przy ul. {{p0_1}} (zwanego dalej „Przedmiot najmu”)."
+    assert [b["role"] for b in blocks[2:]] == [
+        "blank_line", "party_alias", "blank_line", "party_alias", "body", "hint",
+    ]
+    assert [s["hint"] for b in blocks[2:] for s in b["slots"]] == [
+        None, None, "dalej należy szczegółowo opisać powód.",
+    ]
+
+
+def test_no_template_drops_a_term_it_defines() -> None:
+    """No shipped template keeps a term definition as a caption or a hint, nor
+    names a blank after one."""
+    for row in templates():
+        for b in row.document["blocks"]:
+            where = f"{row.id} p{b['p']}"
+            notes = [h["text"] for h in b["inline_hints"]]
+            if b["role"] == "hint":
+                notes.append(b["text"])
+            notes += [s["hint"] for s in b["slots"] if s["hint"]]
+            assert not any(layout_ir._TERM_DEFINITION.search(note) for note in notes), where
+            defined = {
+                layout_ir.slug(m.group(1) or m.group(2))
+                for m in layout_ir._PAREN_GROUPS.finditer(b["text"])
+                if layout_ir._TERM_DEFINITION.search(m.group(0))
+            }
+            assert not {re.sub(r"_\d+$", "", s["id"]) for s in b["slots"]} & defined, where
+
+
 def test_shipped_templates_mark_the_blanks_and_captions_the_rules_find() -> None:
     """The YAML of a template is what extraction would write: a rule that
     changes the blanks or captions it finds changes every template it touches."""

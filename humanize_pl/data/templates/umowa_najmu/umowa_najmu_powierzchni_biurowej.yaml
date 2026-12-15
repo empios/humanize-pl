@@ -82,9 +82,7 @@ blocks:
   text: Wynajmujący oświadcza, że posiada prawo dysponowania lokalem biurowym położonym w ………… przy ul. …………………… (zwanego dalej „Przedmiot najmu”).
   slots:
   - {id: p19_1, span: [82, 86], type: place, context: lokalem biurowym położonym w ▢ przy ul.}
-  - {id: zwanego_dalej_przedmiot_najmu, span: [96, 104], type: address, hint: zwanego dalej „Przedmiot najmu”}
-  inline_hints:
-  - {span: [105, 138], text: zwanego dalej „Przedmiot najmu”}
+  - {id: p19_2, span: [96, 104], type: address, context: położonym w przy ul. ▢}
   alias: Przedmiot
 - {p: 20, role: spacer}
 - p: 21

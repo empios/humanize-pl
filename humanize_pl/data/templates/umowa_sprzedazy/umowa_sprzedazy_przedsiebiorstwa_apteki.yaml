@@ -100,9 +100,7 @@ blocks:
   text: Przedmiotem Umowy jest sprzedaż przedsiębiorstwa prowadzonego w ramach jednoosobowej działalności gospodarczej Sprzedawcy o nazwie …………….
     (dalej jako Przedsiębiorstwo).
   slots:
-  - {id: dalej_jako_przedsiebiorstwo, span: [131, 137], type: text, hint: dalej jako Przedsiębiorstwo}
-  inline_hints:
-  - {span: [138, 167], text: dalej jako Przedsiębiorstwo}
+  - {id: p22_1, span: [131, 137], type: text, context: gospodarczej Sprzedawcy o nazwie ▢}
 - p: 23
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

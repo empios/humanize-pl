@@ -97,9 +97,7 @@ blocks:
   text: 'Przedmiotem Umowy jest sprzedaż przedsiębiorstwa prowadzonego w ramach jednoosobowej działalności gospodarczej (indywidualnej praktyki
     lekarskiej) pod firmą ………………………. (dalej jako Przedsiębiorstwo).  '
   slots:
-  - {id: dalej_jako_przedsiebiorstwo, span: [157, 167], type: company, hint: dalej jako Przedsiębiorstwo}
-  inline_hints:
-  - {span: [168, 197], text: dalej jako Przedsiębiorstwo}
+  - {id: p21_1, span: [157, 167], type: company, context: działalności gospodarczej pod firmą ▢}
 - p: 22
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

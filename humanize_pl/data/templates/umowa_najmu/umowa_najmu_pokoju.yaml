@@ -141,7 +141,7 @@ blocks:
     oraz urządzenia, takie jak …………………… . '
   slots:
   - {id: p29_1, span: [135, 139], type: text, context: lokalu kuchnia łazienka przedpokój ▢ oraz urządzenia}
-  - {id: p29_2, span: [168, 176], type: text, context: oraz urządzenia takie jak ▢}
+  - {id: p29_2, span: [168, 177], type: text, context: oraz urządzenia takie jak ▢}
 - p: 30
   role: clause_heading
   layout: {align: center, size: 12.0, bold: true, marker: {text: § 3, kind: paragraph, src: manual, level: 0}}

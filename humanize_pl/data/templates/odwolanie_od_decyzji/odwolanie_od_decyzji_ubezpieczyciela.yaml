@@ -10,9 +10,10 @@ blocks:
   text: …………………………… (miejscowość), dnia …………… 2025 r. (data)
   slots:
   - {id: miejscowosc, span: [0, 11], type: place, hint: miejscowość}
-  - {id: p0_2, span: [32, 37], type: date, context: dnia ▢ 2025 r.}
+  - {id: data, span: [32, 37], type: date, hint: data}
   inline_hints:
   - {span: [12, 25], text: miejscowość}
+  - {span: [46, 52], text: data}
 - {p: 1, role: spacer}
 - p: 2
   role: blank_line

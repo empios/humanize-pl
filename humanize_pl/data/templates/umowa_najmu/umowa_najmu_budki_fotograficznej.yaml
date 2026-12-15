@@ -105,7 +105,7 @@ blocks:
     niniejszej umowy / w dniu …………………….. .
   slots:
   - {id: p26_1, span: [90, 101], type: text, context: później niż w ciągu ▢ dni kalendarzowych}
-  - {id: p26_2, span: [164, 174], type: date, context: niniejszej umowy w dniu ▢}
+  - {id: p26_2, span: [164, 175], type: date, context: niniejszej umowy w dniu ▢}
 - p: 27
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 34, end: 41, bold: true}]}
@@ -165,7 +165,7 @@ blocks:
   - {id: p37_2, span: [76, 84], type: date, context: miesięcy tj. od dnia ▢ do dnia}
   - {id: p37_3, span: [93, 101], type: date, context: od dnia do dnia ▢ od godziny}
   - {id: p37_4, span: [115, 121], type: text, context: do dnia od godziny ▢ do godziny}
-  - {id: p37_5, span: [132, 140], type: text, context: od godziny do godziny ▢}
+  - {id: p37_5, span: [132, 141], type: text, context: od godziny do godziny ▢}
   alternatives: 5
 - p: 38
   role: item

@@ -91,7 +91,7 @@ blocks:
   text: Przedmiotem niniejszej umowy jest reprezentacja Zleceniodawcy przez Kancelarię w sprawie ………………………………………………………………………………………………………………………………………………
     .
   slots:
-  - {id: p22_1, span: [89, 143], type: text, context: przez Kancelarię w sprawie ▢}
+  - {id: p22_1, span: [89, 144], type: text, context: przez Kancelarię w sprawie ▢}
 - {p: 23, role: spacer}
 - p: 24
   role: clause_heading

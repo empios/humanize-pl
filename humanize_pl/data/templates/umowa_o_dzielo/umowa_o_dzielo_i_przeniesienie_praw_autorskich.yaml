@@ -119,7 +119,9 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 95, end: 116, italic: true}]}
   text: Ostateczny termin odbioru dzieła strony ustaliły na dzień ................................. r. (data odbioru dzieła).
   slots:
-  - {id: p23_1, span: [58, 91], type: date, context: strony ustaliły na dzień ▢ r.}
+  - {id: data_odbioru_dziela, span: [58, 91], type: date, hint: data odbioru dzieła}
+  inline_hints:
+  - {span: [95, 116], text: data odbioru dzieła}
 - p: 24
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 43, end: 179, italic: true}]}
@@ -152,8 +154,10 @@ blocks:
   text: 'Wykonawcy przysługuje wynagrodzenie za wykonanie dzieła w wysokości...................... zł (wysokość wynagrodzenia) (słownie: ...................................................................
     złotych). '
   slots:
-  - {id: p30_1, span: [67, 89], type: amount, context: wykonanie dzieła w wysokości ▢ zł}
+  - {id: wysokosc_wynagrodzenia, span: [67, 89], type: amount, hint: wysokość wynagrodzenia}
   - {id: p30_2, span: [128, 195], type: amount, context: w wysokości zł słownie ▢ złotych}
+  inline_hints:
+  - {span: [93, 117], text: wysokość wynagrodzenia}
 - p: 31
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 167, end: 194, italic: true},
@@ -176,6 +180,7 @@ blocks:
   - {id: adres_e_mail, span: [106, 113], type: address, hint: adres e-mail}
   inline_hints:
   - {span: [114, 128], text: adres e-mail}
+  - {span: [143, 154], text: ilość dni}
 - p: 33
   role: clause_heading
   layout: {align: center, size: 12.0, bold: true, marker: {text: § 4, kind: paragraph, src: manual, level: 0}}
@@ -274,12 +279,13 @@ blocks:
     do dnia ………………………… (termin płatności) Wykonawcy nr ..................................................... (numer rachunku bankowego) prowadzony
     w banku ..................................... (nazwa banku).'
   slots:
-  - {id: p56_1, span: [207, 217], type: amount, context: jednorazowe wynagrodzenie w wysokości ▢ zł płatne}
+  - {id: wysokosc_wynagrodzenia_2, span: [207, 217], type: amount, hint: wysokość wynagrodzenia}
   - {id: p56_2, span: [256, 260], type: amount, context: w wysokości zł słownie ▢ złotych płatne}
   - {id: termin_platnosci, span: [285, 295], type: date, hint: termin płatności}
   - {id: numer_rachunku_bankowego_2, span: [328, 381], type: text, hint: numer rachunku bankowego}
   - {id: nazwa_banku_2, span: [428, 465], type: text, hint: nazwa banku}
   inline_hints:
+  - {span: [221, 245], text: wysokość wynagrodzenia}
   - {span: [296, 314], text: termin płatności}
   - {span: [382, 408], text: numer rachunku bankowego}
   - {span: [466, 479], text: nazwa banku}
@@ -300,8 +306,10 @@ blocks:
   text: 'W przypadku niewywiązania się Wykonawcy z niniejszej umowy, w szczególności niedochowania terminu, o którym mowa w § 2 ust. 1, Wykonawca
     zobowiązany będzie do zapłacenia kary umownej w wysokości ……………… zł (wysokość kary) (słownie: ……………………………………………… złotych) za każdy dzień opóźnienia.'
   slots:
-  - {id: p61_1, span: [195, 201], type: amount, context: kary umownej w wysokości ▢ zł za}
+  - {id: wysokosc_kary, span: [195, 201], type: amount, hint: wysokość kary}
   - {id: p61_2, span: [231, 249], type: amount, context: w wysokości zł słownie ▢ złotych za}
+  inline_hints:
+  - {span: [205, 220], text: wysokość kary}
 - p: 62
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

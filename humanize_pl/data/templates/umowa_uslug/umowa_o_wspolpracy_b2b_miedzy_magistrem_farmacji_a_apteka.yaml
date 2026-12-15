@@ -140,7 +140,7 @@ blocks:
     w …………………… .
   slots:
   - {id: p30_1, span: [128, 134], type: address, context: Apteki usytuowanym przy ul. ▢ w}
-  - {id: p30_2, span: [137, 145], type: place, context: usytuowanym przy ul. w ▢}
+  - {id: p30_2, span: [137, 146], type: place, context: usytuowanym przy ul. w ▢}
 - {p: 31, role: spacer}
 - {p: 32, role: spacer}
 - p: 33
@@ -236,7 +236,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 6), kind: decimal, src: auto, level: 0}}
   text: ………………………………… .
   slots:
-  - {id: p51_1, span: [0, 13], type: text, context: ▢}
+  - {id: p51_1, span: [0, 14], type: text, context: ▢}
 - {p: 52, role: spacer}
 - p: 53
   role: clause_heading
@@ -276,7 +276,7 @@ blocks:
   slots:
   - {id: p59_1, span: [68, 78], type: date, context: w życie w dniu ▢ na czas}
   - {id: p59_2, span: [117, 125], type: date, context: tj. w okresie od ▢ do}
-  - {id: nalezy_wskazac_terminy_dotyczace_umowy_od_kiedy, span: [129, 136], type: date, hint: 'należy wskazać terminy dotyczące umowy – od kiedy
+  - {id: nalezy_wskazac_terminy_dotyczace_umowy_od_kiedy, span: [129, 137], type: date, hint: 'należy wskazać terminy dotyczące umowy – od kiedy
       ma obowiązywać, na jaki czas'}
   inline_hints:
   - {span: [139, 219], text: 'należy wskazać terminy dotyczące umowy – od kiedy ma obowiązywać, na jaki czas'}
@@ -353,7 +353,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 86, end: 97, bold: true}]}
   text: Płatność wynagrodzenia, o którym mowa w § 6 ust. 3 nastąpi przelewem na konto bankowe Usługodawcy o numerze …………………………………………………………… .
   slots:
-  - {id: p73_1, span: [108, 131], type: text, context: bankowe Usługodawcy o numerze ▢}
+  - {id: p73_1, span: [108, 132], type: text, context: bankowe Usługodawcy o numerze ▢}
 - p: 74
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 76, end: 88, bold: true}]}

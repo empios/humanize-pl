@@ -123,11 +123,12 @@ document:
       sądu wieczystoksięgowego).
     slots:
     - {id: adres_polozenia_lokalu, span: [87, 97], type: address, hint: adres położenia lokalu}
-    - {id: p16_2, span: [137, 140], type: text, context: położonego w o powierzchni ▢ m2 objętego}
+    - {id: powierzchnia_lokalu, span: [137, 140], type: text, hint: powierzchnia lokalu}
     - {id: nr_ksiegi_wieczystej, span: [195, 198], type: text, hint: nr księgi wieczystej}
     - {id: miejscowosc_sadu_wieczystoksiegowego, span: [254, 261], type: place, hint: miejscowość sądu wieczystoksięgowego}
     inline_hints:
     - {span: [98, 122], text: adres położenia lokalu}
+    - {span: [144, 165], text: powierzchnia lokalu}
     - {span: [199, 221], text: nr księgi wieczystej}
     - {span: [262, 300], text: miejscowość sądu wieczystoksięgowego}
   - p: 17

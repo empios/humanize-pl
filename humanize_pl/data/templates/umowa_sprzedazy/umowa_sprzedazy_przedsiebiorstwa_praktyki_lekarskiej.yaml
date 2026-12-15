@@ -198,7 +198,7 @@ blocks:
     .
   slots:
   - {id: p43_1, span: [106, 116], type: text, context: Sprzedawcy prowadzony w banku ▢ o numerze}
-  - {id: p43_2, span: [127, 141], type: text, context: w banku o numerze ▢}
+  - {id: p43_2, span: [127, 142], type: text, context: w banku o numerze ▢}
 - p: 44
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

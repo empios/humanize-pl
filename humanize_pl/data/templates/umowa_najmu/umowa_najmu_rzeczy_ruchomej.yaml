@@ -365,7 +365,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………… .
   slots:
-  - {id: p76_1, span: [0, 27], type: text, context: ▢}
+  - {id: p76_1, span: [0, 28], type: text, context: ▢}
 - p: 77
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 11, bold: true}]}

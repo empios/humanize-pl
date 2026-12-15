@@ -231,7 +231,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Płatność wynagrodzenia, o którym mowa w § 3 pkt 2 nastąpi przelewem na konto bankowe Zleceniobiorcy o nr …………………………………………………………….. .
   slots:
-  - {id: p51_1, span: [105, 130], type: text, context: bankowe Zleceniobiorcy o nr ▢}
+  - {id: p51_1, span: [105, 131], type: text, context: bankowe Zleceniobiorcy o nr ▢}
 - p: 52
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -253,7 +253,7 @@ blocks:
   slots:
   - {id: p56_1, span: [129, 136], type: amount, context: rzecz Zleceniodawcy w wysokości ▢ złotych przelewem}
   - {id: p56_2, span: [146, 170], type: amount, context: Zleceniodawcy w wysokości słownie ▢ złotych przelewem}
-  - {id: p56_3, span: [226, 256], type: text, context: bankowe Zleceniodawcy o nr ▢}
+  - {id: p56_3, span: [226, 257], type: text, context: bankowe Zleceniodawcy o nr ▢}
 - p: 57
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -267,7 +267,7 @@ blocks:
   slots:
   - {id: p58_1, span: [129, 136], type: amount, context: rzecz Zleceniodawcy w wysokości ▢ złotych przelewem}
   - {id: p58_2, span: [146, 170], type: amount, context: Zleceniodawcy w wysokości słownie ▢ złotych przelewem}
-  - {id: p58_3, span: [226, 260], type: text, context: bankowe Zleceniodawcy o nr ▢}
+  - {id: p58_3, span: [226, 261], type: text, context: bankowe Zleceniodawcy o nr ▢}
 - {p: 59, role: spacer}
 - p: 60
   role: clause_heading

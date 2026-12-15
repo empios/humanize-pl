@@ -508,7 +508,7 @@ document:
       .
     slots:
     - {id: p97_1, span: [51, 83], type: date, context: strony ustaliły na dzień ▢ a wykonania}
-    - {id: p97_2, span: [106, 153], type: date, context: a wykonania na dzień ▢}
+    - {id: p97_2, span: [106, 154], type: date, context: a wykonania na dzień ▢}
   - p: 98
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}

@@ -134,7 +134,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 8, end: 17, bold: true}]}
   text: Wydanie Kupującej nieruchomości, o której mowa w § 1 ust. 1 niniejszej umowy, nastąpi w dniu …………….. .
   slots:
-  - {id: p29_1, span: [93, 100], type: date, context: umowy nastąpi w dniu ▢}
+  - {id: p29_1, span: [93, 101], type: date, context: umowy nastąpi w dniu ▢}
 - {p: 30, role: spacer}
 - {p: 31, role: spacer}
 - p: 32
@@ -220,7 +220,7 @@ blocks:
   text: 'Wszelkie spory, których nie da się rozstrzygnąć w drodze wzajemnych negocjacji będą rozpatrywane przez sąd powszechny właściwy ze względu
     na miejsce zamieszkania …………………………………. . '
   slots:
-  - {id: p51_1, span: [162, 176], type: address, context: względu na miejsce zamieszkania ▢}
+  - {id: p51_1, span: [162, 177], type: address, context: względu na miejsce zamieszkania ▢}
 - {p: 52, role: spacer}
 - {p: 53, role: spacer}
 - p: 54

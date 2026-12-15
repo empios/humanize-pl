@@ -170,7 +170,7 @@ blocks:
   text: Niniejsza umowa zawarta zostaje na czas określony od dnia .................. do dnia ................. .
   slots:
   - {id: p39_1, span: [58, 76], type: date, context: czas określony od dnia ▢ do dnia}
-  - {id: p39_2, span: [85, 102], type: date, context: od dnia do dnia ▢}
+  - {id: p39_2, span: [85, 103], type: date, context: od dnia do dnia ▢}
 - p: 40
   role: item
   layout: {align: justify, indent: {left: 714, hanging: 357}, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -407,7 +407,7 @@ blocks:
   text: udostępniania Wynajmującemu lokalu do wglądu, przy czym Wynajmujący może dokonać wglądu jedynie w obecności Najemcy. Strony zgodnie postanawiają,
     że przeglądy będą się odbywać okresowo, nie częściej niż .............. .
   slots:
-  - {id: p89_1, span: [203, 217], type: text, context: okresowo nie częściej niż ▢}
+  - {id: p89_1, span: [203, 218], type: text, context: okresowo nie częściej niż ▢}
 - p: 90
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 10), kind: decimal, src: auto, level: 0}}

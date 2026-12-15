@@ -117,7 +117,7 @@ blocks:
   slots:
   - {id: okreslenie_podmiotu_leczniczego, span: [85, 105], type: text, hint: określenie podmiotu leczniczego}
   - {id: p23_2, span: [149, 158], type: address, context: umowy jest przy ul. ▢ w}
-  - {id: miejscowosc_3, span: [161, 175], type: place, hint: miejscowość}
+  - {id: miejscowosc_3, span: [161, 176], type: place, hint: miejscowość}
   inline_hints:
   - {span: [106, 139], text: określenie podmiotu leczniczego}
   - {span: [178, 191], text: miejscowość}
@@ -241,7 +241,7 @@ blocks:
     .
   slots:
   - {id: p47_1, span: [92, 101], type: text, context: Usługodawcy prowadzone przez bank ▢ o numerze}
-  - {id: p47_2, span: [121, 142], type: text, context: bank o numerze rachunku ▢}
+  - {id: p47_2, span: [121, 143], type: text, context: bank o numerze rachunku ▢}
 - p: 48
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 72, end: 84, bold: true}]}
@@ -259,7 +259,7 @@ blocks:
   slots:
   - {id: p51_1, span: [65, 76], type: date, context: w życie w dniu ▢ na czas}
   - {id: p51_2, span: [114, 122], type: date, context: tj. w okresie od ▢ do}
-  - {id: p51_3, span: [126, 135], type: date, context: w okresie od do ▢}
+  - {id: p51_3, span: [126, 136], type: date, context: w okresie od do ▢}
 - p: 52
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 13, end: 26, bold: true}]}

@@ -131,7 +131,7 @@ document:
     text: Przyjęte do wykonania prace Wykonawca zobowiązuje się wykonać w okresie od dnia ............ do dnia ................. .
     slots:
     - {id: p19_1, span: [80, 92], type: date, context: w okresie od dnia ▢ do dnia}
-    - {id: p19_2, span: [101, 118], type: date, context: od dnia do dnia ▢}
+    - {id: p19_2, span: [101, 119], type: date, context: od dnia do dnia ▢}
   - p: 20
     role: clause_heading
     layout: {align: center, size: 12.0, bold: true, marker: {text: § 3, kind: paragraph, src: manual, level: 0}}

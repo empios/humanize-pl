@@ -152,19 +152,19 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………………………………………………………… .
   slots:
-  - {id: p37_1, span: [0, 46], type: text, context: ▢}
+  - {id: p37_1, span: [0, 47], type: text, context: ▢}
 - p: 38
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………………………………………………………… .
   slots:
-  - {id: p38_1, span: [0, 46], type: text, context: ▢}
+  - {id: p38_1, span: [0, 47], type: text, context: ▢}
 - p: 39
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………………………………………………………… .
   slots:
-  - {id: w_tym_postanowieniu_nalezy_okreslic_pola_eksploa, span: [0, 46], type: text, hint: 'w tym postanowieniu należy określić pola eksploatacji
+  - {id: w_tym_postanowieniu_nalezy_okreslic_pola_eksploa, span: [0, 47], type: text, hint: 'w tym postanowieniu należy określić pola eksploatacji
       utworu, do których upoważnia umowa, Licencjobiorca nie będzie mógł korzystać z utworu na polach eksploatacji niewymienionych w umowie. Możliwe
       jest wskazanie np. tylko jednego pola eksploatacji, jak publikacja utworu na stronie internetowej lub określenie różnych pół eksploatacji'}
   optional: true
@@ -228,7 +228,7 @@ blocks:
     bankowy Licencjodawcy o numerze: …………………… .'
   slots:
   - {id: p53_1, span: [79, 83], type: text, context: przelewem bankowym w terminie ▢ dni od}
-  - {id: p53_2, span: [166, 174], type: text, context: bankowy Licencjodawcy o numerze ▢}
+  - {id: p53_2, span: [166, 175], type: text, context: bankowy Licencjodawcy o numerze ▢}
 - {p: 54, role: spacer}
 - p: 55
   role: clause_heading

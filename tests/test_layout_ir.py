@@ -9,18 +9,40 @@ from humanize_pl import layout_ir
 from humanize_pl.blueprint import TEMPLATE_DIR, templates
 
 
-def extracted(*paragraphs: str) -> dict:
-    """A DOCX holding these paragraphs, read the way `extract` reads a template."""
+def docx(*paragraphs: str) -> bytes:
     doc = Document()
     for text in paragraphs:
         doc.add_paragraph(text)
     out = BytesIO()
     doc.save(out)
-    return layout_ir.extract(out.getvalue())
+    return out.getvalue()
+
+
+def extracted(*paragraphs: str) -> dict:
+    """A DOCX holding these paragraphs, read the way `extract` reads a template."""
+    return layout_ir.extract(docx(*paragraphs))
 
 
 def slot_types(ir: dict) -> list[list[str]]:
     return [[s["type"] for s in b["slots"]] for b in ir["blocks"] if b["slots"]]
+
+
+def written(block: dict) -> str:
+    """The block as a filled document writes it: a marker in each blank, and no
+    caption that names one, nor the spaces before it."""
+    text = block["text"]
+    cuts = [(s["start"], s["end"], "{{" + s["id"] + "}}") for s in block["slots"]]
+    for caption in block["inline_hints"]:
+        for s in block["slots"]:
+            if layout_ir.caption_follows(caption, (s["start"], s["end"]), text):
+                start = caption["start"]
+                while start > s["end"] and text[start - 1] in " \t\xa0":
+                    start -= 1
+                cuts.append((start, caption["end"], ""))
+                break
+    for start, end, value in sorted(cuts, reverse=True):
+        text = text[:start] + value + text[end:]
+    return text
 
 
 def test_a_bare_paragraph_marker_is_a_clause_heading() -> None:
@@ -136,6 +158,86 @@ def test_short_dots_a_postal_code_and_a_spaced_account_number_are_blanks() -> No
     assert blanks("nr: .. .... .... .... [numer rachunku]") == [".. .... .... ...."]
 
 
+def test_a_caption_names_its_blank_across_the_unit_or_year_written_after_it() -> None:
+    """A caption after "złotych brutto" or "2026 r." still names the blank before
+    them, so it leaves the filled text with the blank. Brackets holding a field
+    of their own, or following words of the sentence, stay the document's, and
+    a square one before a blank names that blank."""
+    ir = extracted(
+        "Zapłaci wynagrodzenie w kwocie ……………... złotych brutto (wysokość wynagrodzenia) "
+        "(słownie: ……………… złotych) za godzinę.",
+        "Toruń, dnia ……………… 2026 r. (data)",
+        "Wynagrodzenie w wysokości odpowiadającej……….. godzinom świadczenia usług "
+        "(według wynagrodzenia z § 6 ust. 1 umowy).",
+        "Płatne na rachunek ……………… lub do rąk Sprzedawcy (pośrednika).",
+        "Zawarta w dniu ……………… r. w [miejscowość] ………………",
+    )
+    wage, dated, hours, cash, place = [b for b in ir["blocks"] if b["slots"]]
+    assert [s["hint"] for s in place["slots"]] == [None, "miejscowość"]
+    assert [h["text"] for h in wage["inline_hints"]] == ["wysokość wynagrodzenia"]
+    assert [(s["id"], s["type"], s["hint"]) for s in wage["slots"]] == [
+        ("wysokosc_wynagrodzenia", "amount", "wysokość wynagrodzenia"),
+        ("p0_2", "amount", None),
+    ]
+    assert [(s["id"], s["type"], s["hint"]) for s in dated["slots"]] == [("data", "date", "data")]
+    for block in (hours, cash):
+        assert block["inline_hints"] == [], block["text"]
+        assert block["slots"][0]["hint"] is None, block["text"]
+    assert written(wage) == (
+        "Zapłaci wynagrodzenie w kwocie {{wysokosc_wynagrodzenia}} złotych brutto "
+        "(słownie: {{p0_2}} złotych) za godzinę."
+    )
+    assert written(dated) == "Toruń, dnia {{data}} 2026 r."
+
+
+def test_dots_left_after_a_blank_are_its_own_and_the_sentence_keeps_one_period() -> None:
+    """ "do ………… . (data/daty)." was filled "do 31 lipca 2027 r. ..": the dot after
+    the blank is the blank's, the period after the caption the sentence's. A dot
+    that ends the sentence, captions aside, is its period: the space before it
+    goes with the blank, so the value meets the period."""
+
+    def blanks(text: str) -> list[str]:
+        return [text[a:z] for a, z, _kind in layout_ir._find_blanks(text)]
+
+    assert blanks("od ……… do ………… . (data/daty).") == ["………", "………… ."]
+    assert blanks("płatny do dnia ………… . na rachunek ……………") == ["………… .", "……………"]
+    assert blanks("obowiązuje do dnia ……… . Strony ustalają, że") == ["……… "]
+    assert blanks("w okresie do ……… . (należy wskazać terminy) ") == ["……… "]
+    assert blanks("zawarta do dnia ……… .") == ["……… "]
+    # spaced columns of dots are two blanks, not one with leftovers
+    assert blanks("……………………          ..") == ["……………………"]
+    term = layout_ir.from_text("Umowa zawarta na czas od ……… do ………… . (data/daty).")["blocks"][0]
+    for k, slot in enumerate(term["slots"]):
+        slot["id"] = f"data_{k + 1}"
+    assert written(term) == "Umowa zawarta na czas od {{data_1}} do {{data_2}}."
+    end = layout_ir.from_text("Obowiązuje do dnia ……… .")["blocks"][0]
+    end["slots"][0]["id"] = "data"
+    assert written(end) == "Obowiązuje do dnia {{data}}."
+
+
+def test_check_reads_a_blank_with_the_text_after_it() -> None:
+    """ "……… ." gives the blank the space before the period; read alone, without
+    the period, the blank looked cut short of its dots."""
+    source = docx("Umowa obowiązuje do dnia ……… .", "Płatne do dnia ………… . na rachunek ……………")
+    assert layout_ir.check(source, layout_ir.extract(source)) == []
+
+
+def test_shipped_templates_mark_the_blanks_and_captions_the_rules_find() -> None:
+    """The YAML of a template is what extraction would write: a rule that
+    changes the blanks or captions it finds changes every template it touches."""
+    for row in templates():
+        for b in row.document["blocks"]:
+            if b["role"] in ("hint", "spacer", "pagebreak"):
+                continue
+            where = f"{row.id} p{b['p']}"
+            found = layout_ir._find_blanks(b["text"])
+            assert [(s["start"], s["end"]) for s in b["slots"]] == [(a, z) for a, z, _k in found], where
+            fresh = layout_ir.Block(p=b["p"], role="body", text=b["text"])
+            layout_ir.classify([fresh])
+            if fresh.role != "hint":
+                assert b["inline_hints"] == fresh.inline_hints, where
+
+
 def test_a_caption_broken_over_paragraphs_names_the_dots_above_it() -> None:
     blocks = layout_ir.from_text(
         "………………\n"
@@ -204,11 +306,11 @@ def test_a_contract_term_is_a_choice_between_two_dated_variants() -> None:
     for `_alternatives`: the template marks each variant and names each date by
     the variant it belongs to."""
     for template_id, p, variants in (
-        ("umowa_zlecenia", 27, ["nieoznaczony od dnia ……..…..", "oznaczony od …….… do …………"]),
+        ("umowa_zlecenia", 27, ["nieoznaczony od dnia ……..…..", "oznaczony od …….… do ………… ."]),
         (
             "umowa_uslug/umowa_o_swiadczenie_uslug_sprzatania",
             43,
-            ["nieoznaczony od dnia ………………", "oznaczony od dnia …… do dnia ………"],
+            ["nieoznaczony od dnia ………………", "oznaczony od dnia …… do dnia ……… "],
         ),
     ):
         block = _block(template_id, p)
@@ -242,7 +344,7 @@ def test_umowa_zlecenia_pays_by_the_hour_unless_the_month_is_chosen() -> None:
     assert block["text"].endswith("Zleceniobiorcę/miesięcznie.")
     # the amount and its words, typed as every other template types them, lie outside the choice
     assert [(slot["id"], slot["type"]) for slot in block["slots"]] == [
-        ("p33_1", "amount"),
+        ("wysokosc_wynagrodzenia", "amount"),
         ("p33_2", "amount"),
     ]
     assert _variant_of(block) == [None, None]
@@ -271,7 +373,7 @@ def test_a_blank_outside_the_choice_is_read_like_any_other() -> None:
     ):
         result = layout_ir.evaluate(bp, layout_ir.from_text(written(amount, variant)), layout=False)
         assert {s["id"]: s["status"] for s in result["slots"] if s["p"] == 33} == {
-            "p33_1": status,
+            "wysokosc_wynagrodzenia": status,
             "p33_2": "filled",
         }, (amount, variant)
 

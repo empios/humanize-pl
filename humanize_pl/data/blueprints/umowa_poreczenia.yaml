@@ -176,7 +176,7 @@ document:
     - {id: p38_1, span: [60, 93], type: place, context: umowy najmu zawartej w ▢ dnia której}
     - {id: p38_2, span: [99, 122], type: date, context: najmu zawartej w dnia ▢ której przedmiotem}
     - {id: p38_3, span: [180, 213], type: text, context: znajdujący się przy ulicy ▢ w}
-    - {id: p38_4, span: [216, 246], type: place, context: się przy ulicy w ▢}
+    - {id: p38_4, span: [216, 247], type: place, context: się przy ulicy w ▢}
   - p: 39
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 42, end: 54, bold: true}]}
@@ -201,7 +201,7 @@ document:
     text: Poręczenie jest terminowe i obowiązuje od dnia zawarcia niniejszej umowy do dnia ……………….. . Strony zgodnie ustalają, że Poręczyciel odpowiada
       jedynie za dług, który powstał w powyższym terminie.
     slots:
-    - {id: p45_1, span: [81, 89], type: date, context: niniejszej umowy do dnia ▢ Strony zgodnie}
+    - {id: p45_1, span: [81, 90], type: date, context: niniejszej umowy do dnia ▢ Strony zgodnie}
   - p: 46
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 11, bold: true}]}
@@ -254,7 +254,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
     text: Wszelkie spory wynikające z niniejszej umowy będą rozpatrywane przez sąd .................. .
     slots:
-    - {id: p60_1, span: [73, 91], type: text, context: będą rozpatrywane przez sąd ▢}
+    - {id: p60_1, span: [73, 92], type: text, context: będą rozpatrywane przez sąd ▢}
   - p: 61
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

@@ -155,7 +155,7 @@ document:
     text: Strony ustalają, iż wszelkie koszty związane z zawarciem i wykonaniem niniejszej umowy obciążą ..........................................................
       .
     slots:
-    - {id: oznaczenie_strony_ktora_poniesie_koszty, span: [95, 153], type: text, hint: 'oznaczenie strony, która poniesie koszty'}
+    - {id: oznaczenie_strony_ktora_poniesie_koszty, span: [95, 154], type: text, hint: 'oznaczenie strony, która poniesie koszty'}
   - p: 32
     role: hint
     layout: {align: justify, size: 10.0}

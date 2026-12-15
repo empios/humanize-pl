@@ -155,7 +155,9 @@ blocks:
     od dnia jej udzielenia. W przypadku cofnięcia Zgody przez Udostępniającego postanawia się, że skutek wypowiedzenia nastąpi na koniec kolejnego
     roku kalendarzowego, w którym wypowiedzenie Zgody w formie pisemnej zostało prawidłowo doręczone Korzystającemu.
   slots:
-  - {id: p35_1, span: [87, 90], type: text, context: zostanie cofnięta przed upływem ▢ lat od}
+  - {id: nalezy_wskazac_stosowny_okres_np_5_lat, span: [87, 90], type: text, hint: należy wskazać stosowny okres np. 5 lat}
+  inline_hints:
+  - {span: [95, 136], text: należy wskazać stosowny okres np. 5 lat}
 - {p: 36, role: spacer}
 - p: 37
   role: clause_heading

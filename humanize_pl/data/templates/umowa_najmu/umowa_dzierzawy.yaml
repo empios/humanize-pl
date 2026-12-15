@@ -73,7 +73,7 @@ blocks:
   slots:
   - {id: p13_1, span: [4, 14], type: text, context: gm. ▢ o pow.}
   - {id: p13_2, span: [22, 28], type: text, context: gm. o pow. ▢ ha działki}
-  - {id: p13_3, span: [56, 67], type: text, context: ha działki ewidencyjne nr ▢}
+  - {id: p13_3, span: [56, 68], type: text, context: ha działki ewidencyjne nr ▢}
 - p: 14
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -125,7 +125,7 @@ blocks:
     bankowy……………………………………….
   slots:
   - {id: p23_1, span: [70, 95], type: amount, context: opłacał czynsz w wysokości ▢ płatny do}
-  - {id: p23_2, span: [111, 123], type: date, context: wysokości płatny do dnia ▢ na rachunek}
+  - {id: p23_2, span: [111, 125], type: date, context: wysokości płatny do dnia ▢ na rachunek}
   - {id: p23_3, span: [145, 161], type: text, context: dnia na rachunek bankowy ▢}
 - p: 24
   role: item

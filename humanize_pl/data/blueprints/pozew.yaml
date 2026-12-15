@@ -65,9 +65,10 @@ document:
     text: ………………… (miejscowość), dnia ……………… 2026 r. (data)
     slots:
     - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość}
-    - {id: p0_2, span: [28, 34], type: date, context: dnia ▢ 2026 r.}
+    - {id: data, span: [28, 34], type: date, hint: data}
     inline_hints:
     - {span: [8, 21], text: miejscowość}
+    - {span: [43, 49], text: data}
   - {p: 1, role: spacer}
   - {p: 2, role: spacer}
   - p: 3

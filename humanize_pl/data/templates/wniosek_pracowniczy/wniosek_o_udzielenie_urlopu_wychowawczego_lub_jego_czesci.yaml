@@ -94,12 +94,12 @@ blocks:
   - {id: data_urodzenia, span: [107, 115], type: date, hint: data urodzenia, label: W celu zapewnienia osobistej opieki nad moim dzieckiem}
   - {id: ilosc, span: [277, 290], type: text, hint: ilość, label: W celu zapewnienia osobistej opieki nad moim dzieckiem}
   - {id: w_celu_zapewnienia_osobistej_opieki_nad_moim_dzi, span: [356, 365], type: date, label: W celu zapewnienia osobistej opieki nad moim dzieckiem}
-  - {id: w_celu_zapewnienia_osobistej_opieki_nad_moim_dzi_2, span: [377, 388], type: date, label: W celu zapewnienia osobistej opieki nad moim
-      dzieckiem}
+  - {id: okres_urlopu, span: [377, 388], type: date, hint: okres urlopu, label: W celu zapewnienia osobistej opieki nad moim dzieckiem}
   inline_hints:
   - {span: [70, 95], text: imię i nazwisko dziecka}
   - {span: [116, 132], text: data urodzenia}
   - {span: [291, 298], text: ilość}
+  - {span: [392, 406], text: okres urlopu}
   alternatives: 3
 - {p: 19, role: spacer}
 - p: 20

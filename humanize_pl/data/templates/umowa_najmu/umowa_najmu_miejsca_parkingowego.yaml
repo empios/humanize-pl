@@ -219,7 +219,7 @@ blocks:
   text: '[opcjonalnie] Strony zgodnie ustalają, że drobne nakłady na przedmiot najmu obciążają Najemcę. Do drobnych nakładów Strony zaliczają
     w szczególności ……………………………………. .'
   slots:
-  - {id: p46_1, span: [149, 164], type: text, context: Strony zaliczają w szczególności ▢}
+  - {id: p46_1, span: [149, 165], type: text, context: Strony zaliczają w szczególności ▢}
 - {p: 47, role: spacer}
 - p: 48
   role: clause_heading

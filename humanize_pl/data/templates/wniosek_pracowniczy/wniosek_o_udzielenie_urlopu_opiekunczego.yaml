@@ -90,9 +90,10 @@ blocks:
   slots:
   - {id: ilosc, span: [147, 160], type: text, hint: ilość}
   - {id: p17_2, span: [181, 190], type: date, context: wymiarze dni od dnia ▢ r. do}
-  - {id: p17_3, span: [202, 213], type: date, context: dnia r. do dnia ▢ r. w}
+  - {id: okres_urlopu, span: [202, 213], type: date, hint: okres urlopu}
   inline_hints:
   - {span: [161, 168], text: ilość}
+  - {span: [217, 231], text: okres urlopu}
 - p: 18
   role: item
   layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}

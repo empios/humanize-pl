@@ -109,7 +109,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
   text: ……………………………………… .
   slots:
-  - {id: p28_1, span: [0, 15], type: text, context: ▢}
+  - {id: p28_1, span: [0, 16], type: text, context: ▢}
 - {p: 29, role: spacer}
 - p: 30
   role: clause_heading

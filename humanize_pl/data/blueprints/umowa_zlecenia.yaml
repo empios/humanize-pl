@@ -52,14 +52,14 @@ document:
   - {p: 2, role: spacer}
   - p: 3
     role: body
-    layout: {align: justify, size: 10.0, spans: [{start: 27, end: 33, italic: true}, {start: 49, end: 62, italic: true}]}
-    text: 'Zawarta w dniu …………………………… (data)  w …………………………… (miejscowość), '
+    layout: {align: justify, size: 10.0, spans: [{start: 27, end: 33, italic: true}, {start: 48, end: 61, italic: true}]}
+    text: 'Zawarta w dniu …………………………… (data) w …………………………… (miejscowość), '
     slots:
     - {id: data, span: [15, 26], type: date, hint: data}
-    - {id: miejscowosc, span: [37, 48], type: place, hint: miejscowość}
+    - {id: miejscowosc, span: [36, 47], type: place, hint: miejscowość}
     inline_hints:
     - {span: [27, 33], text: data}
-    - {span: [49, 62], text: miejscowość}
+    - {span: [48, 61], text: miejscowość}
   - {p: 4, role: spacer}
   - p: 5
     role: party_connector
@@ -163,10 +163,10 @@ document:
     slots:
     - {id: data_poczatku_umowy_na_czas_nieoznaczony, span: [51, 58], type: date, hint: data początku umowy na czas nieoznaczony}
     - {id: data_poczatku_umowy_na_czas_oznaczony, span: [72, 76], type: date, hint: data początku umowy na czas oznaczony}
-    - {id: data_konca_umowy_na_czas_oznaczony, span: [80, 84], type: date, hint: data końca umowy na czas oznaczony}
+    - {id: data_konca_umowy_na_czas_oznaczony, span: [80, 86], type: date, hint: data końca umowy na czas oznaczony}
     inline_hints:
     - {span: [87, 98], text: data/daty}
-    choices: [[30, 58], [59, 84]]
+    choices: [[30, 58], [59, 86]]
   - p: 28
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 14, bold: true}]}
@@ -195,8 +195,10 @@ document:
     text: 'Zleceniodawca zobowiązuje się za wykonanie czynności wskazanych w § 1, zapłacić Zleceniobiorcy wynagrodzenie w kwocie ……………... złotych
       brutto (wysokość wynagrodzenia) (słownie: ……………………………… złotych) za każdą przepracowaną godzinę przez Zleceniobiorcę/miesięcznie.'
     slots:
-    - {id: p33_1, span: [118, 126], type: amount, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ złotych brutto}
+    - {id: wysokosc_wynagrodzenia, span: [118, 126], type: amount, hint: wysokość wynagrodzenia}
     - {id: p33_2, span: [177, 189], type: amount, context: kwocie złotych brutto słownie ▢ złotych za}
+    inline_hints:
+    - {span: [142, 166], text: wysokość wynagrodzenia}
     choices: [[199, 250], [251, 262]]
   - p: 34
     role: item

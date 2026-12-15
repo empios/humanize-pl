@@ -148,13 +148,13 @@ blocks:
   text: Niniejsza umowa zawarta zostaje na czas określony od dnia ............... do dnia .................. .
   slots:
   - {id: p27_1, span: [58, 73], type: date, context: czas określony od dnia ▢ do dnia}
-  - {id: p27_2, span: [82, 100], type: date, context: od dnia do dnia ▢}
+  - {id: p27_2, span: [82, 101], type: date, context: od dnia do dnia ▢}
 - p: 28
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Wydanie lokalu Najemcy nastąpi w dniu ................... .
   slots:
-  - {id: p28_1, span: [38, 57], type: date, context: Najemcy nastąpi w dniu ▢}
+  - {id: p28_1, span: [38, 58], type: date, context: Najemcy nastąpi w dniu ▢}
 - {p: 29, role: spacer}
 - p: 30
   role: clause_heading

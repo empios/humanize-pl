@@ -31,13 +31,13 @@ blocks:
 - p: 6
   role: body
   layout: {align: justify, size: 10.0}
-  text: 'z dniem …………………….  roku odwołuję udzielone Panu/Pani ……………………………………., posługującemu/ej się numerem PESEL: ………………………………………… pełnomocnictwo
+  text: 'z dniem ……………………. roku odwołuję udzielone Panu/Pani ……………………………………., posługującemu/ej się numerem PESEL: ………………………………………… pełnomocnictwo
     udzielone dnia ………………………………….. roku. '
   slots:
   - {id: p6_1, span: [8, 17], type: text, context: z dniem ▢ roku odwołuję}
-  - {id: p6_2, span: [53, 68], type: text, context: odwołuję udzielone Panu Pani ▢ posługującemu ej}
-  - {id: p6_3, span: [106, 122], type: pesel, context: ej się numerem PESEL ▢ pełnomocnictwo udzielone}
-  - {id: p6_4, span: [153, 168], type: date, context: PESEL pełnomocnictwo udzielone dnia ▢ roku.}
+  - {id: p6_2, span: [52, 67], type: text, context: odwołuję udzielone Panu Pani ▢ posługującemu ej}
+  - {id: p6_3, span: [105, 121], type: pesel, context: ej się numerem PESEL ▢ pełnomocnictwo udzielone}
+  - {id: p6_4, span: [152, 167], type: date, context: PESEL pełnomocnictwo udzielone dnia ▢ roku.}
   alternatives: 3
 - {p: 7, role: spacer}
 - p: 8

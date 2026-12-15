@@ -471,11 +471,11 @@ document:
   - p: 91
     role: item
     layout: {align: justify, size: 10.0, marker: {text: b., kind: lowerLetter, src: auto, level: 1}}
-    text: 'ze strony Wykonawcy: …………  (adres mailowy: ……. , tel. ………….).'
+    text: 'ze strony Wykonawcy: ………… (adres mailowy: ……. , tel. ………….).'
     slots:
     - {id: ze_strony_wykonawcy, span: [21, 25], type: text, label: ze strony Wykonawcy}
-    - {id: ze_strony_wykonawcy_2, span: [43, 46], type: text, label: ze strony Wykonawcy}
-    - {id: ze_strony_wykonawcy_3, span: [54, 59], type: text, label: ze strony Wykonawcy}
+    - {id: ze_strony_wykonawcy_2, span: [42, 45], type: text, label: ze strony Wykonawcy}
+    - {id: ze_strony_wykonawcy_3, span: [53, 58], type: text, label: ze strony Wykonawcy}
   - p: 92
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -508,7 +508,7 @@ document:
       .
     slots:
     - {id: p97_1, span: [51, 83], type: date, context: strony ustaliły na dzień ▢ a wykonania}
-    - {id: p97_2, span: [106, 153], type: date, context: a wykonania na dzień ▢}
+    - {id: p97_2, span: [106, 154], type: date, context: a wykonania na dzień ▢}
   - p: 98
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}

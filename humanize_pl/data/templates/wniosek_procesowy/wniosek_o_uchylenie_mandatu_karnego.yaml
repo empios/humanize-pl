@@ -64,7 +64,7 @@ blocks:
   - {id: p11_1, span: [160, 168], type: text, context: o serii i numerze ▢ nałożonego na}
   - {id: p11_2, span: [195, 208], type: date, context: na mnie w dniu ▢ za wykroczenie}
   - {id: p11_3, span: [231, 234], type: text, context: za wykroczenie z art. ▢ Kodeksu wykroczeń}
-  - {id: p11_4, span: [276, 294], type: text, context: wykroczeń polegające na rzekomym ▢}
+  - {id: p11_4, span: [276, 295], type: text, context: wykroczeń polegające na rzekomym ▢}
 - {p: 12, role: spacer}
 - {p: 13, role: spacer}
 - p: 14

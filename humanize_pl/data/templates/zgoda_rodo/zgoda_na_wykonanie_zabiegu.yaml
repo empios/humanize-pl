@@ -24,12 +24,12 @@ blocks:
 - {p: 5, role: spacer}
 - p: 6
   role: body
-  layout: {align: justify, size: 10.0, spans: [{start: 122, end: 137, italic: true}], tabs: 1}
-  text: "\tNiniejszym wyrażam zgodę na wykonanie zabiegu polegającego na  ......................................................... (opis zabiegu)."
+  layout: {align: justify, size: 10.0, spans: [{start: 121, end: 136, italic: true}], tabs: 1}
+  text: "\tNiniejszym wyrażam zgodę na wykonanie zabiegu polegającego na ......................................................... (opis zabiegu)."
   slots:
-  - {id: opis_zabiegu, span: [64, 121], type: text, hint: opis zabiegu}
+  - {id: opis_zabiegu, span: [63, 120], type: text, hint: opis zabiegu}
   inline_hints:
-  - {span: [122, 136], text: opis zabiegu}
+  - {span: [121, 135], text: opis zabiegu}
 - {p: 7, role: spacer}
 - p: 8
   role: body
@@ -52,14 +52,14 @@ blocks:
   - {id: p10_1, span: [0, 55], type: text, context: ▢}
 - p: 11
   role: body
-  layout: {align: justify, size: 10.0, spans: [{start: 57, end: 110, italic: true}]}
-  text: …………………………………………………………………………………………………………………………………………………  (wskazać metody leczenia zaproponowane przez lekarza), jak również o alternatywnych
+  layout: {align: justify, size: 10.0, spans: [{start: 56, end: 109, italic: true}]}
+  text: ………………………………………………………………………………………………………………………………………………… (wskazać metody leczenia zaproponowane przez lekarza), jak również o alternatywnych
     metodach leczenia polegających na …………………………………………………………………………………………………………  ……………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………
   slots:
   - {id: wskazac_metody_leczenia_zaproponowane_przez_leka, span: [0, 55], type: text, hint: wskazać metody leczenia zaproponowane przez lekarza}
-  - {id: p11_2, span: [175, 327], type: text, context: metodach leczenia polegających na ▢}
+  - {id: p11_2, span: [174, 326], type: text, context: metodach leczenia polegających na ▢}
   inline_hints:
-  - {span: [57, 110], text: wskazać metody leczenia zaproponowane przez lekarza}
+  - {span: [56, 109], text: wskazać metody leczenia zaproponowane przez lekarza}
 - p: 12
   role: blank_line
   layout: {align: justify, size: 10.0}

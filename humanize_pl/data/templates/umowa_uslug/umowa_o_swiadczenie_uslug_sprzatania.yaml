@@ -95,9 +95,7 @@ blocks:
   text: Przedmiotem umowy jest świadczenie usług sprzątania nieruchomości położonej przy ul. …………………………… (zwanej dalej Nieruchomością) przez Zleceniobiorcę
     na rzecz Zleceniodawcy.
   slots:
-  - {id: zwanej_dalej_nieruchomoscia, span: [85, 96], type: address, hint: zwanej dalej Nieruchomością}
-  inline_hints:
-  - {span: [97, 126], text: zwanej dalej Nieruchomością}
+  - {id: p22_1, span: [85, 96], type: address, context: nieruchomości położonej przy ul. ▢ przez Zleceniobiorcę}
   alias: Nieruchomością
 - {p: 23, role: spacer}
 - p: 24
@@ -202,8 +200,8 @@ blocks:
   slots:
   - {id: data_poczatku_umowy_na_czas_nieoznaczony, span: [58, 64], type: date, hint: data początku umowy na czas nieoznaczony}
   - {id: data_poczatku_umowy_na_czas_oznaczony, span: [90, 92], type: date, hint: data początku umowy na czas oznaczony}
-  - {id: data_konca_umowy_na_czas_oznaczony, span: [101, 104], type: date, hint: data końca umowy na czas oznaczony}
-  choices: [[37, 64], [72, 104]]
+  - {id: data_konca_umowy_na_czas_oznaczony, span: [101, 105], type: date, hint: data końca umowy na czas oznaczony}
+  choices: [[37, 64], [72, 105]]
 - {p: 44, role: spacer}
 - p: 45
   role: clause_heading

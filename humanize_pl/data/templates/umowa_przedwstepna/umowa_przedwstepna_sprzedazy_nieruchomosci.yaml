@@ -134,7 +134,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 8, end: 17, bold: true}]}
   text: Wydanie Kupującej nieruchomości, o której mowa w § 1 ust. 1 niniejszej umowy, nastąpi w dniu …………….. .
   slots:
-  - {id: p29_1, span: [93, 100], type: date, context: umowy nastąpi w dniu ▢}
+  - {id: p29_1, span: [93, 101], type: date, context: umowy nastąpi w dniu ▢}
 - {p: 30, role: spacer}
 - {p: 31, role: spacer}
 - p: 32
@@ -189,10 +189,10 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 31, end: 39, bold: true}, {start: 97,
         end: 107, bold: true}, {start: 135, end: 144, bold: true}]}
   text: 'W przypadku skorzystania przez Kupującą z prawa odstąpienia od umowy, o którym mowa w § 4 ust. 1 Sprzedawca zobowiązany będzie zwrócić
-    Kupującej kwotę stanowiącą dwukrotność zadatku, tj. …………………  zł (słownie: …….. zł). '
+    Kupującej kwotę stanowiącą dwukrotność zadatku, tj. ………………… zł (słownie: …….. zł). '
   slots:
   - {id: p43_1, span: [187, 194], type: text, context: stanowiącą dwukrotność zadatku tj. ▢ zł}
-  - {id: p43_2, span: [209, 213], type: amount, context: zadatku tj. zł słownie ▢ zł}
+  - {id: p43_2, span: [208, 212], type: amount, context: zadatku tj. zł słownie ▢ zł}
 - {p: 44, role: spacer}
 - {p: 45, role: spacer}
 - p: 46
@@ -220,7 +220,7 @@ blocks:
   text: 'Wszelkie spory, których nie da się rozstrzygnąć w drodze wzajemnych negocjacji będą rozpatrywane przez sąd powszechny właściwy ze względu
     na miejsce zamieszkania …………………………………. . '
   slots:
-  - {id: p51_1, span: [162, 176], type: address, context: względu na miejsce zamieszkania ▢}
+  - {id: p51_1, span: [162, 177], type: address, context: względu na miejsce zamieszkania ▢}
 - {p: 52, role: spacer}
 - {p: 53, role: spacer}
 - p: 54

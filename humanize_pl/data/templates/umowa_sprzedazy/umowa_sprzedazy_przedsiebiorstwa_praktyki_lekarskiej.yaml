@@ -95,11 +95,9 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: 'Przedmiotem Umowy jest sprzedaż przedsiębiorstwa prowadzonego w ramach jednoosobowej działalności gospodarczej (indywidualnej praktyki
-    lekarskiej) pod firmą  ………………………. (dalej jako Przedsiębiorstwo).  '
+    lekarskiej) pod firmą ………………………. (dalej jako Przedsiębiorstwo).  '
   slots:
-  - {id: dalej_jako_przedsiebiorstwo, span: [158, 168], type: company, hint: dalej jako Przedsiębiorstwo}
-  inline_hints:
-  - {span: [169, 198], text: dalej jako Przedsiębiorstwo}
+  - {id: p21_1, span: [157, 167], type: company, context: działalności gospodarczej pod firmą ▢}
 - p: 22
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -148,14 +146,14 @@ blocks:
 - p: 32
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
-  text: Kupujący zobowiązuje się do zawarcia z …………………  umowy najmu lokalu wykorzystywanego w ramach działalności przedsiębiorstwa, którego prawo
-    własności nie przysługuje Sprzedawcy, znajdującego się w ………………………………………  od dnia …………… oraz zobowiązuje się ponieść koszty związane z zawarciem
+  text: Kupujący zobowiązuje się do zawarcia z ………………… umowy najmu lokalu wykorzystywanego w ramach działalności przedsiębiorstwa, którego prawo
+    własności nie przysługuje Sprzedawcy, znajdującego się w ……………………………………… od dnia …………… oraz zobowiązuje się ponieść koszty związane z zawarciem
     umowy najmu. Wynajmujący został poinformowany o zmianie podmiotu prowadzącego dotychczasową działalność i wyraził zgodę na zmianę po stronie
     podmiotu najmującego lokal.
   slots:
   - {id: p32_1, span: [39, 46], type: text, context: się do zawarcia z ▢ umowy najmu}
-  - {id: p32_2, span: [195, 210], type: place, context: Sprzedawcy znajdującego się w ▢ od dnia}
-  - {id: p32_3, span: [220, 225], type: date, context: się w od dnia ▢ oraz zobowiązuje}
+  - {id: p32_2, span: [194, 209], type: place, context: Sprzedawcy znajdującego się w ▢ od dnia}
+  - {id: p32_3, span: [218, 223], type: date, context: się w od dnia ▢ oraz zobowiązuje}
 - p: 33
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -198,7 +196,7 @@ blocks:
     .
   slots:
   - {id: p43_1, span: [106, 116], type: text, context: Sprzedawcy prowadzony w banku ▢ o numerze}
-  - {id: p43_2, span: [127, 141], type: text, context: w banku o numerze ▢}
+  - {id: p43_2, span: [127, 142], type: text, context: w banku o numerze ▢}
 - p: 44
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

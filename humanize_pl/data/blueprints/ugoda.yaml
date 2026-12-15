@@ -128,7 +128,7 @@ document:
     text: Przedmiotem niniejszego porozumienia jest uregulowanie wzajemnych stosunków między Stronami, dotyczących …………………………………………………………………………………………………………………………….
       .
     slots:
-    - {id: nalezy_opisac_czy_ugoda_zostala_sporzadzona_w_na, span: [105, 153], type: text, hint: 'należy opisać czy ugoda została sporządzona w
+    - {id: nalezy_opisac_czy_ugoda_zostala_sporzadzona_w_na, span: [105, 154], type: text, hint: 'należy opisać czy ugoda została sporządzona w
         następstwie podpisania umowy, powstania roszczenia lub innej okoliczności'}
   - p: 22
     role: hint

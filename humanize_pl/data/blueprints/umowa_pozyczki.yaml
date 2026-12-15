@@ -151,31 +151,36 @@ document:
   - p: 25
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 14, bold: true}, {start: 67,
-          end: 73, italic: true}, {start: 95, end: 108, bold: true}, {start: 138, end: 151, italic: true}, {start: 174, end: 191, italic: true},
-        {start: 193, end: 206, italic: true}, {start: 224, end: 237, bold: true}]}
-    text: Pożyczkobiorca zobowiązuje się do spłaty pożyczki do dnia …………… r. (data)  na rachunek bankowy Pożyczkodawcy prowadzony w banku …………………..
+          end: 73, italic: true}, {start: 94, end: 107, bold: true}, {start: 137, end: 150, italic: true}, {start: 173, end: 190, italic: true},
+        {start: 192, end: 205, italic: true}, {start: 223, end: 236, bold: true}]}
+    text: Pożyczkobiorca zobowiązuje się do spłaty pożyczki do dnia …………… r. (data) na rachunek bankowy Pożyczkodawcy prowadzony w banku …………………..
       (nazwa banku) o numerze …………………………… (numer rachunku) / (opcjonalnie) do rąk własnych  Pożyczkodawcy.
     slots:
-    - {id: p25_1, span: [58, 63], type: date, context: spłaty pożyczki do dnia ▢ r. na}
-    - {id: nazwa_banku_2, span: [128, 137], type: text, hint: nazwa banku}
-    - {id: numer_rachunku_2, span: [162, 173], type: text, hint: numer rachunku}
+    - {id: data, span: [58, 63], type: date, hint: data}
+    - {id: nazwa_banku_2, span: [127, 136], type: text, hint: nazwa banku}
+    - {id: numer_rachunku_2, span: [161, 172], type: text, hint: numer rachunku}
     inline_hints:
-    - {span: [138, 151], text: nazwa banku}
-    - {span: [174, 190], text: numer rachunku}
+    - {span: [67, 73], text: data}
+    - {span: [137, 150], text: nazwa banku}
+    - {span: [173, 189], text: numer rachunku}
   - p: 26
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 13, italic: true}, {
           start: 88, end: 104, italic: true}]}
     text: (opcjonalnie) Spłata pożyczki nastąpi w równych miesięcznych ratach wynoszących ………. zł (wysokość raty).
     slots:
-    - {id: p26_1, span: [80, 84], type: text, context: równych miesięcznych ratach wynoszących ▢ zł}
+    - {id: wysokosc_raty, span: [80, 84], type: text, hint: wysokość raty}
+    inline_hints:
+    - {span: [88, 103], text: wysokość raty}
   - p: 27
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 13, italic: true}, {
           start: 57, end: 88, italic: true}]}
     text: '(opcjonalnie) Spłata pożyczki rozpocznie się od …………… r. (miesiąc i rok początku spłaty). '
     slots:
-    - {id: p27_1, span: [48, 53], type: date, context: pożyczki rozpocznie się od ▢ r.}
+    - {id: miesiac_i_rok_poczatku_splaty, span: [48, 53], type: date, hint: miesiąc i rok początku spłaty}
+    inline_hints:
+    - {span: [57, 88], text: miesiąc i rok początku spłaty}
   - p: 28
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 13, italic: true}, {

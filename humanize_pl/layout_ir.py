@@ -325,6 +325,15 @@ _ALIAS = re.compile(
     r"(?:(?:dalej(?:\s+jako)?|w\s+(?:dalszej\s+)?(?:treści|części)\s+\w+)\s+)?"
     r"(?:łącznie\s+)?[„\"]?(?P<alias>[A-ZĄĆĘŁŃÓŚŹŻ][\wąćęłńóśźż]+(?:\s+(?:nr\s+)?(?:\d+|[A-Z])\b)?)"
 )
+# A bracket naming a term the document goes on to use: "(zwanego dalej „Przedmiot
+# najmu”)", "(dalej jako Przedsiębiorstwo)", "(dalej: „Umowa”)", "(zwanych dalej
+# łącznie Stronami)", "(określany dalej jako Wykonawca)". It is the text's own.
+_TERM_DEFINITION = _regex.compile(
+    r"\b(?i:zwan|określan|nazywan)\w*\s+(?:łącznie\s+)?"
+    r"(?:dalej|w\s+dalszej\s+(?:treści|części))\b"
+    r"|\b(?i:zwan|nazywan)\w*\s+(?:łącznie\s+)?[„\"]?\p{Lu}"
+    r"|\b(?i:dalej)\s*(?:łącznie\s+)?(?:jako\b|zwan|określan|:|[„\"]|\p{Lu})"
+)
 # The noun only: "(podpis Najemcy)" marks a signature, "data podpisania" a date.
 _SIGNATURE_WORD = r"\bpodpis(?:u|y|ie|em|ów|ami|ach|om)?\b"
 _SIGNATURE = re.compile(_SIGNATURE_WORD, re.IGNORECASE)
@@ -334,6 +343,16 @@ _CLOSING = re.compile(r"z\s+(?:wyrazami\s+)?(?:poważaniem|szacunkiem)\s*[,.]?",
 # What may part a caption from the blank it names: a little punctuation, or
 # spaces and tabs on the same line ("………\t\t(podpis)").
 _CAPTION_GAP = re.compile(r"[\s;,.]{0,4}|[ \t ]+")
+# A caption in round brackets also names its blank across up to two lower-case
+# words that close the value, its unit or year: "……… złotych brutto (wysokość
+# wynagrodzenia)", "……… 2026 r. (data)". More words, or a capitalised one ("………
+# lub do rąk Sprzedawcy (pośrednika)"), leave the bracket to the sentence; a
+# square one may lead the next blank instead ("……… r. w [miejscowość] ………").
+_VALUE_TAIL = _regex.compile(r"[ \xa0]*(?:[\p{Ll}\d][\p{L}\d]*\.?[ \xa0]+){1,2}")
+# A run of dots a caption may name, with the dots that close it ("……………. r. (data)").
+_DOTS = re.compile(r"(?:…|\.{3,}|_{3,})[.…]*")
+# What follows the sentence's own period: nothing, or the next sentence.
+_SENTENCE_END = _regex.compile(r"\s*(?:\p{Lu}|$)")
 
 _POLISH = str.maketrans("ąćęłńóśźżĄĆĘŁŃÓŚŹŻ", "acelnoszzACELNOSZZ")
 
@@ -434,13 +453,14 @@ def _run_props(run, styles: Styles, base_rpr: dict) -> dict:
 
 def _find_blanks(text: str) -> list[tuple[int, int, str]]:
     found: list[tuple[int, int, str]] = []
-    weak: list[tuple[int, int]] = []  # too few dots alone: the ".." of "nr: .. .... ...."
+    loose: list[tuple[int, int]] = []  # too few dots alone: the ".." of "nr: .. .... ...."
     for m in _FILL_RUN.finditer(text):
         run = m.group(0)
         if run.startswith("_") or _weight(run) >= _FILL_MIN_WEIGHT:
             found.append((m.start(), m.end(), "blank"))
-        elif _weight(run) >= 2 and (not m.start() or text[m.start() - 1].isspace()):
-            weak.append((m.start(), m.end()))
+        elif not m.start() or text[m.start() - 1].isspace():
+            loose.append((m.start(), m.end()))
+    weak = [(a, z) for a, z in loose if _weight(text[a:z]) >= 2]
     for m in _PLACEHOLDER.finditer(text):
         found.append((m.start(), m.end(), "placeholder"))
     found.sort()
@@ -460,6 +480,17 @@ def _find_blanks(text: str) -> list[tuple[int, int, str]]:
         lead = [a for a, z in weak if kind == "blank" and z <= start and wrapped(z, start)]
         if lead:
             merged[k] = (lead[-1], end, kind)
+    # "do ………… . (data/daty).": dots a blank leaves after a space are its own. A
+    # dot that ends the sentence, captions aside, is the sentence's period: only
+    # the space before it goes with the blank, so a value meets the period.
+    for k, (start, end, kind) in enumerate(merged):
+        limit = merged[k + 1][0] if k + 1 < len(merged) else len(text)
+        tail = [z for a, z in loose if kind == "blank" and end <= a and z <= limit and wrapped(end, a)]
+        if tail:
+            end = tail[0]
+            if text[end - 1] == "." and _SENTENCE_END.match(_PAREN_GROUPS.sub("", text[end:])):
+                end -= 1
+            merged[k] = (start, end, kind)
     # a list item that is nothing but "…" ("a) …" typed by hand, too)
     if not merged and len(weak) == 1:
         start, end = weak[0]
@@ -661,11 +692,12 @@ _CONNECTORS = {"a", "oraz", "i", "pomiędzy", "pomiedzy"}
 
 def _captions(text: str) -> list[tuple[int, int, str]]:
     """(start, end, inner text) of each caption. A square bracket asking for input
-    ("[wpisz …]") is a blank, not a caption."""
+    ("[wpisz …]") is a blank, not a caption, and a bracket defining a term is the
+    sentence's own: a filled document drops its captions, but must keep the term."""
     return [
         (m.start(), m.end(), (m.group(1) or m.group(2)).strip())
         for m in _PAREN_GROUPS.finditer(text)
-        if not _PLACEHOLDER.fullmatch(m.group(0))
+        if not _PLACEHOLDER.fullmatch(m.group(0)) and not _TERM_DEFINITION.search(m.group(0))
     ]
 
 
@@ -676,7 +708,7 @@ def _hint_groups(text: str) -> list[str] | None:
     if not stripped.startswith(("(", "[")):
         return None
     if stripped[0] == "(" and ")" not in stripped and _INSTRUCTION.search(stripped):
-        return [stripped[1:].strip()]
+        return None if _TERM_DEFINITION.search(stripped) else [stripped[1:].strip()]
     groups = _captions(stripped)
     rest = stripped
     for start, end, _inner in reversed(groups):
@@ -808,7 +840,7 @@ def classify(blocks: list[Block]) -> None:
             continue
         b.role = "body"
 
-    # inline hints: "(...)" right after a blank inside the same paragraph
+    # inline hints: "(...)" after a blank inside the same paragraph
     for b in blocks:
         if b.role in ("hint", "spacer", "pagebreak"):
             continue
@@ -817,8 +849,8 @@ def classify(blocks: list[Block]) -> None:
             # "(słownie: ……)" holds a field of its own; dots describe the blank
             # only in an example or a note ("np. umowy z dnia ……")
             plain = not _find_blanks(inner) or _INSTRUCTION.search(inner)
-            trails = bool(before) and re.search(r"(?:…|\.{3,}|_{3,})[\s;,.]{0,4}$", before)
-            trails = trails or re.search(r"(?:…|\.{3,}|_{3,})[ \t ]+$", before)
+            runs = list(_DOTS.finditer(before))
+            trails = runs and caption_follows({"start": start}, runs[-1].span(), b.text)
             # "w [miejscowość] ………": a square-bracket caption may also lead its blank
             leads = b.text[start] == "[" and re.match(r"[\s;,.]{0,4}(?:…|\.{3,}|_{3,})", b.text[end:])
             if plain and (trails or leads):
@@ -916,9 +948,10 @@ def _guess_type(*hints: str | None) -> str:
 
 def caption_follows(caption: dict, blank: tuple[int, int], text: str) -> bool:
     """Whether a caption names the blank just before it: "……… (miejscowość)",
-    "………\t\t(podpis)"."""
+    "………\t\t(podpis)", "……… zł (kwota)"."""
+    gap = text[blank[1] : caption["start"]]
     return caption["start"] >= blank[1] and bool(
-        _CAPTION_GAP.fullmatch(text[blank[1] : caption["start"]])
+        _CAPTION_GAP.fullmatch(gap) or (text[caption["start"]] == "(" and _VALUE_TAIL.fullmatch(gap))
     )
 
 
@@ -1910,6 +1943,8 @@ def check(source: bytes | str, ir: dict[str, Any]) -> list[str]:
             continue
         if b["hint_for"] is not None and not 0 <= b["hint_for"] < len(fresh):
             problems.append(f"akapit {b['p']}: hint_for wskazuje nieistniejący akapit")
+        # a blank's extent depends on what follows it ("……… ." keeps the period out)
+        blanks = {(a, z) for a, z, _kind in _find_blanks(b["text"])}
         for s in b["slots"]:
             where = f"pole „{s['id']}” (akapit {b['p']})"
             if not re.fullmatch(r"[a-z][a-z0-9_]*", s["id"]):
@@ -1917,8 +1952,7 @@ def check(source: bytes | str, ir: dict[str, Any]) -> list[str]:
             if s["id"] in seen:
                 problems.append(f"{where}: id użyte drugi raz")
             seen.add(s["id"])
-            spans = _find_blanks(b["text"][s["start"] : s["end"]])
-            if len(spans) != 1 or spans[0][:2] != (0, s["end"] - s["start"]):
+            if (s["start"], s["end"]) not in blanks:
                 problems.append(f"{where}: zakres nie obejmuje całych kropek ani [placeholdera]")
     if problems:
         return problems

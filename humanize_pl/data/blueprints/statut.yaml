@@ -61,7 +61,7 @@ document:
   - p: 4
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 19, end: 35, italic: true}]}
-    text: Fundacja ……………………. (nazwa fundacji)  zwana dalej Fundacją, działa na podstawie ustawy z dnia 6 kwietnia 1984 r. o fundacjach oraz postanowień
+    text: Fundacja ……………………. (nazwa fundacji) zwana dalej Fundacją, działa na podstawie ustawy z dnia 6 kwietnia 1984 r. o fundacjach oraz postanowień
       niniejszego statutu.
     slots:
     - {id: nazwa_fundacji_2, span: [9, 18], type: text, hint: nazwa fundacji}

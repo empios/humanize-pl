@@ -348,7 +348,7 @@ blocks:
 
     o numerze rachunku: ……………………………… .'
   slots:
-  - {id: p72_1, span: [99, 111], type: text, context: zamówienie o numerze rachunku ▢}
+  - {id: p72_1, span: [99, 112], type: text, context: zamówienie o numerze rachunku ▢}
 - p: 73
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 57, end: 82, bold: true}]}

@@ -377,7 +377,7 @@ document:
     text: Niedotrzymanie zobowiązania określonego w ust. 1 i 2 powyżej spowoduje obowiązek zapłaty przez Zamawiającego kary umownej w wysokości
       ……. .
     slots:
-    - {id: p76_1, span: [134, 137], type: amount, context: kary umownej w wysokości ▢}
+    - {id: p76_1, span: [134, 138], type: amount, context: kary umownej w wysokości ▢}
   - {p: 77, role: spacer}
   - p: 78
     role: clause_heading

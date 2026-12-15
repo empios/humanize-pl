@@ -108,9 +108,10 @@ blocks:
 - p: 18
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
-  text: Wydanie przedmiotu dzierżawy Dzierżawcy nastąpiło w dniu zawarcia niniejszej Umowy, co Dzierżawca niniejszym potwierdza/nastąpi dnia  …………………………..  r.
+  text: Wydanie przedmiotu dzierżawy Dzierżawcy nastąpiło w dniu zawarcia niniejszej Umowy, co Dzierżawca niniejszym potwierdza/nastąpi dnia …………………………..
+    r.
   slots:
-  - {id: p18_1, span: [134, 146], type: date, context: niniejszym potwierdza nastąpi dnia ▢ r.}
+  - {id: p18_1, span: [133, 145], type: date, context: niniejszym potwierdza nastąpi dnia ▢ r.}
 - {p: 19, role: spacer}
 - p: 20
   role: clause_heading

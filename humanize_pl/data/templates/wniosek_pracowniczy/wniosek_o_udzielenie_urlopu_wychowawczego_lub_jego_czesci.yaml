@@ -104,11 +104,11 @@ blocks:
 - {p: 19, role: spacer}
 - p: 20
   role: body
-  layout: {align: justify, size: 10.0, spans: [{start: 180, end: 207, italic: true}]}
-  text: Jednocześnie informuję, że dotychczas nie korzystałam / korzystałam z urlopu wychowawczego na wymienione dziecko przez okres  ………………………….,
+  layout: {align: justify, size: 10.0, spans: [{start: 179, end: 206, italic: true}]}
+  text: Jednocześnie informuję, że dotychczas nie korzystałam / korzystałam z urlopu wychowawczego na wymienione dziecko przez okres ………………………….,
     wykorzystując część urlopu wychowawczego (należy wybrać odpowiednie).
   slots:
-  - {id: p20_1, span: [126, 137], type: text, context: wymienione dziecko przez okres ▢ wykorzystując część}
+  - {id: p20_1, span: [125, 136], type: text, context: wymienione dziecko przez okres ▢ wykorzystując część}
 - {p: 21, role: spacer}
 - {p: 22, role: spacer}
 - {p: 23, role: spacer}

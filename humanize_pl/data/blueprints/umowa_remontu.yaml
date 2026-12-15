@@ -52,14 +52,14 @@ document:
   - {p: 1, role: spacer}
   - p: 2
     role: body
-    layout: {align: justify, size: 10.0, spans: [{start: 29, end: 35, italic: true}, {start: 56, end: 69, italic: true}]}
-    text: 'Zawarta dnia  .............. (data) w ................. (miejscowość) między: '
+    layout: {align: justify, size: 10.0, spans: [{start: 28, end: 34, italic: true}, {start: 55, end: 68, italic: true}]}
+    text: 'Zawarta dnia .............. (data) w ................. (miejscowość) między: '
     slots:
-    - {id: data, span: [14, 28], type: date, hint: data}
-    - {id: miejscowosc, span: [38, 55], type: place, hint: miejscowość}
+    - {id: data, span: [13, 27], type: date, hint: data}
+    - {id: miejscowosc, span: [37, 54], type: place, hint: miejscowość}
     inline_hints:
-    - {span: [29, 35], text: data}
-    - {span: [56, 69], text: miejscowość}
+    - {span: [28, 34], text: data}
+    - {span: [55, 68], text: miejscowość}
   - {p: 3, role: spacer}
   - p: 4
     role: party_alias

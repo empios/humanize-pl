@@ -98,18 +98,18 @@ blocks:
 - {p: 14, role: spacer}
 - p: 15
   role: body
-  layout: {align: justify, size: 10.0, spans: [{start: 85, end: 130, italic: true}, {start: 191, end: 213, italic: true}, {start: 245, end: 277,
+  layout: {align: justify, size: 10.0, spans: [{start: 85, end: 130, italic: true}, {start: 191, end: 213, italic: true}, {start: 244, end: 276,
         italic: true}]}
   text: Niniejszym, działając w imieniu własnym, wnoszę odwołanie od decyzji z dnia ……………….. (data wydania decyzji przez ubezpieczyciela) w sprawie
-    odszkodowania dotyczącego szkody o numerze ………………… (nadany numer szkody)  z tytułu ……………………………………………………… (wskazanie czego dotyczy szkoda)
+    odszkodowania dotyczącego szkody o numerze ………………… (nadany numer szkody) z tytułu ……………………………………………………… (wskazanie czego dotyczy szkoda)
   slots:
   - {id: data_wydania_decyzji_przez_ubezpieczyciela, span: [76, 84], type: date, hint: data wydania decyzji przez ubezpieczyciela}
   - {id: nadany_numer_szkody, span: [183, 190], type: text, hint: nadany numer szkody}
-  - {id: wskazanie_czego_dotyczy_szkoda, span: [223, 244], type: text, hint: wskazanie czego dotyczy szkoda}
+  - {id: wskazanie_czego_dotyczy_szkoda, span: [222, 243], type: text, hint: wskazanie czego dotyczy szkoda}
   inline_hints:
   - {span: [85, 129], text: data wydania decyzji przez ubezpieczyciela}
   - {span: [191, 212], text: nadany numer szkody}
-  - {span: [245, 277], text: wskazanie czego dotyczy szkoda}
+  - {span: [244, 276], text: wskazanie czego dotyczy szkoda}
   optional: true
   condition: wskazanie czego dotyczy szkoda
 - {p: 16, role: spacer}

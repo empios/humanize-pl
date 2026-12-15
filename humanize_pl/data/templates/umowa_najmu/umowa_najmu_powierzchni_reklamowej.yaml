@@ -237,18 +237,18 @@ blocks:
 - p: 56
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 223, end: 236, italic: true},
-      {start: 259, end: 285, italic: true}]}
+      {start: 258, end: 284, italic: true}]}
   text: 'Czynsz najmu wynosi ………. (słownie: ………………….…) złotych brutto/netto miesięcznie i płatny jest z góry w terminie do ….. dnia każdego miesiąca
-    przelewem bankowym na rachunek bankowy Wynajmującego prowadzony przez bank …………….. (nazwa banku)  o numerze: …………..……… (numer rachunku bankowego).'
+    przelewem bankowym na rachunek bankowy Wynajmującego prowadzony przez bank …………….. (nazwa banku) o numerze: …………..……… (numer rachunku bankowego).'
   slots:
   - {id: p56_1, span: [20, 24], type: text, context: Czynsz najmu wynosi ▢ złotych brutto}
   - {id: p56_2, span: [35, 44], type: amount, context: Czynsz najmu wynosi słownie ▢ złotych brutto}
   - {id: p56_3, span: [114, 117], type: date, context: góry w terminie do ▢ dnia każdego}
   - {id: nazwa_banku, span: [215, 222], type: text, hint: nazwa banku}
-  - {id: numer_rachunku_bankowego, span: [249, 258], type: text, hint: numer rachunku bankowego}
+  - {id: numer_rachunku_bankowego, span: [248, 257], type: text, hint: numer rachunku bankowego}
   inline_hints:
   - {span: [223, 236], text: nazwa banku}
-  - {span: [259, 285], text: numer rachunku bankowego}
+  - {span: [258, 284], text: numer rachunku bankowego}
 - p: 57
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

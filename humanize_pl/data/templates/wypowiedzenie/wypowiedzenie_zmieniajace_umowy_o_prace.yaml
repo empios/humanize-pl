@@ -154,13 +154,13 @@ blocks:
 - {p: 23, role: spacer}
 - p: 24
   role: body
-  layout: {align: justify, size: 10.0, spans: [{start: 89, end: 95, italic: true}]}
-  text: Jeżeli Pani/Pan przed upływem połowy okresu wypowiedzenia, tj. do dnia  …………………………………….. (data), nie złoży oświadczenia o odmowie przyjęcia
+  layout: {align: justify, size: 10.0, spans: [{start: 88, end: 94, italic: true}]}
+  text: Jeżeli Pani/Pan przed upływem połowy okresu wypowiedzenia, tj. do dnia …………………………………….. (data), nie złoży oświadczenia o odmowie przyjęcia
     nowych warunków umowy o pracę, będzie to równoznaczne z wyrażeniem zgody na proponowaną zmianę warunków umowy.
   slots:
-  - {id: data_3, span: [72, 88], type: date, hint: data}
+  - {id: data_3, span: [71, 87], type: date, hint: data}
   inline_hints:
-  - {span: [89, 95], text: data}
+  - {span: [88, 94], text: data}
 - p: 25
   role: body
   layout: {align: justify, size: 10.0, spans: [{start: 172, end: 178, italic: true}]}

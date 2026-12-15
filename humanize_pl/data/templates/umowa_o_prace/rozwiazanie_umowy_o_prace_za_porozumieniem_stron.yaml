@@ -57,16 +57,16 @@ blocks:
 - {p: 9, role: spacer}
 - p: 10
   role: item
-  layout: {size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 150, end: 167, italic: true}, {start: 182, end: 192,
-        bold: true}, {start: 194, end: 281, italic: true}]}
-  text: '............................................ (oznaczenie pracodawcy – imię i nazwisko lub firma), z siedzibą przy ul.................................  (adres
-    siedziby), zwanym dalej Pracodawcą, (jeżeli pracodawcą nie jest osoba fizyczna, należy podać NIP oraz osobę reprezentującą)'
+  layout: {size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 150, end: 166, italic: true}, {start: 181, end: 191,
+        bold: true}, {start: 193, end: 280, italic: true}]}
+  text: '............................................ (oznaczenie pracodawcy – imię i nazwisko lub firma), z siedzibą przy ul.................................
+    (adres siedziby), zwanym dalej Pracodawcą, (jeżeli pracodawcą nie jest osoba fizyczna, należy podać NIP oraz osobę reprezentującą)'
   slots:
   - {id: oznaczenie_pracodawcy_imie_i_nazwisko_lub_firma, span: [0, 44], type: text, hint: oznaczenie pracodawcy – imię i nazwisko lub firma}
   - {id: adres_siedziby, span: [116, 149], type: address, hint: adres siedziby}
   inline_hints:
   - {span: [45, 96], text: oznaczenie pracodawcy – imię i nazwisko lub firma}
-  - {span: [151, 167], text: adres siedziby}
+  - {span: [150, 166], text: adres siedziby}
 - {p: 11, role: spacer}
 - p: 12
   role: item
@@ -80,9 +80,9 @@ blocks:
 - p: 15
   role: body
   layout: {align: justify, size: 10.0, spans: [{start: 67, end: 98, italic: true}, {start: 110, end: 153, italic: true}, {start: 174, end: 199,
-        italic: true}, {start: 216, end: 244, italic: true}, {start: 334, end: 364, italic: true}, {start: 419, end: 454, italic: true}]}
+        italic: true}, {start: 216, end: 244, italic: true}, {start: 333, end: 363, italic: true}, {start: 418, end: 453, italic: true}]}
   text: Strony zgodnie ustalają, że umowa o pracę zawarta w dniu ………………….. (data podpisania umowy o pracę) w …………………. (miejscowość gdzie została
-    podpisana umowa) pomiędzy ………………………. (pełna nazwa pracodawcy), a …………………………….. (imię i nazwisko pracownika)  - dalej jako Umowa, ulega rozwiązaniu
+    podpisana umowa) pomiędzy ………………………. (pełna nazwa pracodawcy), a …………………………….. (imię i nazwisko pracownika) - dalej jako Umowa, ulega rozwiązaniu
     na mocy porozumienia stron po upływie …………………………. (długość okresu wypowiedzenia) okresu wypowiedzenia. Umowa ulega rozwiązaniu z dniem (data
     upływu okresu wypowiedzenia).
   slots:
@@ -90,13 +90,13 @@ blocks:
   - {id: miejscowosc_gdzie_zostala_podpisana_umowa, span: [101, 109], type: place, hint: miejscowość gdzie została podpisana umowa}
   - {id: pelna_nazwa_pracodawcy, span: [163, 173], type: text, hint: pełna nazwa pracodawcy}
   - {id: imie_i_nazwisko_pracownika_2, span: [202, 215], type: person, hint: imię i nazwisko pracownika}
-  - {id: dlugosc_okresu_wypowiedzenia, span: [322, 333], type: text, hint: długość okresu wypowiedzenia}
+  - {id: dlugosc_okresu_wypowiedzenia, span: [321, 332], type: text, hint: długość okresu wypowiedzenia}
   inline_hints:
   - {span: [67, 98], text: data podpisania umowy o pracę}
   - {span: [110, 153], text: miejscowość gdzie została podpisana umowa}
   - {span: [174, 198], text: pełna nazwa pracodawcy}
   - {span: [216, 244], text: imię i nazwisko pracownika}
-  - {span: [334, 364], text: długość okresu wypowiedzenia}
+  - {span: [333, 363], text: długość okresu wypowiedzenia}
 - {p: 16, role: spacer}
 - p: 17
   role: clause_heading

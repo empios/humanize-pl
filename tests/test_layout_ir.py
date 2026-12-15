@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from io import BytesIO
+import re
 
 import pytest
 from docx import Document
@@ -238,6 +239,23 @@ def test_shipped_templates_mark_the_blanks_and_captions_the_rules_find() -> None
                 assert b["inline_hints"] == fresh.inline_hints, where
 
 
+def test_no_template_leaves_two_spaces_beside_a_blank_or_a_caption() -> None:
+    """ "(data)  w" was filled "1 lutego 2027 r.  w Toruniu": the caption goes with
+    the spaces before it, the second space stayed. Prose keeps one space by a
+    blank or a caption; a line laid out with spaces (signatures, columns) keeps
+    its own."""
+    for row in templates():
+        for b in row.document["blocks"]:
+            if b["role"] in ("hint", "spacer", "pagebreak", "blank_line", "signature_line"):
+                continue
+            ends = {s["end"] for s in b["slots"]} | {h["end"] for h in b["inline_hints"]}
+            starts = {s["start"] for s in b["slots"]} | {h["start"] for h in b["inline_hints"]}
+            for run in re.finditer(r"(?<=\S)[ \xa0]{2,3}(?=\S)", b["text"]):
+                assert run.start() not in ends and run.end() not in starts, (
+                    f"{row.id} p{b['p']}: {b['text'][max(0, run.start() - 20) : run.end() + 20]!r}"
+                )
+
+
 def test_a_caption_broken_over_paragraphs_names_the_dots_above_it() -> None:
     blocks = layout_ir.from_text(
         "………………\n"
@@ -430,6 +448,18 @@ def test_a_choice_stays_with_the_line_it_sits_on() -> None:
     assert head["choices"] == [] and head["alternatives"] == 0
     assert _variants(line) == ["……… zł za godzinę", "……… zł miesięcznie"]
     assert line["alternatives"] == 2
+
+
+def test_umowa_zlecenia_fills_without_the_artefacts_of_its_manual_test() -> None:
+    """A caption across "złotych brutto", dots left before the period and two
+    spaces after a caption each left a mark in the filled umowa zlecenia."""
+    dated, term, wage = (_block("umowa_zlecenia", p) for p in (3, 27, 33))
+    assert written(dated) == "Zawarta w dniu {{data}} w {{miejscowosc}}, "
+    assert written(term).endswith(" do {{data_konca_umowy_na_czas_oznaczony}}.")
+    assert (
+        "w kwocie {{wysokosc_wynagrodzenia}} złotych brutto (słownie: {{p33_2}} złotych) za"
+        in written(wage)
+    )
 
 
 def test_umowa_zlecenia_names_each_task_line() -> None:

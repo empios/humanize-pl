@@ -298,7 +298,7 @@ document:
   - p: 52
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 67, end: 130, italic: true}]}
-    text: Każda ze stron może wypowiedzieć niniejszą umowę z zachowaniem ……… (należy wskazać termin trwania wypowiedzenia np. jeden miesiąc)  okresu
+    text: Każda ze stron może wypowiedzieć niniejszą umowę z zachowaniem ……… (należy wskazać termin trwania wypowiedzenia np. jeden miesiąc) okresu
       wypowiedzenia.
     slots:
     - {id: nalezy_wskazac_termin_trwania_wypowiedzenia_np_j, span: [63, 66], type: text, hint: należy wskazać termin trwania wypowiedzenia np. jeden

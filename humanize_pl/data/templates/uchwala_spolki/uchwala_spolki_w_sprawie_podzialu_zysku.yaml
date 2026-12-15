@@ -55,11 +55,11 @@ blocks:
   role: body
   layout: {align: justify, size: 10.0, spans: [{start: 124, end: 145, italic: true}]}
   text: 'Zgromadzenie wspólników postanawia wynikający z bilansu zysk netto wykazany w sprawozdaniu finansowym za rok obrotowy …………. (należy wskazać
-    rok)  w kwocie ……………….. zł (słownie: ……………………………………. Złotych) podzielić w następujący sposób:'
+    rok) w kwocie ……………….. zł (słownie: ……………………………………. Złotych) podzielić w następujący sposób:'
   slots:
   - {id: nalezy_wskazac_rok, span: [118, 123], type: text, hint: należy wskazać rok}
-  - {id: p10_2, span: [155, 163], type: text, context: rok obrotowy w kwocie ▢ zł podzielić}
-  - {id: p10_3, span: [177, 192], type: amount, context: w kwocie zł słownie ▢ Złotych podzielić}
+  - {id: p10_2, span: [154, 162], type: text, context: rok obrotowy w kwocie ▢ zł podzielić}
+  - {id: p10_3, span: [176, 191], type: amount, context: w kwocie zł słownie ▢ Złotych podzielić}
   inline_hints:
   - {span: [124, 144], text: należy wskazać rok}
 - p: 11

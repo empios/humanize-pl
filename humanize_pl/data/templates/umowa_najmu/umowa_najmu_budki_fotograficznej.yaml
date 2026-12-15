@@ -187,10 +187,10 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 130, end: 143, bold: true}]}
   text: 'Czynsz, o którym mowa w § 5 ust. 1, oraz kaucja określona w § 2 ust. 5 płatne są z góry jednorazowo przelewem na rachunek bankowy Wynajmującego
-    prowadzony przez bank ………..  o numerze: …………..………'
+    prowadzony przez bank ……….. o numerze: …………..………'
   slots:
   - {id: p42_1, span: [166, 171], type: text, context: Wynajmującego prowadzony przez bank ▢ o numerze}
-  - {id: p42_2, span: [184, 193], type: text, context: przez bank o numerze ▢}
+  - {id: p42_2, span: [183, 192], type: text, context: przez bank o numerze ▢}
 - p: 43
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 35, end: 42, bold: true}, {start: 105,

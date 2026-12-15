@@ -52,14 +52,14 @@ document:
   - {p: 2, role: spacer}
   - p: 3
     role: body
-    layout: {align: justify, size: 10.0, spans: [{start: 27, end: 33, italic: true}, {start: 49, end: 62, italic: true}]}
-    text: 'Zawarta w dniu …………………………… (data)  w …………………………… (miejscowość), '
+    layout: {align: justify, size: 10.0, spans: [{start: 27, end: 33, italic: true}, {start: 48, end: 61, italic: true}]}
+    text: 'Zawarta w dniu …………………………… (data) w …………………………… (miejscowość), '
     slots:
     - {id: data, span: [15, 26], type: date, hint: data}
-    - {id: miejscowosc, span: [37, 48], type: place, hint: miejscowość}
+    - {id: miejscowosc, span: [36, 47], type: place, hint: miejscowość}
     inline_hints:
     - {span: [27, 33], text: data}
-    - {span: [49, 62], text: miejscowość}
+    - {span: [48, 61], text: miejscowość}
   - {p: 4, role: spacer}
   - p: 5
     role: party_connector

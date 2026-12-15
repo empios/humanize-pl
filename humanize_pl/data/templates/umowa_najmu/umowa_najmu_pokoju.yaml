@@ -11,14 +11,14 @@ blocks:
 - {p: 1, role: spacer}
 - p: 2
   role: body
-  layout: {align: justify, size: 10.0, spans: [{start: 23, end: 44, size: 9.0}, {start: 68, end: 81, size: 9.0}]}
-  text: W dniu ………………………………….. [dzień/miesiąc/rok]  w …..…………………..……….…………… [miejscowość]
+  layout: {align: justify, size: 10.0, spans: [{start: 23, end: 43, size: 9.0}, {start: 67, end: 80, size: 9.0}]}
+  text: W dniu ………………………………….. [dzień/miesiąc/rok] w …..…………………..……….…………… [miejscowość]
   slots:
   - {id: dzien_miesiac_rok, span: [7, 22], type: date, hint: dzień/miesiąc/rok}
-  - {id: miejscowosc, span: [46, 67], type: place, hint: miejscowość}
+  - {id: miejscowosc, span: [45, 66], type: place, hint: miejscowość}
   inline_hints:
   - {span: [23, 42], text: dzień/miesiąc/rok}
-  - {span: [68, 81], text: miejscowość}
+  - {span: [67, 80], text: miejscowość}
 - p: 3
   role: party_connector
   layout: {align: justify, size: 10.0}

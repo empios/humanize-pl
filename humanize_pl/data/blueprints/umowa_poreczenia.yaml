@@ -192,7 +192,7 @@ document:
   - p: 44
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-    text: Poręczyciel zobowiązuje się spełnić Zobowiązanie na wypadek, gdyby ……………..….  najemca tego nie uczynił.
+    text: Poręczyciel zobowiązuje się spełnić Zobowiązanie na wypadek, gdyby ……………..…. najemca tego nie uczynił.
     slots:
     - {id: p44_1, span: [67, 76], type: text, context: Zobowiązanie na wypadek gdyby ▢ najemca tego}
   - p: 45

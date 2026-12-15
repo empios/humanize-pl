@@ -189,10 +189,10 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 31, end: 39, bold: true}, {start: 97,
         end: 107, bold: true}, {start: 135, end: 144, bold: true}]}
   text: 'W przypadku skorzystania przez Kupującą z prawa odstąpienia od umowy, o którym mowa w § 4 ust. 1 Sprzedawca zobowiązany będzie zwrócić
-    Kupującej kwotę stanowiącą dwukrotność zadatku, tj. …………………  zł (słownie: …….. zł). '
+    Kupującej kwotę stanowiącą dwukrotność zadatku, tj. ………………… zł (słownie: …….. zł). '
   slots:
   - {id: p43_1, span: [187, 194], type: text, context: stanowiącą dwukrotność zadatku tj. ▢ zł}
-  - {id: p43_2, span: [209, 213], type: amount, context: zadatku tj. zł słownie ▢ zł}
+  - {id: p43_2, span: [208, 212], type: amount, context: zadatku tj. zł słownie ▢ zł}
 - {p: 44, role: spacer}
 - {p: 45, role: spacer}
 - p: 46

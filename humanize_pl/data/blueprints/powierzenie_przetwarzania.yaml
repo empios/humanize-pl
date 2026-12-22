@@ -374,8 +374,8 @@ document:
     text: W sprawach nieuregulowanych zastosowanie będą miały przepisy ustawy Kodeks cywilny oraz Rozporządzenia RODO.
   - p: 70
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 137, end: 158, bold: true}]}
-    text: 'Sądem właściwym dla rozpatrzenia sporów wynikających z niniejszej umowy będzie sąd właściwy miejsmiejscowo cowego ze względu na siedzibę
+    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 125, end: 146, bold: true}]}
+    text: 'Sądem właściwym dla rozpatrzenia sporów wynikających z niniejszej umowy będzie sąd właściwy miejscowo ze względu na siedzibę
       Administratora danych. '
   - {p: 71, role: spacer}
   - {p: 72, role: spacer}

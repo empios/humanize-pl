@@ -250,7 +250,7 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: W przypadku gdy kwota uiszczona przez Najemcę tytułem zaliczki, określona w § 6, nie będzie pokrywać wszystkich kosztów, do których zapłaty
-    jest On zobowiązany na postawie § 5 ust. 1, jest on zobowiązany dokonać płatności różnicy w terminie 7 dni od przedstawienia rachunków.
+    jest On zobowiązany na podstawie § 5 ust. 1, jest on zobowiązany dokonać płatności różnicy w terminie 7 dni od przedstawienia rachunków.
 - p: 49
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 194, end: 244, italic: true}]}
@@ -407,7 +407,7 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 10), kind: decimal, src: auto, level: 0}}
   text: "niezwłocznego udostępnienia lokalu w celu usunięcia przez Wynajmującego lub odpowiednie Służby awarii mogącej wywołać szkodę. W przypadku\
-    \ nieobecności Najemy lub odmowy przez Niego dostępu do lokalu, Wynajmujący ma prawo wejść do lokalu\nw obecności funkcjonariusza Policji,\
+    \ nieobecności Najemcy lub odmowy przez Niego dostępu do lokalu, Wynajmujący ma prawo wejść do lokalu\nw obecności funkcjonariusza Policji,\
     \ Straży Miejskiej lub Straży Pożarnej. Jeżeli otwarcie lokalu nastąpiło pod nieobecność Najemcy, Wynajmujący jest obowiązany zabezpieczyć\
     \ lokal \ni znajdujące się w nim rzeczy do czasu przybycia Najemcy; z czynności tych sporządza się protokół;"
 - p: 83

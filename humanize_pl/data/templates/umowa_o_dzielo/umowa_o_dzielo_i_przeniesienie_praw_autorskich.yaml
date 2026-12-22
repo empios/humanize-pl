@@ -199,7 +199,7 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Wykonawca oświadcza, że dzieło zostanie przez niego wykonane osobiście, nie będzie stanowiło opracowania cudzego dzieła, a tym samym będą
-    mu przysługiwały do niego pełne prawa majątkowe, którymi będzie mógł rozporządzać w zakresie niezbędnym wykonywania niniejszej umowy.
+    mu przysługiwały do niego pełne prawa majątkowe, którymi będzie mógł rozporządzać w zakresie niezbędnym do wykonywania niniejszej umowy.
 - {p: 38, role: spacer}
 - p: 39
   role: clause_heading

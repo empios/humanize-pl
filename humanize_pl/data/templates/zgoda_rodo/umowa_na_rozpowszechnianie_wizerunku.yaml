@@ -171,11 +171,11 @@ blocks:
 - p: 40
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-  text: 'Z tytułu należytego i zgodnego z Umową udzielenia, a także z tytułu zobowiązania Udostępniający do niewypowiadania Zgody, Korzystający
+  text: 'Z tytułu należytego i zgodnego z Umową udzielenia, a także z tytułu zobowiązania Udostępniającego do niewypowiadania Zgody, Korzystający
     zapłaci Udostępniający wynagrodzenie w wysokości …………………….. zł (słownie: ……………………………..).'
   slots:
-  - {id: p40_1, span: [184, 194], type: amount, context: Udostępniający wynagrodzenie w wysokości ▢ zł}
-  - {id: p40_2, span: [208, 221], type: amount, context: w wysokości zł słownie ▢}
+  - {id: p40_1, span: [186, 196], type: amount, context: Udostępniający wynagrodzenie w wysokości ▢ zł}
+  - {id: p40_2, span: [210, 223], type: amount, context: w wysokości zł słownie ▢}
 - p: 41
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

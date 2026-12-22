@@ -43,7 +43,7 @@ blocks:
 - p: 7
   role: hint
   layout: {align: justify, size: 10.0}
-  text: (należy wskazać nawzę spółki oraz jej formę prawną np. z ograniczoną odpowiedzialnością)
+  text: (należy wskazać nazwę spółki oraz jej formę prawną np. z ograniczoną odpowiedzialnością)
   hint_for: 6
   hint_kind: instruction
 - {p: 8, role: spacer}

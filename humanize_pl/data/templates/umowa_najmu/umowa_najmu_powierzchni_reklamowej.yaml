@@ -161,8 +161,8 @@ blocks:
 - p: 36
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
-  text: Najemca jest zobowiązany udostępnić Udostępnić powierzchnię Wynajmującemu w celu wykonania prac i remontów obciążających Wynajmującego,
-    a także zastępczego wykonania przez Wynajmującego prac obciążających Najemcę.
+  text: Najemca jest zobowiązany udostępnić powierzchnię Wynajmującemu w celu wykonania prac i remontów obciążających Wynajmującego, a także zastępczego
+    wykonania przez Wynajmującego prac obciążających Najemcę.
 - p: 37
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}}
@@ -279,8 +279,8 @@ blocks:
 - p: 65
   role: item
   layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
-  text: 'zniszczenia powierzchni reklamowej używania przez Najemcę (nie obejmuje to zniszczeń powierzchni wynikającej z normalnego korzystania
-    z nieruchomości oraz znajdujących się w niej ruchomości); '
+  text: 'zniszczenia powierzchni reklamowej w trakcie używania przez Najemcę (nie obejmuje to zniszczeń powierzchni wynikających z normalnego
+    korzystania z nieruchomości oraz znajdujących się w niej ruchomości); '
 - p: 66
   role: item
   layout: {align: justify, indent: {left: 348, first: 360}, size: 10.0, marker: {text: '-', kind: bullet, src: manual, level: 2}}

@@ -238,10 +238,10 @@ blocks:
 - p: 57
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
-  text: W przypadku niedotrzymania zobowiązania określonego w ust. 1 i 2 powyżej spowoduje obowiązek zapłaty przez Zamawiającego kary umownej
-    w wysokości …….
+  text: Niedotrzymanie zobowiązania określonego w ust. 1 i 2 powyżej spowoduje obowiązek zapłaty przez Zamawiającego kary umownej w wysokości
+    …….
   slots:
-  - {id: p57_1, span: [146, 149], type: amount, context: kary umownej w wysokości ▢}
+  - {id: p57_1, span: [134, 137], type: amount, context: kary umownej w wysokości ▢}
 - p: 58
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

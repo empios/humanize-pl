@@ -132,7 +132,7 @@ blocks:
 - p: 26
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-  text: Dzierżawca zobowiązuje się wykonywać prawo dzierżawy wynikające z niniejszej Umowy zgodnie w wymaganiami prawidłowej gospodarki.
+  text: Dzierżawca zobowiązuje się wykonywać prawo dzierżawy wynikające z niniejszej Umowy zgodnie z wymaganiami prawidłowej gospodarki.
 - p: 27
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

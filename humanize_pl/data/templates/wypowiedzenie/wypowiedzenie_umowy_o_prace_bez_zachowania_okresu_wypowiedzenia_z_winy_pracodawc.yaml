@@ -74,21 +74,21 @@ blocks:
 - {p: 13, role: spacer}
 - p: 14
   role: body
-  layout: {align: justify, size: 10.0, spans: [{start: 198, end: 229, italic: true}, {start: 241, end: 254, italic: true}, {start: 282, end: 305,
-        italic: true}, {start: 378, end: 404, italic: true}]}
-  text: Niniejszym, działając w imieniu własnym, na podstawie na podstawie art. 30 § 1 pkt 3 w zw. z art. 55 ustawy z dnia 26 czerwca 1974 r.
-    - Kodeks pracy, rozwiązuje umowę o pracę zawartą dnia ………………….. (data podpisania umowy o pracę) w …………………. (miejscowość) pomiędzy mną, a ……………………….
-    (określenie pracodawcy) bez zachowania okresu wypowiedzenia, z uwagi na ……………………………………………………….. (powód rozwiązania umowy).
+  layout: {align: justify, size: 10.0, spans: [{start: 185, end: 216, italic: true}, {start: 228, end: 241, italic: true}, {start: 269, end: 292,
+        italic: true}, {start: 365, end: 391, italic: true}]}
+  text: Niniejszym, działając w imieniu własnym, na podstawie art. 30 § 1 pkt 3 w zw. z art. 55 ustawy z dnia 26 czerwca 1974 r. - Kodeks pracy,
+    rozwiązuje umowę o pracę zawartą dnia ………………….. (data podpisania umowy o pracę) w …………………. (miejscowość) pomiędzy mną, a ………………………. (określenie
+    pracodawcy) bez zachowania okresu wypowiedzenia, z uwagi na ……………………………………………………….. (powód rozwiązania umowy).
   slots:
-  - {id: data_podpisania_umowy_o_prace, span: [188, 197], type: date, hint: data podpisania umowy o pracę}
-  - {id: miejscowosc_2, span: [232, 240], type: place, hint: miejscowość}
-  - {id: okreslenie_pracodawcy, span: [271, 281], type: text, hint: określenie pracodawcy}
-  - {id: powod_rozwiazania_umowy, span: [354, 377], type: text, hint: powód rozwiązania umowy}
+  - {id: data_podpisania_umowy_o_prace, span: [175, 184], type: date, hint: data podpisania umowy o pracę}
+  - {id: miejscowosc_2, span: [219, 227], type: place, hint: miejscowość}
+  - {id: okreslenie_pracodawcy, span: [258, 268], type: text, hint: określenie pracodawcy}
+  - {id: powod_rozwiazania_umowy, span: [341, 364], type: text, hint: powód rozwiązania umowy}
   inline_hints:
-  - {span: [198, 229], text: data podpisania umowy o pracę}
-  - {span: [241, 254], text: miejscowość}
-  - {span: [282, 305], text: określenie pracodawcy}
-  - {span: [378, 403], text: powód rozwiązania umowy}
+  - {span: [185, 216], text: data podpisania umowy o pracę}
+  - {span: [228, 241], text: miejscowość}
+  - {span: [269, 292], text: określenie pracodawcy}
+  - {span: [365, 390], text: powód rozwiązania umowy}
 - {p: 15, role: spacer}
 - p: 16
   role: body

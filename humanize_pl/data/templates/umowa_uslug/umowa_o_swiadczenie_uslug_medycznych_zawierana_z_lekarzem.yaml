@@ -157,7 +157,7 @@ blocks:
 - p: 32
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 47, end: 69, bold: true}]}
-  text: Świadczenia zdrowotne będące przedmiotem umowy Przyjmujący zamówienie zobowiązuje się wykonać w szczególności zgodnie zasadami przyjętymi
+  text: Świadczenia zdrowotne będące przedmiotem umowy Przyjmujący zamówienie zobowiązuje się wykonać w szczególności zgodnie z zasadami przyjętymi
     w zakresie czynności wykonywanych przez lekarza specjalistę.
 - p: 33
   role: item
@@ -181,7 +181,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 23, bold: true}, {start: 212,
         end: 234, bold: true}]}
   text: 'Przyjmujący zamówienie zaopatruje się na swój koszt w odpowiednią ilość podstawowej odzieży ochronnej oraz obuwie robocze wymagane do
-    świadczenia usług wskazanych w § 1. zgodne z przepisami prawa w tym zakresie. Przyjmujący zamówienie jest obowiązany do noszenia tej odzieży
+    świadczenia usług wskazanych w § 1, zgodne z przepisami prawa w tym zakresie. Przyjmujący zamówienie jest obowiązany do noszenia tej odzieży
     i obuwia przy świadczeniu tych usług. '
 - {p: 37, role: spacer}
 - p: 38
@@ -285,7 +285,7 @@ blocks:
 - p: 61
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 22, bold: true}]}
-  text: Przyjmujący zamówienie zobowiązany jest do utrzymywania ważnego ubezpieczenia odpowiedzialności cywilnej, w tym zakresie oraz nie zmniejszania
+  text: Przyjmujący zamówienie zobowiązany jest do utrzymywania ważnego ubezpieczenia odpowiedzialności cywilnej, w tym zakresie oraz niezmniejszania
     jego zakresu, w stosunku do przedłożonej wraz z Umową polisy.
 - p: 62
   role: item

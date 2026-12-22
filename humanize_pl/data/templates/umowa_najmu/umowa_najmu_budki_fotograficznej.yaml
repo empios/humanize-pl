@@ -138,7 +138,7 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 22, end: 29, bold: true}]}
   text: Po zakończeniu najmu, Najemca obowiązany jest wydać Wynajmującemu fotobudkę w terminie …….. dni od ustania umowy w stanie niepogorszonym
-    nad użycie wynikające z prawidłowej, normalnej eksploatacji.
+    ponad zużycie wynikające z prawidłowej, normalnej eksploatacji.
   slots:
   - {id: p32_1, span: [87, 91], type: text, context: Wynajmującemu fotobudkę w terminie ▢ dni od}
 - p: 33

@@ -453,7 +453,7 @@ document:
   - p: 110
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
-    text: Niezbędne informacji w zakresie dostępu do świadczeń zdrowotnych można uzyskać …………………………
+    text: Niezbędne informacje w zakresie dostępu do świadczeń zdrowotnych można uzyskać …………………………
     slots:
     - {id: p110_1, span: [79, 89], type: text, context: świadczeń zdrowotnych można uzyskać ▢}
   - p: 111

@@ -412,7 +412,7 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 10), kind: decimal, src: auto, level: 0}}
   text: niezwłocznego udostępnienia lokalu w celu usunięcia przez Wynajmującego lub odpowiednie Służby awarii mogącej wywołać szkodę. W przypadku
-    nieobecności Najemy lub odmowy przez Niego dostępu do lokalu, Wynajmujący ma prawo wejść do lokalu w obecności funkcjonariusza Policji, Straży
+    nieobecności Najemcy lub odmowy przez Niego dostępu do lokalu, Wynajmujący ma prawo wejść do lokalu w obecności funkcjonariusza Policji, Straży
     Miejskiej lub Straży Pożarnej. Jeżeli otwarcie lokalu nastąpiło pod nieobecność Najemcy, Wynajmujący jest obowiązany zabezpieczyć lokal i
     znajdujące się w nim rzeczy do czasu przybycia Najemcy; z czynności tych sporządza się protokół.
 - p: 91

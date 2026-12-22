@@ -232,11 +232,11 @@ document:
   - p: 39
     role: body
     layout: {align: justify, size: 10.0, spans: [{start: 0, end: 14, bold: true}, {start: 31, end: 44, bold: true}, {start: 89, end: 102, bold: true},
-        {start: 156, end: 170, bold: true}, {start: 233, end: 247, bold: true}]}
+        {start: 156, end: 170, bold: true}, {start: 232, end: 246, bold: true}]}
     text: 'Zleceniobiorca ponosi względem Zleceniodawcy odpowiedzialność za szkody poniesione przez Zleceniodawcę a spowodowane zawinionym działaniem
       lub zaniechaniem Zleceniobiorcy,
 
-      a w szczególności nie dołożeniem należytej staranności przez Zleceniobiorcę przy wykonywaniu czynności, o których mowa w § 1.'
+      a w szczególności niedołożeniem należytej staranności przez Zleceniobiorcę przy wykonywaniu czynności, o których mowa w § 1.'
   - {p: 40, role: spacer}
   - p: 41
     role: clause_heading

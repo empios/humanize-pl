@@ -551,7 +551,7 @@ blocks:
 - p: 138
   role: item
   layout: {align: justify, size: 10.0, marker: {text: g), kind: lowerLetter, src: auto, level: 0}}
-  text: zwoływanie Walnego Zebrania Członków w razie nie zwołania walnego zebrania członków przez zarząd w określnym terminie.
+  text: zwoływanie Walnego Zebrania Członków w razie niezwołania walnego zebrania członków przez zarząd w określonym terminie.
 - {p: 139, role: spacer}
 - p: 140
   role: body

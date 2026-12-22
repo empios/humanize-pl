@@ -115,7 +115,7 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
   text: Wynajmujący oświadcza, że gabinet oraz jego wyposażenie spełnia wymogi ogólnobudowlane, sanitarne i instalacyjne określone przepisami
-    rozporządzenia Ministra Zdrowia z dnia z dnia 26 marca 2019 r. w sprawie szczegółowych wymagań, jakim powinny odpowiadać pomieszczenia i urządzenia
+    rozporządzenia Ministra Zdrowia z dnia 26 marca 2019 r. w sprawie szczegółowych wymagań, jakim powinny odpowiadać pomieszczenia i urządzenia
     podmiotu wykonującego działalność leczniczą (t.j. Dz.U.2022.402).
 - {p: 24, role: spacer}
 - p: 25

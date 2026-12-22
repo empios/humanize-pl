@@ -81,12 +81,12 @@ document:
     layout: {align: center, size: 14.0, bold: true}
     text: 'Wspólników Spółki ……………………………… '
     slots:
-    - {id: nalezy_wskazac_nawzw_spolki_oraz_jej_forme_prawn, span: [18, 30], type: text, hint: należy wskazać nawzw spółki oraz jej formę prawną
+    - {id: nalezy_wskazac_nazwe_spolki_oraz_jej_forme_prawn, span: [18, 30], type: text, hint: należy wskazać nazwę spółki oraz jej formę prawną
         np. z ograniczoną odpowiedzialnością}
   - p: 6
     role: hint
     layout: {align: justify, size: 10.0}
-    text: (należy wskazać nawzw spółki oraz jej formę prawną np. z ograniczoną odpowiedzialnością)
+    text: (należy wskazać nazwę spółki oraz jej formę prawną np. z ograniczoną odpowiedzialnością)
     hint_for: 5
     hint_kind: instruction
   - {p: 7, role: spacer}

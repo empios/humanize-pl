@@ -259,7 +259,7 @@ document:
   - p: 43
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
-    text: Koszy zawarcia niniejszej Umowy ponoszą obie strony po połowie.
+    text: Koszty zawarcia niniejszej Umowy ponoszą obie strony po połowie.
   - {p: 44, role: spacer}
   - {p: 45, role: spacer}
   - p: 46

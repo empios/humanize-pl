@@ -173,7 +173,7 @@ document:
   - p: 33
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 12, bold: true}]}
-    text: 'Przechowawca oświadcza, ze zapłata wynagrodzenia nastąpiła w dniu podpisania umowy. '
+    text: 'Przechowawca oświadcza, że zapłata wynagrodzenia nastąpiła w dniu podpisania umowy. '
   - {p: 34, role: spacer}
   - p: 35
     role: clause_heading

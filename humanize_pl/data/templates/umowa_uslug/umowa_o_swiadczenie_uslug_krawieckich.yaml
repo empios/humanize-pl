@@ -164,11 +164,11 @@ blocks:
 - p: 40
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
-  text: 'Płatność wynagrodzenia nastąpi przelew na rachunek bankowy Zleceniobiorcy o numerze: ……………………… w terminie ……… dni od dnia przedstawienia
+  text: 'Płatność wynagrodzenia nastąpi przelewem na rachunek bankowy Zleceniobiorcy o numerze: ……………………… w terminie ……… dni od dnia przedstawienia
     zatwierdzonej ewidencji czasu pracy.'
   slots:
-  - {id: p40_1, span: [85, 94], type: text, context: bankowy Zleceniobiorcy o numerze ▢ w terminie}
-  - {id: p40_2, span: [106, 109], type: text, context: o numerze w terminie ▢ dni od}
+  - {id: p40_1, span: [87, 96], type: text, context: bankowy Zleceniobiorcy o numerze ▢ w terminie}
+  - {id: p40_2, span: [108, 111], type: text, context: o numerze w terminie ▢ dni od}
 - p: 41
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

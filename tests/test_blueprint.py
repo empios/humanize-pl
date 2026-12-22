@@ -250,6 +250,142 @@ def test_no_shipped_text_repeats_a_corrected_typo() -> None:
         assert [text for text in _strings(payload) if typo.search(text)] == [], path.name
 
 
+def test_no_document_writes_a_word_or_a_phrase_twice_in_a_row() -> None:
+    """The dental lease dated its regulation "z dnia z dnia 26 marca 2019 r."."""
+    doubled = re.compile(
+        r"\b([^\W_]+(?:\s+[^\W_]+)+|[^\W\d_]{4,})\s+\1\b",
+        re.IGNORECASE,
+    )
+    assert doubled.search("rozporządzenia Ministra Zdrowia z dnia z dnia 26 marca 2019 r.")
+    assert doubled.search("zobowiązany udostępnić Udostępnić powierzchnię")
+    assert not doubled.search("____________\t____________")
+    for row in templates():
+        for block in row.document["blocks"]:
+            assert doubled.search(block["text"]) is None, f"{row.id} p{block['p']}"
+
+
+@pytest.mark.parametrize(
+    ("template_id", "wrong", "right"),
+    [
+        ("powierzenie_przetwarzania", "miejsmiejscowo cowego", "sąd właściwy miejscowo ze względu"),
+        ("regulamin_organizacyjny", "Niezbędne informacji", "Niezbędne informacje w zakresie"),
+        ("uchwala_spolki", "nawzw", "należy wskazać nazwę spółki"),
+        ("umowa_przechowywania_dokumentacji", ", ze zapłata", "oświadcza, że zapłata"),
+        ("umowa_zlecenia", "nie dołożeniem", "niedołożeniem należytej staranności"),
+        ("zamiana", "Koszy zawarcia", "Koszty zawarcia"),
+        ("statut/statut_stowarzyszenia", "nie zwołania", "w razie niezwołania"),
+        ("statut/statut_stowarzyszenia", "określnym", "przez zarząd w określonym terminie"),
+        ("uchwala_spolki/uchwala_spolki_w_sprawie_podzialu_zysku", "nawzw", "nazwę spółki"),
+        (
+            "uchwala_spolki/uchwala_spolki_w_sprawie_powolania_czlonka_zarzadu",
+            "nawzę",
+            "nazwę spółki",
+        ),
+        ("umowa_najmu/umowa_dzierzawy_nieruchomosci_rolnej", "zgodnie w ", "zgodnie z wymaganiami"),
+        ("umowa_najmu/umowa_najmu_budki_fotograficznej", " nad użycie", "ponad zużycie wynikające"),
+        (
+            "umowa_najmu/umowa_najmu_gabinetu_fizjoterapeutycznego",
+            "z dnia z dnia",
+            "Zdrowia z dnia 26 marca",
+        ),
+        (
+            "umowa_najmu/umowa_najmu_gabinetu_stomatologicznego",
+            "z dnia z dnia",
+            "Zdrowia z dnia 26 marca",
+        ),
+        ("umowa_najmu/umowa_najmu_instytucjonalnego", "Najemy lub", "nieobecności Najemcy lub"),
+        ("umowa_najmu/umowa_najmu_okazjonalnego_lokalu", "Najemy lub", "nieobecności Najemcy lub"),
+        (
+            "umowa_najmu/umowa_najmu_okazjonalnego_lokalu",
+            "na postawie",
+            "zobowiązany na podstawie § 5",
+        ),
+        (
+            "umowa_najmu/umowa_najmu_powierzchni_reklamowej",
+            "Udostępnić",
+            "zobowiązany udostępnić powierzchnię",
+        ),
+        (
+            "umowa_najmu/umowa_najmu_powierzchni_reklamowej",
+            "reklamowej używania",
+            "powierzchni reklamowej w trakcie używania przez Najemcę",
+        ),
+        (
+            "umowa_najmu/umowa_najmu_powierzchni_reklamowej",
+            "wynikającej z normalnego",
+            "zniszczeń powierzchni wynikających z normalnego",
+        ),
+        (
+            "umowa_o_dzielo/umowa_o_dzielo_i_przeniesienie_praw_autorskich",
+            "niezbędnym wykonywania",
+            "w zakresie niezbędnym do wykonywania niniejszej umowy",
+        ),
+        (
+            "umowa_posrednictwa/umowa_posrednictwa_w_najmie_z_klauzula_wylacznosci",
+            "W przypadku niedotrzymania zobowiązania",
+            "Niedotrzymanie zobowiązania określonego w ust. 1 i 2 powyżej spowoduje obowiązek",
+        ),
+        (
+            "umowa_posrednictwa/umowa_posrednictwa_w_sprowadzeniu_pojazdu_z_usa",
+            "nie dokonania",
+            "w szczególności niedokonania płatności",
+        ),
+        (
+            "umowa_uslug/umowa_o_swiadczenie_uslug_krawieckich",
+            "nastąpi przelew na",
+            "nastąpi przelewem na rachunek",
+        ),
+        (
+            "umowa_uslug/umowa_o_swiadczenie_uslug_medycznych_zawierana_z_lekarzem",
+            "zgodnie zasadami",
+            "zgodnie z zasadami przyjętymi",
+        ),
+        (
+            "umowa_uslug/umowa_o_swiadczenie_uslug_medycznych_zawierana_z_lekarzem",
+            "§ 1. zgodne",
+            "wskazanych w § 1, zgodne z przepisami",
+        ),
+        (
+            "umowa_uslug/umowa_o_swiadczenie_uslug_medycznych_zawierana_z_lekarzem",
+            "nie zmniejszania",
+            "oraz niezmniejszania jego zakresu",
+        ),
+        (
+            "umowa_uslug/umowa_o_wspolpracy_b2b_z_fizjoterapeuta",
+            "nie zmniejszania",
+            "oraz niezmniejszania jego zakresu",
+        ),
+        (
+            "wypowiedzenie/wypowiedzenie_umowy_o_prace_bez_zachowania_okresu_wypowiedzenia"
+            "_z_winy_pracodawc",
+            "na podstawie na podstawie",
+            "w imieniu własnym, na podstawie art. 30 § 1 pkt 3",
+        ),
+        (
+            "zgoda_rodo/umowa_na_rozpowszechnianie_wizerunku",
+            "Udostępniający do niewypowiadania",
+            "z tytułu zobowiązania Udostępniającego do niewypowiadania Zgody",
+        ),
+    ],
+)
+def test_a_corrected_wording_stands(template_id: str, wrong: str, right: str) -> None:
+    texts = _strings(_template(template_id).document)
+    assert [text for text in texts if wrong in text] == []
+    assert any(right in text for text in texts)
+
+
+def test_no_blank_reaches_past_its_text_or_cuts_a_word() -> None:
+    """A correction that changes the length of a text moves the blanks after it."""
+    for row in templates():
+        for block in row.document["blocks"]:
+            text = block["text"]
+            for slot in block["slots"]:
+                where = f"{row.id} p{block['p']} {slot['id']}"
+                assert 0 <= slot["start"] < slot["end"] <= len(text), where
+                for edge in (slot["start"], slot["end"]):
+                    assert not re.match(r"[^\W_]{2}", text[max(edge - 1, 0) : edge + 1]), where
+
+
 def test_flow_reports_structure_on_the_output_text() -> None:
     from humanize_pl.config import Engine, Mode
     from humanize_pl.flows.base import FlowSettings, run_all_layers

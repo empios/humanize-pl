@@ -295,9 +295,9 @@ blocks:
     \ mowa w § 1 ust. 1."
 - p: 57
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 12, bold: true}, {start: 208,
-        end: 222, bold: true}]}
-  text: Usługodawca zobowiązany jest do utrzymywania ważnego ubezpieczenia odpowiedzialności cywilnej, w tym zakresie oraz nie zmniejszania jego
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 12, bold: true}, {start: 207,
+        end: 221, bold: true}]}
+  text: Usługodawca zobowiązany jest do utrzymywania ważnego ubezpieczenia odpowiedzialności cywilnej, w tym zakresie oraz niezmniejszania jego
     zakresu, w stosunku do przedłożonej wraz z umową polisy, która stanowi Załącznik nr 2 do niniejszej umowy.
 - {p: 58, role: spacer}
 - p: 59

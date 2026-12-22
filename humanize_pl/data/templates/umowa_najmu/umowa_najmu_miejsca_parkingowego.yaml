@@ -166,11 +166,11 @@ blocks:
 - p: 36
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-  text: 'Umowa najmu zostaje zawarta na czas nieokreślony od dnia ………… / na czas określony od dnia ………………….... do dnia……………………..….. '
+  text: 'Umowa najmu zostaje zawarta na czas nieokreślony od dnia ………… / na czas określony od dnia ………………….... do dnia ……………………..….. '
   slots:
   - {id: p36_1, span: [57, 61], type: date, context: czas nieokreślony od dnia ▢ na czas}
   - {id: p36_2, span: [90, 101], type: date, context: czas określony od dnia ▢ do dnia}
-  - {id: p36_3, span: [109, 122], type: date, context: od dnia do dnia ▢}
+  - {id: p36_3, span: [110, 123], type: date, context: od dnia do dnia ▢}
 - p: 37
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -229,15 +229,15 @@ blocks:
   role: body
   layout: {align: justify, size: 10.0}
   text: 'Jako zabezpieczenie wszelkich należności przysługujących Wynajmującemu od Najemcy z tytułu niniejszej umowy, Najemca wpłaci Wynajmującemu
-    w terminie do dnia ……. na rachunek bankowy…/gotówką …… kaucję w wysokości ………. (słownie: ……………….) złotych. Wpłacona kaucja nie podlega oprocentowaniu
+    w terminie do dnia ……. na rachunek bankowy …/gotówką …… kaucję w wysokości ………. (słownie: ……………….) złotych. Wpłacona kaucja nie podlega oprocentowaniu
     i podlega zwrotowi przez Wynajmującego na rzecz Najemcy po zakończeniu umowy najmu  w terminie … dni od dnia jej zakończenia.'
   slots:
   - {id: p49_1, span: [157, 160], type: date, context: w terminie do dnia ▢ na rachunek}
-  - {id: p49_5, span: [180, 181], type: text, context: dnia na rachunek bankowy ▢ gotówką kaucję}
-  - {id: p49_2, span: [190, 192], type: text, context: na rachunek bankowy gotówką ▢ kaucję w}
-  - {id: p49_3, span: [212, 216], type: amount, context: gotówką kaucję w wysokości ▢ złotych. Wpłacona}
-  - {id: p49_4, span: [227, 234], type: amount, context: kaucję w wysokości słownie ▢ złotych. Wpłacona}
-  - {id: p49_6, span: [383, 384], type: text, context: umowy najmu w terminie ▢ dni od}
+  - {id: p49_5, span: [181, 182], type: text, context: dnia na rachunek bankowy ▢ gotówką kaucję}
+  - {id: p49_2, span: [191, 193], type: text, context: na rachunek bankowy gotówką ▢ kaucję w}
+  - {id: p49_3, span: [213, 217], type: amount, context: gotówką kaucję w wysokości ▢ złotych. Wpłacona}
+  - {id: p49_4, span: [228, 235], type: amount, context: kaucję w wysokości słownie ▢ złotych. Wpłacona}
+  - {id: p49_6, span: [384, 385], type: text, context: umowy najmu w terminie ▢ dni od}
 - {p: 50, role: spacer}
 - p: 51
   role: clause_heading

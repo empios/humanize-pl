@@ -19,13 +19,13 @@ blocks:
 - p: 3
   role: party_alias
   layout: {align: justify, size: 10.0, spans: [{start: 91, end: 119, italic: true}]}
-  text: 'pomiędzy ……………………….., zamieszkałym/ą w …………………………… przy ul. ……………………., legitymującym/ą się dowodem osobistym/paszportem nr…………………., zwanym
-    dalej „Wydzierżawiającym”, '
+  text: 'pomiędzy ……………………….., zamieszkałym/ą w …………………………… przy ul. ……………………., legitymującym/ą się dowodem osobistym/paszportem nr ………………….,
+    zwanym dalej „Wydzierżawiającym”, '
   slots:
   - {id: p3_1, span: [9, 20], type: text, context: pomiędzy ▢ zamieszkałym ą}
   - {id: p3_2, span: [39, 50], type: place, context: pomiędzy zamieszkałym ą w ▢ przy ul.}
   - {id: p3_3, span: [60, 69], type: address, context: ą w przy ul. ▢ legitymującym ą}
-  - {id: p3_4, span: [122, 130], type: text, context: dowodem osobistym paszportem nr ▢ zwanym dalej}
+  - {id: p3_4, span: [123, 131], type: text, context: dowodem osobistym paszportem nr ▢ zwanym dalej}
   alias: Wydzierżawiającym
   alternatives: 4
 - p: 4

@@ -77,13 +77,13 @@ blocks:
 - p: 14
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
-  text: 'Wydzierżawiający oświadcza iż jest właścicielem gruntów rolnych, położonych we wsi……………… gm. ……..……………. o pow. ..………. ha, działki ewidencyjne
+  text: 'Wydzierżawiający oświadcza iż jest właścicielem gruntów rolnych, położonych we wsi ……………… gm. ……..……………. o pow. ..………. ha, działki ewidencyjne
     nr ……..………………… '
   slots:
-  - {id: p14_1, span: [82, 88], type: text, context: rolnych położonych we wsi ▢ gm. o}
-  - {id: p14_2, span: [93, 103], type: text, context: położonych we wsi gm. ▢ o pow.}
-  - {id: p14_3, span: [111, 117], type: text, context: wsi gm. o pow. ▢ ha działki}
-  - {id: p14_4, span: [145, 156], type: text, context: ha działki ewidencyjne nr ▢}
+  - {id: p14_1, span: [83, 89], type: text, context: rolnych położonych we wsi ▢ gm. o}
+  - {id: p14_2, span: [94, 104], type: text, context: położonych we wsi gm. ▢ o pow.}
+  - {id: p14_3, span: [112, 118], type: text, context: wsi gm. o pow. ▢ ha działki}
+  - {id: p14_4, span: [146, 157], type: text, context: ha działki ewidencyjne nr ▢}
 - p: 15
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -122,11 +122,11 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Za dzierżawę ww. gruntów dzierżawca będzie opłacał czynsz w wysokości ……………...…………………….……………….. płatny do dnia ………………………….. . na rachunek
-    bankowy……………………………………….
+    bankowy ……………………………………….
   slots:
   - {id: p23_1, span: [70, 95], type: amount, context: opłacał czynsz w wysokości ▢ płatny do}
   - {id: p23_2, span: [111, 125], type: date, context: wysokości płatny do dnia ▢ na rachunek}
-  - {id: p23_3, span: [145, 161], type: text, context: dnia na rachunek bankowy ▢}
+  - {id: p23_3, span: [146, 162], type: text, context: dnia na rachunek bankowy ▢}
 - p: 24
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

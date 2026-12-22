@@ -116,11 +116,11 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 24, bold: true}]}
   text: Przyjmującemu zamówienie przysługuje możliwość nieświadczenia usług objętych niniejszą umową przez okres do ……………………… dni roboczych rocznie
-    z zachowaniem prawa do wynagrodzenia w wysokości odpowiadającej……….. godzinom świadczenia usług (wg wynagrodzenia z § 7 ust. 1 umowy za świadczenie
+    z zachowaniem prawa do wynagrodzenia w wysokości odpowiadającej ……….. godzinom świadczenia usług (wg wynagrodzenia z § 7 ust. 1 umowy za świadczenie
     usług medycznych) za jeden dzień możliwości nieświadczenia usług.
   slots:
   - {id: p25_1, span: [108, 117], type: date, context: umową przez okres do ▢ dni roboczych}
-  - {id: p25_2, span: [203, 208], type: text, context: wynagrodzenia w wysokości odpowiadającej ▢ godzinom świadczenia}
+  - {id: p25_2, span: [204, 209], type: text, context: wynagrodzenia w wysokości odpowiadającej ▢ godzinom świadczenia}
 - p: 26
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}, spans: [{start: 43, end: 65, bold: true}, {start: 112,

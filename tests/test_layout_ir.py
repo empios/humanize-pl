@@ -158,7 +158,7 @@ def test_short_dots_a_postal_code_and_a_spaced_account_number_are_blanks() -> No
     assert blanks("w ..-… ……………… (miejscowość)") == ["..-… ………………"]
     assert blanks("nr: .. .... .... .... [numer rachunku]") == [".. .... .... ...."]
     assert blanks("wynosi … m2, z karą ___% w ciągu ... dni") == ["…", "___", "..."]
-    assert blanks("na rachunek bankowy…/gotówką ……") == ["…", "……"]
+    assert blanks("na rachunek bankowy …/gotówką ……") == ["…", "……"]
     # one "…" is a blank only on its own: these trail off or mark words left out
     assert blanks("wspieranie…): i tak dalej… (…) /…/ [ … ] a potem …") == []
 
@@ -311,6 +311,18 @@ def test_no_template_leaves_dots_outside_a_blank() -> None:
         if not any(s["start"] <= run.start() and run.end() <= s["end"] for s in b["slots"])
     }
     assert bare == {("umowa_o_prace", 24), ("statut/statut_stowarzyszenia", 33)}
+
+
+def test_no_blank_sticks_to_the_word_before_it() -> None:
+    """ "na rachunek bankowy…" was filled "na rachunek bankowy12 1020 …"."""
+    stuck = [
+        f"{row.id} p{b['p']} {s['id']}"
+        for row in templates()
+        for b in row.document["blocks"]
+        for s in b["slots"]
+        if s["start"] and b["text"][s["start"] - 1].isalnum()
+    ]
+    assert stuck == []
 
 
 def test_a_blank_before_the_notice_period_is_named_after_it() -> None:

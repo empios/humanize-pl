@@ -366,10 +366,10 @@ blocks:
 - p: 86
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
-  text: 'Umowę spisano w …….… jednobrzmiących egzemplarzach, po….…… dla każdej ze stron. '
+  text: 'Umowę spisano w …….… jednobrzmiących egzemplarzach, po ….…… dla każdej ze stron. '
   slots:
   - {id: p86_1, span: [16, 20], type: place, context: Umowę spisano w ▢ jednobrzmiących egzemplarzach}
-  - {id: p86_2, span: [54, 58], type: text, context: w jednobrzmiących egzemplarzach po ▢ dla każdej}
+  - {id: p86_2, span: [55, 59], type: text, context: w jednobrzmiących egzemplarzach po ▢ dla każdej}
 - {p: 87, role: spacer}
 - p: 88
   role: clause_heading

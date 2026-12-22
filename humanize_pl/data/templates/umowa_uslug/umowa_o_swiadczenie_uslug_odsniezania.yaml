@@ -192,10 +192,10 @@ blocks:
 - p: 49
   role: body
   layout: {align: justify, size: 10.0}
-  text: Wykonanie niniejszej umowy nastąpi w okresie od ………………………….. do…………………..
+  text: Wykonanie niniejszej umowy nastąpi w okresie od ………………………….. do …………………..
   slots:
   - {id: p49_1, span: [48, 60], type: date, context: nastąpi w okresie od ▢ do}
-  - {id: p49_2, span: [63, 72], type: date, context: w okresie od do ▢}
+  - {id: p49_2, span: [64, 73], type: date, context: w okresie od do ▢}
 - {p: 50, role: spacer}
 - p: 51
   role: clause_heading

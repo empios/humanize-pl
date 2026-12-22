@@ -33,22 +33,22 @@ blocks:
 - {p: 8, role: spacer}
 - p: 9
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 10, end: 19, bold: true}, {start: 52,
-        end: 71, bold: true}, {start: 107, end: 228, bold: true}, {start: 316, end: 329, bold: true}, {start: 347, end: 393, bold: true}]}
-  text: Stawający [najemca] oświadcza, iż w dniu…………………………… [dzień/miesiąc/rok] pomiędzy nim, a ……………………………………………. [imię i nazwisko/firma, miejsce
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 10, end: 19, bold: true}, {start: 53,
+        end: 72, bold: true}, {start: 108, end: 229, bold: true}, {start: 317, end: 330, bold: true}, {start: 348, end: 394, bold: true}]}
+  text: Stawający [najemca] oświadcza, iż w dniu …………………………… [dzień/miesiąc/rok] pomiędzy nim, a ……………………………………………. [imię i nazwisko/firma, miejsce
     zamieszkania/siedziba i adres; nr i seria dokumentu tożsamości; PESEL; NIP wynajmującego] została zawarta umowa najmu okazjonalnego lokalu
     mieszkalnego położonego w ……………………... [miejscowość] przy ul. ………………… [ulica, numer domu, mieszkania, kod pocztowy].
   slots:
-  - {id: dzien_miesiac_rok, span: [40, 51], type: date, hint: dzień/miesiąc/rok}
-  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz, span: [88, 106], type: text, hint: 'imię i nazwisko/firma, miejsce zamieszkania/siedziba
+  - {id: dzien_miesiac_rok, span: [41, 52], type: date, hint: dzień/miesiąc/rok}
+  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz, span: [89, 107], type: text, hint: 'imię i nazwisko/firma, miejsce zamieszkania/siedziba
       i adres; nr i seria dokumentu tożsamości; PESEL; NIP wynajmującego'}
-  - {id: miejscowosc, span: [304, 315], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [339, 346], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {id: miejscowosc, span: [305, 316], type: place, hint: miejscowość}
+  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [340, 347], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
   inline_hints:
-  - {span: [52, 71], text: dzień/miesiąc/rok}
-  - {span: [107, 228], text: 'imię i nazwisko/firma, miejsce zamieszkania/siedziba i adres; nr i seria dokumentu tożsamości; PESEL; NIP wynajmującego'}
-  - {span: [316, 329], text: miejscowość}
-  - {span: [347, 392], text: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {span: [53, 72], text: dzień/miesiąc/rok}
+  - {span: [108, 229], text: 'imię i nazwisko/firma, miejsce zamieszkania/siedziba i adres; nr i seria dokumentu tożsamości; PESEL; NIP wynajmującego'}
+  - {span: [317, 330], text: miejscowość}
+  - {span: [348, 393], text: 'ulica, numer domu, mieszkania, kod pocztowy'}
 - p: 10
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 309, end: 322, bold: true}, {

@@ -42,27 +42,27 @@ blocks:
 - {p: 9, role: spacer}
 - p: 10
   role: body
-  layout: {align: justify, size: 10.0, spans: [{start: 70, end: 84, bold: true}, {start: 91, end: 149, bold: true}, {start: 263, end: 278, bold: true},
-      {start: 308, end: 328, bold: true}, {start: 393, end: 407, bold: true}, {start: 438, end: 482, bold: true}]}
-  text: 'Niniejszym jako właściciel/współwłaściciel lokalu położonego w …………………[miejscowość] przy ul……………………………..[ulica, numer domu, mieszkania,
+  layout: {align: justify, size: 10.0, spans: [{start: 70, end: 84, bold: true}, {start: 92, end: 150, bold: true}, {start: 264, end: 279, bold: true},
+      {start: 309, end: 329, bold: true}, {start: 394, end: 408, bold: true}, {start: 439, end: 483, bold: true}]}
+  text: 'Niniejszym jako właściciel/współwłaściciel lokalu położonego w …………………[miejscowość] przy ul ……………………………..[ulica, numer domu, mieszkania,
     kod pocztowy], oświadczam, iż w razie ustania stosunku najmu wynikającego z umowy najmu okazjonalnego zawartej pomiędzy ……………. [dane najemcy]
     (dalej jako Najemca) a ……………..[dane wynajmującego], dotyczącego najmu lokalu mieszkalnego położonego w …………………………… [miejscowość] przy ul.
     ………................. [ulica, numer domu, mieszkania, kod pocztowy], wyrażam zgodę na przeniesienie oraz zamieszkanie Najemcy oraz  osób z
     nim zamieszkujących w należącym do mnie lokalu, wskazanym w niniejszym oświadczeniu. '
   slots:
   - {id: miejscowosc, span: [63, 70], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [91, 104], type: text, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
-  - {id: dane_najemcy, span: [256, 262], type: text, hint: dane najemcy}
-  - {id: dane_wynajmujacego, span: [301, 308], type: text, hint: dane wynajmującego}
-  - {id: miejscowosc_2, span: [381, 392], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_kod_pocztowy_2, span: [416, 436], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [92, 105], type: text, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {id: dane_najemcy, span: [257, 263], type: text, hint: dane najemcy}
+  - {id: dane_wynajmujacego, span: [302, 309], type: text, hint: dane wynajmującego}
+  - {id: miejscowosc_2, span: [382, 393], type: place, hint: miejscowość}
+  - {id: ulica_numer_domu_mieszkania_kod_pocztowy_2, span: [417, 437], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
   inline_hints:
   - {span: [70, 83], text: miejscowość}
-  - {span: [104, 149], text: 'ulica, numer domu, mieszkania, kod pocztowy'}
-  - {span: [263, 277], text: dane najemcy}
-  - {span: [308, 328], text: dane wynajmującego}
-  - {span: [393, 406], text: miejscowość}
-  - {span: [437, 482], text: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {span: [105, 150], text: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {span: [264, 278], text: dane najemcy}
+  - {span: [309, 329], text: dane wynajmującego}
+  - {span: [394, 407], text: miejscowość}
+  - {span: [438, 483], text: 'ulica, numer domu, mieszkania, kod pocztowy'}
 - {p: 11, role: spacer}
 - {p: 12, role: spacer}
 - {p: 13, role: spacer}

@@ -57,16 +57,16 @@ blocks:
 - {p: 9, role: spacer}
 - p: 10
   role: item
-  layout: {size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 150, end: 166, italic: true}, {start: 181, end: 191,
-        bold: true}, {start: 193, end: 280, italic: true}]}
-  text: '............................................ (oznaczenie pracodawcy – imię i nazwisko lub firma), z siedzibą przy ul.................................
+  layout: {size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 151, end: 167, italic: true}, {start: 182, end: 192,
+        bold: true}, {start: 194, end: 281, italic: true}]}
+  text: '............................................ (oznaczenie pracodawcy – imię i nazwisko lub firma), z siedzibą przy ul. ................................
     (adres siedziby), zwanym dalej Pracodawcą, (jeżeli pracodawcą nie jest osoba fizyczna, należy podać NIP oraz osobę reprezentującą)'
   slots:
   - {id: oznaczenie_pracodawcy_imie_i_nazwisko_lub_firma, span: [0, 44], type: text, hint: oznaczenie pracodawcy – imię i nazwisko lub firma}
-  - {id: adres_siedziby, span: [116, 149], type: address, hint: adres siedziby}
+  - {id: adres_siedziby, span: [118, 150], type: address, hint: adres siedziby}
   inline_hints:
   - {span: [45, 96], text: oznaczenie pracodawcy – imię i nazwisko lub firma}
-  - {span: [150, 166], text: adres siedziby}
+  - {span: [151, 167], text: adres siedziby}
 - {p: 11, role: spacer}
 - p: 12
   role: item

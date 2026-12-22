@@ -181,13 +181,13 @@ document:
     - {span: [46, 102], text: 'miejsce lub miejsca, w których ma być świadczona praca'}
   - p: 31
     role: item
-    layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 78, end: 105,
+    layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 79, end: 106,
           italic: true}]}
-    text: 'wymiar czasu pracy..........................................................; (np. pełen etat, 1/2 etatu) '
+    text: 'wymiar czasu pracy ..........................................................; (np. pełen etat, 1/2 etatu) '
     slots:
-    - {id: np_pelen_etat_1_2_etatu, span: [18, 76], type: text, hint: 'np. pełen etat, 1/2 etatu'}
+    - {id: np_pelen_etat_1_2_etatu, span: [19, 77], type: text, hint: 'np. pełen etat, 1/2 etatu'}
     inline_hints:
-    - {span: [78, 105], text: 'np. pełen etat, 1/2 etatu'}
+    - {span: [79, 106], text: 'np. pełen etat, 1/2 etatu'}
   - p: 32
     role: item
     layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}}

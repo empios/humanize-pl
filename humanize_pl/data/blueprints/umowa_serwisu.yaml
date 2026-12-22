@@ -364,12 +364,12 @@ document:
   - p: 67
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
-    text: Wynagrodzenie, o którym mowa w ust. 1 powyżej będzie płatne przelewem na rachunek bankowy Wykonawcy prowadzony przez ….. o numerze…….
+    text: Wynagrodzenie, o którym mowa w ust. 1 powyżej będzie płatne przelewem na rachunek bankowy Wykonawcy prowadzony przez ….. o numerze …….
       niezwłocznie, jednakże nie później niż w terminie ….. dni od dnia otrzymania faktury VAT przez Zamawiającego.
     slots:
     - {id: p67_1, span: [117, 120], type: person, context: bankowy Wykonawcy prowadzony przez ▢ o numerze}
-    - {id: p67_2, span: [130, 133], type: text, context: prowadzony przez o numerze ▢ niezwłocznie jednakże}
-    - {id: p67_3, span: [184, 187], type: text, context: później niż w terminie ▢ dni od}
+    - {id: p67_2, span: [131, 134], type: text, context: prowadzony przez o numerze ▢ niezwłocznie jednakże}
+    - {id: p67_3, span: [185, 188], type: text, context: później niż w terminie ▢ dni od}
   - p: 68
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

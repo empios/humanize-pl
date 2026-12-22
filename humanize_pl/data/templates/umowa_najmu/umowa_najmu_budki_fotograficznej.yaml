@@ -158,14 +158,14 @@ blocks:
 - p: 37
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-  text: Umowa zawarta zostaje na okres ……… godzin/dni/tygodni/miesięcy, tj. od dnia …………………… do dnia ……………….. / od godziny ………….. do godziny………………..
+  text: Umowa zawarta zostaje na okres ……… godzin/dni/tygodni/miesięcy, tj. od dnia …………………… do dnia ……………….. / od godziny ………….. do godziny ………………..
     .
   slots:
   - {id: p37_1, span: [31, 34], type: text, context: zawarta zostaje na okres ▢ godzin dni}
   - {id: p37_2, span: [76, 84], type: date, context: miesięcy tj. od dnia ▢ do dnia}
   - {id: p37_3, span: [93, 101], type: date, context: od dnia do dnia ▢ od godziny}
   - {id: p37_4, span: [115, 121], type: text, context: do dnia od godziny ▢ do godziny}
-  - {id: p37_5, span: [132, 141], type: text, context: od godziny do godziny ▢}
+  - {id: p37_5, span: [133, 142], type: text, context: od godziny do godziny ▢}
   alternatives: 5
 - p: 38
   role: item

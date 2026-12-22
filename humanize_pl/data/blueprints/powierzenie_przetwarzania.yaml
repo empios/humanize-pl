@@ -290,11 +290,11 @@ document:
   - {p: 50, role: spacer}
   - p: 51
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 101, end: 102, italic: true}]}
-    text: Niniejsza umowa obowiązuje od dnia jej zawarcia przez czas nieokreślony/określony od …………. do………………. .
+    layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 102, end: 103, italic: true}]}
+    text: Niniejsza umowa obowiązuje od dnia jej zawarcia przez czas nieokreślony/określony od …………. do ………………. .
     slots:
     - {id: p51_1, span: [85, 90], type: date, context: czas nieokreślony określony od ▢ do}
-    - {id: p51_2, span: [93, 101], type: date, context: nieokreślony określony od do ▢}
+    - {id: p51_2, span: [94, 102], type: date, context: nieokreślony określony od do ▢}
   - p: 52
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 67, end: 130, italic: true}]}

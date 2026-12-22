@@ -124,14 +124,14 @@ blocks:
   text: § 2
 - p: 26
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 238, end: 475, italic: true}]}
-  text: "Najemca będzie mógł świadczyć usługi w wymienionym wyżej lokalu w dniach …………. w godzinach od………………... lub zapis alternatywny:  Najemca\
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 239, end: 476, italic: true}]}
+  text: "Najemca będzie mógł świadczyć usługi w wymienionym wyżej lokalu w dniach …………. w godzinach od ………………... lub zapis alternatywny:  Najemca\
     \ będzie mógł świadczyć usługi \nw wymienionym wyżej lokalu bez ograniczeń czasowych [24h/365 dni w roku] (wskazanie, kiedy Najemca będzie\
     \ świadczył usługi w wynajmowanym lokalu, można tutaj wpisać, inny przedział czasowy. Wskazać, czy korzystanie z lokalu będzie się odbywało\
     \ jednocześnie w tych samych godzinach przez właściciela i najemcę). "
   slots:
   - {id: p26_1, span: [73, 78], type: text, context: wyżej lokalu w dniach ▢ w godzinach}
-  - {id: p26_2, span: [93, 102], type: date, context: dniach w godzinach od ▢ lub zapis}
+  - {id: p26_2, span: [94, 103], type: date, context: dniach w godzinach od ▢ lub zapis}
 - p: 27
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

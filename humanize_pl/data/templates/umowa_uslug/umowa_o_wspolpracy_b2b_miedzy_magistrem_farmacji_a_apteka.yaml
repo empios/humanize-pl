@@ -183,11 +183,11 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 11, bold: true}]}
   text: Usługodawcy przysługuje możliwość nieświadczenia usług objętych niniejszą umową przez okres do ……………………… dni roboczych rocznie z zachowaniem
-    prawa do wynagrodzenia w wysokości odpowiadającej……… godzinom świadczenia usług (według wynagrodzenia z § 6 ust. 1 umowy) za jeden dzień możliwości
-    nieświadczenia usług.
+    prawa do wynagrodzenia w wysokości odpowiadającej ……… godzinom świadczenia usług (według wynagrodzenia z § 6 ust. 1 umowy) za jeden dzień
+    możliwości nieświadczenia usług.
   slots:
   - {id: p40_1, span: [95, 104], type: date, context: umową przez okres do ▢ dni roboczych}
-  - {id: p40_2, span: [190, 193], type: text, context: wynagrodzenia w wysokości odpowiadającej ▢ godzinom świadczenia}
+  - {id: p40_2, span: [191, 194], type: text, context: wynagrodzenia w wysokości odpowiadającej ▢ godzinom świadczenia}
 - p: 41
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}, spans: [{start: 43, end: 54, bold: true}, {start: 101,

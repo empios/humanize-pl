@@ -199,10 +199,10 @@ blocks:
 - p: 46
   role: body
   layout: {align: justify, size: 10.0}
-  text: 'Zlecenie opisane w § 1 wykonywane będzie w okresie od ………………………….. do………………….. / bezterminowo. '
+  text: 'Zlecenie opisane w § 1 wykonywane będzie w okresie od ………………………….. do ………………….. / bezterminowo. '
   slots:
   - {id: p46_1, span: [54, 66], type: date, context: będzie w okresie od ▢ do bezterminowo.}
-  - {id: p46_2, span: [69, 78], type: date, context: w okresie od do ▢ bezterminowo.}
+  - {id: p46_2, span: [70, 79], type: date, context: w okresie od do ▢ bezterminowo.}
 - {p: 47, role: spacer}
 - p: 48
   role: clause_heading

@@ -285,9 +285,9 @@ class Numbering:
 _FILL_RUN = re.compile(r"(?:…|\.)+(?:[-–](?:…|\.)+)?|_{3,}")
 _FILL_MIN_WEIGHT = 4  # "…." and "...." are blanks: "w terminie …. dni"
 # A single "…" may also trail off or mark words left out ("i tak dalej…", "(…)"):
-# it is a blank only between spaces, before more text ("wynosi … m2"), or closing
-# a variant ("na rachunek bankowy…/gotówką").
-_LONE_FILL = re.compile(r"(?<=\s)(?:…|\.{3})(?=\s+[^\s)\]])|(?<=\w)(?:…|\.{3})(?=/)")
+# it is a blank only after a space, before more text ("wynosi … m2") or the slash
+# that closes a variant ("na rachunek bankowy …/gotówką").
+_LONE_FILL = re.compile(r"(?<=\s)(?:…|\.{3})(?=/|\s+[^\s)\]])")
 # A line ending in a blank, whose field may carry on to the next line.
 _FILL_TAIL = re.compile(r"(?:…|\.{3,}|_{3,})\s*$")
 # At most this many words for a line to read as a section heading ("UZASADNIENIE").

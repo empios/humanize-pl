@@ -116,9 +116,9 @@ blocks:
 - p: 29
   role: body
   layout: {align: justify, size: 10.0}
-  text: Celem/celami Stowarzyszenia jest prowadzenie działalności………………………………………………………….. …………………………………………………………………..…………………………………………………………………………….
+  text: Celem/celami Stowarzyszenia jest prowadzenie działalności ………………………………………………………….. …………………………………………………………………..…………………………………………………………………………….
   slots:
-  - {id: p29_1, span: [57, 139], type: content, context: Stowarzyszenia jest prowadzenie działalności ▢}
+  - {id: p29_1, span: [58, 140], type: content, context: Stowarzyszenia jest prowadzenie działalności ▢}
 - p: 30
   role: blank_line
   layout: {align: justify, size: 10.0}

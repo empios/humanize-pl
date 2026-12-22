@@ -239,7 +239,7 @@ blocks:
 - p: 58
   role: body
   layout: {align: justify, indent: {right: -6}, size: 10.0}
-  text: 'Umowa została sporządzona w dwóch jednobrzmiących egzemplarz po jednej dla każdej ze stron. '
+  text: 'Umowa została sporządzona w dwóch jednobrzmiących egzemplarzach, po jednym dla każdej ze stron. '
 - {p: 59, role: spacer}
 - p: 60
   role: signature_line

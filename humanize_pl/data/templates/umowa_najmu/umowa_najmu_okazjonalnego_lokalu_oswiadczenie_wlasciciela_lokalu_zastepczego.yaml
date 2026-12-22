@@ -8,6 +8,9 @@ blocks:
   role: body
   layout: {align: justify, size: 10.0, spans: [{start: 0, end: 14, bold: true}, {start: 15, end: 95, italic: true}]}
   text: Załącznik nr … (należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu)
+  slots:
+  - {id: p0_1, span: [13, 14], type: text, hint: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu', context: Załącznik
+      nr ▢}
   inline_hints:
   - {span: [15, 95], text: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu'}
   optional: true

@@ -176,7 +176,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Każdej ze Stron przysługuje prawo rozwiązania niniejszej umowy z zachowaniem ………… okresu wypowiedzenia.
   slots:
-  - {id: p37_1, span: [77, 81], type: text, context: niniejszej umowy z zachowaniem ▢ okresu wypowiedzenia.}
+  - {id: p37_1, span: [77, 81], type: text, hint: okres wypowiedzenia, context: niniejszej umowy z zachowaniem ▢ okresu wypowiedzenia.}
 - p: 38
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -233,9 +233,11 @@ blocks:
     i podlega zwrotowi przez Wynajmującego na rzecz Najemcy po zakończeniu umowy najmu  w terminie … dni od dnia jej zakończenia.'
   slots:
   - {id: p49_1, span: [157, 160], type: date, context: w terminie do dnia ▢ na rachunek}
-  - {id: p49_2, span: [190, 192], type: text, context: na rachunek bankowy… gotówką ▢ kaucję w}
+  - {id: p49_5, span: [180, 181], type: text, context: dnia na rachunek bankowy ▢ gotówką kaucję}
+  - {id: p49_2, span: [190, 192], type: text, context: na rachunek bankowy gotówką ▢ kaucję w}
   - {id: p49_3, span: [212, 216], type: amount, context: gotówką kaucję w wysokości ▢ złotych. Wpłacona}
   - {id: p49_4, span: [227, 234], type: amount, context: kaucję w wysokości słownie ▢ złotych. Wpłacona}
+  - {id: p49_6, span: [383, 384], type: text, context: umowy najmu w terminie ▢ dni od}
 - {p: 50, role: spacer}
 - p: 51
   role: clause_heading

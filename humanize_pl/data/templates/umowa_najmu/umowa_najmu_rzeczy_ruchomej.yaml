@@ -339,7 +339,7 @@ blocks:
   text: (postanowienie przy umowie zawartej na czas nieoznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem …….. okresu wypowiedzenia
     ze skutkiem na koniec miesiąca.
   slots:
-  - {id: p72_1, span: [111, 115], type: text, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p72_1, span: [111, 115], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
 - p: 73
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 54, italic: true}]}
@@ -347,7 +347,7 @@ blocks:
     ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie mowy, w szczególności takich
     jak: '
   slots:
-  - {id: p73_1, span: [108, 112], type: text, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p73_1, span: [108, 112], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
 - p: 74
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}

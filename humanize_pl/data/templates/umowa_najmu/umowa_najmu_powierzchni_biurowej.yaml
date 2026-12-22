@@ -107,6 +107,7 @@ blocks:
   layout: {align: justify, indent: {right: -6}, size: 10.0, spans: [{start: 37, end: 41, bold: true}]}
   text: Powierzchnia Przedmiotu najmu wynosi … m2 (……… metrów kwadratowych).
   slots:
+  - {id: p25_2, span: [37, 38], type: text, context: Powierzchnia Przedmiotu najmu wynosi ▢ m2}
   - {id: p25_1, span: [43, 46], type: text, context: Przedmiotu najmu wynosi m2 ▢ metrów kwadratowych}
 - {p: 26, role: spacer}
 - p: 27

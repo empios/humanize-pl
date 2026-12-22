@@ -240,7 +240,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Umowę może wypowiedzieć każda ze stron z zachowaniem …………… okresu wypowiedzenia ze skutkiem na koniec miesiąca kalendarzowego.
   slots:
-  - {id: p57_1, span: [53, 58], type: text, context: ze stron z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p57_1, span: [53, 58], type: text, hint: okres wypowiedzenia, context: ze stron z zachowaniem ▢ okresu wypowiedzenia}
 - p: 58
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

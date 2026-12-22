@@ -264,7 +264,7 @@ blocks:
   text: Każda ze stron może rozwiązać umowę w drodze pisemnego wypowiedzenia z zachowaniem …………………… okresu wypowiedzenia ze skutkiem na koniec
     miesiąca kalendarzowego.
   slots:
-  - {id: p61_1, span: [83, 91], type: text, context: pisemnego wypowiedzenia z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p61_1, span: [83, 91], type: text, hint: okres wypowiedzenia, context: pisemnego wypowiedzenia z zachowaniem ▢ okresu wypowiedzenia}
 - {p: 62, role: spacer}
 - p: 63
   role: clause_heading

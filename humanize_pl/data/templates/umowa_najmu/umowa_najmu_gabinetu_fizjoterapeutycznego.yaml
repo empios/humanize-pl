@@ -269,16 +269,22 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: W przypadku opóźnienia Najemcy w uiszczeniu czynszu najmu lub innych opłat określonych w niniejszej umowie, Wynajmujący ma prawo naliczyć
     odsetki ustawowe za opóźnienie oraz karę umowną w wysokości ___% miesięcznego czynszu za każdy rozpoczęty tydzień zwłoki.
+  slots:
+  - {id: p56_1, span: [198, 201], type: amount, context: karę umowną w wysokości ▢% miesięcznego czynszu}
 - p: 57
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: W razie rozwiązania umowy z przyczyn leżących po stronie Najemcy przed upływem okresu najmu, Najemca zobowiązuje się do zapłaty kary umownej
     w wysokości równowartości ___-krotności miesięcznego czynszu, chyba że wypowiedzenie nastąpiło zgodnie z warunkami określonymi w umowie.
+  slots:
+  - {id: p57_1, span: [167, 170], type: text, context: umownej w wysokości równowartości ▢-krotności miesięcznego}
 - p: 58
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: W przypadku naruszenia przez Najemcę postanowień dotyczących użytkowania lokalu, w tym jego podnajmu bez zgody Wynajmującego, Najemca
     zapłaci karę umowną w wysokości ___ zł za każde naruszenie.
+  slots:
+  - {id: p58_1, span: [166, 169], type: amount, context: karę umowną w wysokości ▢ zł za}
 - p: 59
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

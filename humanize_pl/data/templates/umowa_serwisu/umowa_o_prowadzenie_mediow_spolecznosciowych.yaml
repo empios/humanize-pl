@@ -313,7 +313,7 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: 'Każda ze stron może rozwiązać umowę w drodze pisemnego wypowiedzenia z zachowaniem ……………………………………………… okresu wypowiedzenia. '
   slots:
-  - {id: p72_1, span: [83, 101], type: text, context: pisemnego wypowiedzenia z zachowaniem ▢ okresu wypowiedzenia.}
+  - {id: p72_1, span: [83, 101], type: text, hint: okres wypowiedzenia, context: pisemnego wypowiedzenia z zachowaniem ▢ okresu wypowiedzenia.}
 - {p: 73, role: spacer}
 - {p: 74, role: spacer}
 - p: 75

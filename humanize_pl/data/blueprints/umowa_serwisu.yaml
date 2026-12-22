@@ -359,6 +359,7 @@ document:
       \ VAT wystawionej przez Wykonawcę w dniu odbioru serwisu internetowego przez Zamawiającego."
     slots:
     - {id: p66_1, span: [21, 23], type: text, context: Wykonawca w terminie ▢ dni od}
+    - {id: p66_3, span: [104, 105], type: amount, context: zaliczkę w kwocie brutto ▢}
     - {id: p66_2, span: [116, 119], type: amount, context: w kwocie brutto słownie ▢ złotych brutto}
   - p: 67
     role: item

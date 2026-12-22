@@ -157,6 +157,10 @@ def test_short_dots_a_postal_code_and_a_spaced_account_number_are_blanks() -> No
     assert blanks("w terminie …. dni, zgodnie z k.p.") == ["…."]
     assert blanks("w ..-… ……………… (miejscowość)") == ["..-… ………………"]
     assert blanks("nr: .. .... .... .... [numer rachunku]") == [".. .... .... ...."]
+    assert blanks("wynosi … m2, z karą ___% w ciągu ... dni") == ["…", "___", "..."]
+    assert blanks("na rachunek bankowy…/gotówką ……") == ["…", "……"]
+    # one "…" is a blank only on its own: these trail off or mark words left out
+    assert blanks("wspieranie…): i tak dalej… (…) /…/ [ … ] a potem …") == []
 
 
 def test_a_caption_names_its_blank_across_the_unit_or_year_written_after_it() -> None:
@@ -293,6 +297,29 @@ def test_shipped_templates_mark_the_blanks_and_captions_the_rules_find() -> None
             layout_ir.classify([fresh])
             if fresh.role != "hint":
                 assert b["inline_hints"] == fresh.inline_hints, where
+
+
+def test_no_template_leaves_dots_outside_a_blank() -> None:
+    """A "…" or "___" without a slot was printed as it stood in the finished
+    contract, and nobody was asked for the value. Two paragraphs keep dots that
+    are no blank: a caption under one ("od……… do………") and a list trailing off."""
+    bare = {
+        (row.id, b["p"])
+        for row in templates()
+        for b in row.document["blocks"]
+        for run in re.finditer(r"…|\.{2,}|_{2,}", b["text"])
+        if not any(s["start"] <= run.start() and run.end() <= s["end"] for s in b["slots"])
+    }
+    assert bare == {("umowa_o_prace", 24), ("statut/statut_stowarzyszenia", 33)}
+
+
+def test_a_blank_before_the_notice_period_is_named_after_it() -> None:
+    """ "z zachowaniem ………… okresu wypowiedzenia" has no caption to name the blank."""
+    for row in templates():
+        for b in row.document["blocks"]:
+            for s in b["slots"]:
+                if re.match(r"\s+okresu wypowiedzenia", b["text"][s["end"] :]):
+                    assert s["hint"] == "okres wypowiedzenia", f"{row.id} p{b['p']}"
 
 
 def test_no_template_leaves_two_spaces_beside_a_blank_or_a_caption() -> None:

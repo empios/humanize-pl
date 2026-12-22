@@ -338,7 +338,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 6, bold: true}]}
   text: Strony umowy mogą rozwiązać umowę z zachowaniem ………… okresu wypowiedzenia ze skutkiem na koniec miesiąca kalendarzowego.
   slots:
-  - {id: p66_1, span: [48, 52], type: text, context: rozwiązać umowę z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p66_1, span: [48, 52], type: text, hint: okres wypowiedzenia, context: rozwiązać umowę z zachowaniem ▢ okresu wypowiedzenia}
 - p: 67
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 26, end: 38, bold: true}, {start: 78,

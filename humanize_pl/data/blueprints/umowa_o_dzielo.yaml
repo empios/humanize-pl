@@ -222,6 +222,7 @@ document:
       … dni (ilość dni) roboczych od dnia otrzymania przez Wykonawcę całkowitej zapłaty wynagrodzenia, o którym mowa w ust. 1 powyżej.
     slots:
     - {id: adres_e_mail, span: [106, 113], type: address, hint: adres e-mail}
+    - {id: ilosc_dni, span: [137, 138], type: text, hint: ilość dni}
     inline_hints:
     - {span: [114, 128], text: adres e-mail}
     - {span: [143, 154], text: ilość dni}

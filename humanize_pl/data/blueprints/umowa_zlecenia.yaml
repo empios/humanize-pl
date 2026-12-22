@@ -247,7 +247,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: 'Każda ze Stron ma prawo rozwiązać niniejszą umowę z zachowaniem ………… okresu wypowiedzenia ze skutkiem na koniec miesiąca kalendarzowego. '
     slots:
-    - {id: p42_1, span: [64, 68], type: text, context: niniejszą umowę z zachowaniem ▢ okresu wypowiedzenia}
+    - {id: p42_1, span: [64, 68], type: text, hint: okres wypowiedzenia, context: niniejszą umowę z zachowaniem ▢ okresu wypowiedzenia}
   - p: 43
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 13, bold: true}]}

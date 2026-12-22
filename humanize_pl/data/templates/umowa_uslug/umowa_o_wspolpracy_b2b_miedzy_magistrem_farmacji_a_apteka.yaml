@@ -316,7 +316,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
   text: Umowa może być rozwiązana przez każdą ze Stron z zachowaniem ……………… okresu wypowiedzenia, ze skutkiem na koniec miesiąca kalendarzowego.
   slots:
-  - {id: p66_1, span: [61, 67], type: text, context: ze Stron z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p66_1, span: [61, 67], type: text, hint: okres wypowiedzenia, context: ze Stron z zachowaniem ▢ okresu wypowiedzenia}
 - p: 67
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}

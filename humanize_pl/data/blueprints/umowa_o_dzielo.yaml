@@ -65,10 +65,10 @@ document:
   - p: 4
     role: party_alias
     layout: {align: justify, size: 10.0, spans: [{start: 14, end: 43, italic: true}, {start: 135, end: 163, italic: true}, {start: 337, end: 379,
-          italic: true}, {start: 407, end: 416, bold: true}]}
+          italic: true}, {start: 394, end: 403, bold: true}]}
     text: ………………………………… (imię i nazwisko Wykonawcy), PESEL ..................., zamieszkałym w ..................., przy ul. ...................
       (adres miejsca zamieszkania), legitymującym się dowodem osobistym seria i numer ............................................... wydanym przez
-      ........................................................... (nazwa organu, który wydał dowód osobisty), zwanym dalej zwanym dalej Wykonawcą,
+      ........................................................... (nazwa organu, który wydał dowód osobisty), zwanym dalej Wykonawcą,
     slots:
     - {id: imie_i_nazwisko_wykonawcy, span: [0, 13], type: person, hint: imię i nazwisko Wykonawcy}
     - {id: p4_2, span: [49, 68], type: pesel, context: PESEL ▢ zamieszkałym w}
@@ -90,10 +90,10 @@ document:
   - p: 8
     role: party_alias
     layout: {align: justify, size: 10.0, spans: [{start: 14, end: 45, italic: true}, {start: 139, end: 167, italic: true}, {start: 341, end: 383,
-          italic: true}, {start: 411, end: 423, bold: true}]}
+          italic: true}, {start: 398, end: 410, bold: true}]}
     text: '………………………………… (imię i nazwisko Zamawiającego), PESEL ..................., zamieszkałym w ..................., przy ul. ...................
       (adres miejsca zamieszkania), legitymującym się dowodem osobistym seria i numer ............................................... wydanym przez
-      ........................................................... (nazwa organu, który wydał dowód osobisty), zwanym dalej zwanym dalej Zamawiającym, '
+      ........................................................... (nazwa organu, który wydał dowód osobisty), zwanym dalej Zamawiającym, '
     slots:
     - {id: imie_i_nazwisko_zamawiajacego, span: [0, 13], type: person, hint: imię i nazwisko Zamawiającego}
     - {id: p8_2, span: [53, 72], type: pesel, context: PESEL ▢ zamieszkałym w}

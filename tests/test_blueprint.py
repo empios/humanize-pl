@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 
 import pytest
 import yaml
 
 from humanize_pl.blueprint import (
     BLUEPRINT_DIR,
+    TEMPLATE_DIR,
     BlueprintError,
     DocumentBlueprint,
     Section,
@@ -223,6 +225,29 @@ def test_blueprint_files_are_valid_yaml_on_disk() -> None:
     for path in BLUEPRINT_DIR.glob("*.yaml"):
         payload = yaml.safe_load(path.read_text(encoding="utf-8"))
         assert payload["category"] and payload["sections"]
+
+
+def _strings(node: object) -> list[str]:
+    if isinstance(node, dict):
+        node = list(node.values())
+    if isinstance(node, list):
+        return [text for child in node for text in _strings(child)]
+    return [node] if isinstance(node, str) else []
+
+
+def test_no_shipped_text_repeats_a_corrected_typo() -> None:
+    """The lease read "określonych w ustawy z dnia …" ("w" takes "ustawie" there),
+    the contract for work "zwanym dalej zwanym dalej Wykonawcą"."""
+    typo = re.compile(
+        r"\bwe?\s+(?:ustawy|umowy|kodeksu|regulaminu|rozporządzenia|statutu)\b"
+        r"|\bzwan\w+\s+dalej\s+zwan\w+\s+dalej\b",
+        re.IGNORECASE,
+    )
+    assert typo.search("na zasadach określonych w ustawy z dnia 21 czerwca 2001 r.")
+    assert typo.search("zwanym dalej zwanym dalej Wykonawcą")
+    for path in [*BLUEPRINT_DIR.glob("*.yaml"), *TEMPLATE_DIR.glob("*/*.yaml")]:
+        payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+        assert [text for text in _strings(payload) if typo.search(text)] == [], path.name
 
 
 def test_flow_reports_structure_on_the_output_text() -> None:

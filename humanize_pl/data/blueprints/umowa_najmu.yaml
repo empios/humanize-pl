@@ -193,7 +193,7 @@ document:
   - p: 26
     role: item
     layout: {align: justify, size: 11.0, marker: {text: '4.', kind: decimal, src: manual, level: 0}}
-    text: 4. Wynajmujący może podwyższyć czynsz na zasadach określonych w ustawy z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym
+    text: 4. Wynajmujący może podwyższyć czynsz na zasadach określonych w ustawie z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym
       zasobie gminy i o zmianie Kodeksu cywilnego.
   - {p: 27, role: spacer}
   - p: 28
@@ -247,7 +247,7 @@ document:
   - p: 40
     role: item
     layout: {align: justify, size: 11.0, marker: {text: '2.', kind: decimal, src: manual, level: 0}}
-    text: 2. Wynajmujący może wypowiedzieć Umowę wyłącznie z przyczyn i z zachowaniem terminów określonych w ustawy z dnia 21 czerwca 2001 r. o
+    text: 2. Wynajmujący może wypowiedzieć Umowę wyłącznie z przyczyn i z zachowaniem terminów określonych w ustawie z dnia 21 czerwca 2001 r. o
       ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego.
   - p: 41
     role: item

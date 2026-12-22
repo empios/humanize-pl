@@ -464,11 +464,11 @@ document:
   - p: 90
     role: item
     layout: {align: justify, size: 10.0, marker: {text: a., kind: lowerLetter, src: auto, level: 1}}
-    text: 'ze strony Zamawiającego: …….. (adres mailowy :…….., tel. …………);'
+    text: 'ze strony Zamawiającego: …….. (adres mailowy : …….., tel. …………);'
     slots:
     - {id: ze_strony_zamawiajacego, span: [25, 29], type: text, label: ze strony Zamawiającego}
-    - {id: ze_strony_zamawiajacego_2, span: [46, 50], type: text, label: ze strony Zamawiającego}
-    - {id: ze_strony_zamawiajacego_3, span: [57, 61], type: text, label: ze strony Zamawiającego}
+    - {id: ze_strony_zamawiajacego_2, span: [47, 51], type: text, label: ze strony Zamawiającego}
+    - {id: ze_strony_zamawiajacego_3, span: [58, 62], type: text, label: ze strony Zamawiającego}
   - p: 91
     role: item
     layout: {align: justify, size: 10.0, marker: {text: b., kind: lowerLetter, src: auto, level: 1}}

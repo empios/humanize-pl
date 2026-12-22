@@ -85,12 +85,12 @@ blocks:
 - p: 17
   role: body
   layout: {align: justify, size: 10.0}
-  text: Zwracam się z wnioskiem o wydanie mi świadectwa pracy dotyczącego łącznego okresu zatrudnienia w związku z zatrudnieniem mnie w dniu ……………………….r.
-    na podstawie umowy o (należy wskazać rodzaj umowy) o numerze ………………….. w …………………………
+  text: Zwracam się z wnioskiem o wydanie mi świadectwa pracy dotyczącego łącznego okresu zatrudnienia w związku z zatrudnieniem mnie w dniu ……………………….
+    r. na podstawie umowy o (należy wskazać rodzaj umowy) o numerze ………………….. w …………………………
   slots:
   - {id: p17_1, span: [133, 143], type: date, context: zatrudnieniem mnie w dniu ▢ r. na}
-  - {id: p17_2, span: [207, 216], type: text, context: umowy o o numerze ▢ w}
-  - {id: p17_3, span: [219, 229], type: place, context: o o numerze w ▢}
+  - {id: p17_2, span: [208, 217], type: text, context: umowy o o numerze ▢ w}
+  - {id: p17_3, span: [220, 230], type: place, context: o o numerze w ▢}
 - {p: 18, role: spacer}
 - {p: 19, role: spacer}
 - p: 20

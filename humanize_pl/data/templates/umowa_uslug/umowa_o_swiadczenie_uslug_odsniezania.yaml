@@ -165,7 +165,7 @@ blocks:
 - p: 42
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-  text: Za wykonanie przedmiotu umowy Zleceniodawca zapłaci Zleceniobiorcy wynagrodzenie w kwocie …………………….zł brutto miesięcznie.
+  text: Za wykonanie przedmiotu umowy Zleceniodawca zapłaci Zleceniobiorcy wynagrodzenie w kwocie ……………………. zł brutto miesięcznie.
   slots:
   - {id: p42_1, span: [90, 99], type: text, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ zł brutto}
 - p: 43

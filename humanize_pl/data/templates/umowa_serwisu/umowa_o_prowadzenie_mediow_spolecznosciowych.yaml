@@ -211,11 +211,11 @@ blocks:
 - p: 49
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-  text: Zleceniodawca zobowiązuje się za wykonanie/wykonywanie czynności wskazanych w § 1, zapłacić Zleceniobiorcy wynagrodzenie w kwocie ……………...
-    (słownie:……………………………… ……………………….. ) złotych brutto za każdą przepracowaną godzinę przez Zleceniobiorcę.
+  text: 'Zleceniodawca zobowiązuje się za wykonanie/wykonywanie czynności wskazanych w § 1, zapłacić Zleceniobiorcy wynagrodzenie w kwocie ……………...
+    (słownie: ……………………………… ……………………….. ) złotych brutto za każdą przepracowaną godzinę przez Zleceniobiorcę.'
   slots:
   - {id: p49_1, span: [130, 138], type: text, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ złotych brutto}
-  - {id: p49_2, span: [148, 172], type: amount, context: wynagrodzenie w kwocie słownie ▢ złotych brutto}
+  - {id: p49_2, span: [149, 173], type: amount, context: wynagrodzenie w kwocie słownie ▢ złotych brutto}
 - p: 50
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -249,11 +249,11 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: 'Naruszenie obowiązku z § 4 pkt 1 powoduje obowiązek zapłaty przez Zleceniobiorcę kary umownej na rzecz Zleceniodawcy w wysokości ……………..
-    (słownie:…………………………… ………………………………) złotych przelewem na konto bankowe Zleceniodawcy o nr ………………………………………… …………………………….. . '
+    (słownie: …………………………… ………………………………) złotych przelewem na konto bankowe Zleceniodawcy o nr ………………………………………… …………………………….. . '
   slots:
   - {id: p56_1, span: [129, 136], type: amount, context: rzecz Zleceniodawcy w wysokości ▢ złotych przelewem}
-  - {id: p56_2, span: [146, 170], type: amount, context: Zleceniodawcy w wysokości słownie ▢ złotych przelewem}
-  - {id: p56_3, span: [226, 257], type: text, context: bankowe Zleceniodawcy o nr ▢}
+  - {id: p56_2, span: [147, 171], type: amount, context: Zleceniodawcy w wysokości słownie ▢ złotych przelewem}
+  - {id: p56_3, span: [227, 258], type: text, context: bankowe Zleceniodawcy o nr ▢}
 - p: 57
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -263,11 +263,11 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
   text: 'Naruszenie obowiązku z § 4 pkt 3 powoduje obowiązek zapłaty przez Zleceniobiorcę kary umownej na rzecz Zleceniodawcy w wysokości ……………..
-    (słownie:…………………………… ………………………………) złotych przelewem na konto bankowe Zleceniodawcy o nr ……..………………………………… …………………………………….. . '
+    (słownie: …………………………… ………………………………) złotych przelewem na konto bankowe Zleceniodawcy o nr ……..………………………………… …………………………………….. . '
   slots:
   - {id: p58_1, span: [129, 136], type: amount, context: rzecz Zleceniodawcy w wysokości ▢ złotych przelewem}
-  - {id: p58_2, span: [146, 170], type: amount, context: Zleceniodawcy w wysokości słownie ▢ złotych przelewem}
-  - {id: p58_3, span: [226, 261], type: text, context: bankowe Zleceniodawcy o nr ▢}
+  - {id: p58_2, span: [147, 171], type: amount, context: Zleceniodawcy w wysokości słownie ▢ złotych przelewem}
+  - {id: p58_3, span: [227, 262], type: text, context: bankowe Zleceniodawcy o nr ▢}
 - {p: 59, role: spacer}
 - p: 60
   role: clause_heading

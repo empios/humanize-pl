@@ -313,14 +313,18 @@ def test_no_template_leaves_dots_outside_a_blank() -> None:
     assert bare == {("umowa_o_prace", 24), ("statut/statut_stowarzyszenia", 33)}
 
 
-def test_no_blank_sticks_to_the_word_before_it() -> None:
-    """ "na rachunek bankowy…" was filled "na rachunek bankowy12 1020 …"."""
+def test_no_blank_sticks_to_the_word_beside_it() -> None:
+    """ "na rachunek bankowy…" was filled "na rachunek bankowy12 1020 …", "……zł"
+    was filled "100zł" and "…… (nazwa banku)nr:" lost the space with its caption."""
     stuck = [
-        f"{row.id} p{b['p']} {s['id']}"
+        f"{row.id} p{b['p']}: {b['text'][max(edge - 12, 0) : edge + 12]!r}"
         for row in templates()
         for b in row.document["blocks"]
-        for s in b["slots"]
-        if s["start"] and b["text"][s["start"] - 1].isalnum()
+        for edge, beside in [
+            *((s["start"], r"[^\W_]|[,:]") for s in b["slots"]),
+            *((mark["end"] + 1, r"[^\W_]") for mark in b["slots"] + b["inline_hints"]),
+        ]
+        if re.fullmatch(beside, b["text"][max(edge - 1, 0) : edge])
     ]
     assert stuck == []
 

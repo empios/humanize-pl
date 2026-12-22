@@ -119,7 +119,7 @@ blocks:
   role: body
   layout: {align: justify, indent: {first: 708}, size: 10.0}
   text: 'Niniejszym działając w imieniu własnym, w związku z odebraniem wezwania do osobistego stawiennictwa na rozprawie, która została wyznaczona
-    na dzień _________r., celem przesłuchania mojej osoby w charakterze świadka, zwracam się z uprzejmym wnioskiem o zmianę wskazanego terminu
+    na dzień _________ r., celem przesłuchania mojej osoby w charakterze świadka, zwracam się z uprzejmym wnioskiem o zmianę wskazanego terminu
     przesłuchania. '
   slots:
   - {id: p28_1, span: [148, 157], type: date, context: została wyznaczona na dzień ▢ r. celem}

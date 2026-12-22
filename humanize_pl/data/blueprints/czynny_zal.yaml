@@ -51,7 +51,7 @@ document:
   - p: 0
     role: body
     layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 12, end: 23, italic: true}]}
-    text: …………………………… miejscowość, dnia ……………………r.
+    text: …………………………… miejscowość, dnia …………………… r.
     slots:
     - {id: p0_1, span: [0, 11], type: text, context: ▢ miejscowość dnia}
     - {id: p0_2, span: [30, 38], type: date, context: miejscowość dnia ▢ r.}

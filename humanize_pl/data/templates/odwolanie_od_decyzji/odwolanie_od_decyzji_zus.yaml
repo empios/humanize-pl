@@ -94,9 +94,9 @@ blocks:
 - p: 20
   role: field
   layout: {size: 10.0}
-  text: Znak:……………………………………
+  text: 'Znak: ……………………………………'
   slots:
-  - {id: znak, span: [5, 19], type: text, label: Znak}
+  - {id: znak, span: [6, 20], type: text, label: Znak}
 - {p: 21, role: spacer}
 - p: 22
   role: body

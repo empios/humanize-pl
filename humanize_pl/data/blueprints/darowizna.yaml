@@ -102,10 +102,10 @@ document:
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 42, end: 121, italic: true}]}
     text: Darczyńca oświadcza, iż jest właścicielem (należy wskazać szczegółowo informację o rzeczy będącej przedmiotem darowizny) o wartości
-      ……………….………zł (słownie ……………………………………).
+      ……………….……… zł (słownie ……………………………………).
     slots:
     - {id: p17_1, span: [132, 142], type: text, context: jest właścicielem o wartości ▢ zł}
-    - {id: p17_2, span: [154, 168], type: amount, context: o wartości zł słownie ▢}
+    - {id: p17_2, span: [155, 169], type: amount, context: o wartości zł słownie ▢}
   - p: 18
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

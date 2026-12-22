@@ -176,15 +176,15 @@ blocks:
 - p: 33
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 108, end: 121, italic: true},
-      {start: 163, end: 180, italic: true}]}
-  text: 'Najemca będzie uiszczał czynsz przelewem na rachunek bankowy Wynajmującego, prowadzony przez .............. (nazwa banku)nr: .. ....
+      {start: 164, end: 181, italic: true}]}
+  text: 'Najemca będzie uiszczał czynsz przelewem na rachunek bankowy Wynajmującego, prowadzony przez .............. (nazwa banku) nr: .. ....
     .... .... .... .... .... .... (numer rachunku).'
   slots:
   - {id: nazwa_banku, span: [93, 107], type: person, hint: nazwa banku}
-  - {id: numer_rachunku, span: [125, 162], type: text, hint: numer rachunku}
+  - {id: numer_rachunku, span: [126, 163], type: text, hint: numer rachunku}
   inline_hints:
   - {span: [108, 121], text: nazwa banku}
-  - {span: [163, 179], text: numer rachunku}
+  - {span: [164, 180], text: numer rachunku}
 - p: 34
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

@@ -294,6 +294,11 @@ def test_no_document_writes_a_word_or_a_phrase_twice_in_a_row() -> None:
             "Zdrowia z dnia 26 marca",
         ),
         ("umowa_najmu/umowa_najmu_instytucjonalnego", "Najemy lub", "nieobecności Najemcy lub"),
+        (
+            "umowa_najmu/umowa_najmu_okazjonalnego_lokalu_oswiadczenie_wlasciciela_lokalu_zastepczego",
+            "przy ul ",
+            "[miejscowość] przy ul. …",
+        ),
         ("umowa_najmu/umowa_najmu_okazjonalnego_lokalu", "Najemy lub", "nieobecności Najemcy lub"),
         (
             "umowa_najmu/umowa_najmu_okazjonalnego_lokalu",

@@ -49,16 +49,16 @@ blocks:
 - {p: 11, role: spacer}
 - p: 12
   role: party_alias
-  layout: {align: justify, size: 10.0, spans: [{start: 141, end: 149, bold: true}]}
-  text: '………...…….………………… zam. ……………………………………………. w ………………………………..nr dowodu osobistego:………………………………………, posiadającą nr PESEL …………….……….,
+  layout: {align: justify, size: 10.0, spans: [{start: 143, end: 151, bold: true}]}
+  text: '………...…….………………… zam. ……………………………………………. w ……………………………….. nr dowodu osobistego: ………………………………………, posiadającą nr PESEL …………….……….,
 
     zwanym dalej Kupującą,'
   slots:
   - {id: p12_1, span: [0, 16], type: text, context: ▢ zam. w}
   - {id: p12_2, span: [22, 40], type: text, context: zam. ▢ w nr}
   - {id: p12_3, span: [43, 57], type: place, context: zam. w ▢ nr dowodu}
-  - {id: p12_4, span: [78, 93], type: text, context: w nr dowodu osobistego ▢ posiadającą nr}
-  - {id: p12_5, span: [116, 126], type: pesel, context: osobistego posiadającą nr PESEL ▢ zwanym dalej}
+  - {id: p12_4, span: [80, 95], type: text, context: w nr dowodu osobistego ▢ posiadającą nr}
+  - {id: p12_5, span: [118, 128], type: pesel, context: osobistego posiadającą nr PESEL ▢ zwanym dalej}
   alias: Kupującą
 - {p: 13, role: spacer}
 - p: 14

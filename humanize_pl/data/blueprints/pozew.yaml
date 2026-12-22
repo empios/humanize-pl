@@ -372,19 +372,19 @@ document:
   - p: 62
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
-    text: Dowód (w tym miejscu należy wypisać wszystkie dowody stanowiące załącznik do pozwu) …………………… ;
+    text: Dowód (w tym miejscu należy wypisać wszystkie dowody stanowiące załącznik do pozwu) ……………………;
     slots:
     - {id: p62_1, span: [84, 92], type: text, context: Dowód ▢}
   - p: 63
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
-    text: Dowód …………………… ;
+    text: Dowód ……………………;
     slots:
     - {id: p63_1, span: [6, 14], type: text, context: Dowód ▢}
   - p: 64
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
-    text: Dowód …………………… ;
+    text: Dowód ……………………;
     slots:
     - {id: p64_1, span: [6, 14], type: text, context: Dowód ▢}
   - p: 65

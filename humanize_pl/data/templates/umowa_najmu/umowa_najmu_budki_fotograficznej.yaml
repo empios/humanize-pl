@@ -83,8 +83,8 @@ blocks:
   text: § 1
 - p: 22
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 88, end: 97, bold: true}]}
-  text: Przedmiotem umowy jest ……………………… wraz z wyposażeniem w postaci ………………………. , zwana dalej Fotobudką.
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 87, end: 96, bold: true}]}
+  text: Przedmiotem umowy jest ……………………… wraz z wyposażeniem w postaci ………………………., zwana dalej Fotobudką.
   slots:
   - {id: p22_1, span: [23, 32], type: text, context: Przedmiotem umowy jest ▢ wraz z}
   - {id: p22_2, span: [63, 73], type: text, context: z wyposażeniem w postaci ▢ zwana dalej}

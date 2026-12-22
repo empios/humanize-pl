@@ -97,15 +97,15 @@ document:
   - p: 13
     role: body
     layout: {align: justify, size: 10.0}
-    text: '………………………………………………………………………………………………, zamieszkałym/ą w …………………. , urodzonym/ą w dniu ………………… w …………………………, posiadającym/ą numer PESEL:
+    text: '………………………………………………………………………………………………, zamieszkałym/ą w …………………., urodzonym/ą w dniu ………………… w …………………………, posiadającym/ą numer PESEL:
       …………….., legitymującym/ą się dowodem osobistym seria i numer: ………………………….………………'
     slots:
     - {id: p13_1, span: [0, 36], type: text, context: ▢ zamieszkałym ą}
     - {id: p13_2, span: [55, 63], type: place, context: zamieszkałym ą w ▢ urodzonym ą}
-    - {id: p13_3, span: [85, 92], type: date, context: urodzonym ą w dniu ▢ w posiadającym}
-    - {id: p13_4, span: [95, 105], type: place, context: ą w dniu w ▢ posiadającym ą}
-    - {id: p13_5, span: [135, 142], type: pesel, context: posiadającym ą numer PESEL ▢ legitymującym ą}
-    - {id: p13_6, span: [197, 214], type: text, context: osobistym seria i numer ▢}
+    - {id: p13_3, span: [84, 91], type: date, context: urodzonym ą w dniu ▢ w posiadającym}
+    - {id: p13_4, span: [94, 104], type: place, context: ą w dniu w ▢ posiadającym ą}
+    - {id: p13_5, span: [134, 141], type: pesel, context: posiadającym ą numer PESEL ▢ legitymującym ą}
+    - {id: p13_6, span: [196, 213], type: text, context: osobistym seria i numer ▢}
     alternatives: 5
   - {p: 14, role: spacer}
   - p: 15

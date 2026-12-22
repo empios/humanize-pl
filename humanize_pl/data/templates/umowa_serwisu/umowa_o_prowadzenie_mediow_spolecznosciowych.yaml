@@ -212,7 +212,7 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: 'Zleceniodawca zobowiązuje się za wykonanie/wykonywanie czynności wskazanych w § 1, zapłacić Zleceniobiorcy wynagrodzenie w kwocie ……………...
-    (słownie: ……………………………… ……………………….. ) złotych brutto za każdą przepracowaną godzinę przez Zleceniobiorcę.'
+    (słownie: ……………………………… ………………………..) złotych brutto za każdą przepracowaną godzinę przez Zleceniobiorcę.'
   slots:
   - {id: p49_1, span: [130, 138], type: text, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ złotych brutto}
   - {id: p49_2, span: [149, 173], type: amount, context: wynagrodzenie w kwocie słownie ▢ złotych brutto}

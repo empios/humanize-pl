@@ -166,11 +166,11 @@ document:
     - {id: p21_1, span: [0, 149], type: text, context: ▢}
   - p: 22
     role: body
-    layout: {align: justify, size: 10.0, spans: [{start: 297, end: 345, italic: true}]}
-    text: '.....................................................................................................................................................                                                                                                         .                                          (należy
-      szczegółowo opisać całe zdarzenie)      '
+    layout: {align: justify, size: 10.0, spans: [{start: 193, end: 241, italic: true}]}
+    text: '.....................................................................................................................................................
+      .                                          (należy szczegółowo opisać całe zdarzenie)      '
     slots:
-    - {id: p22_1, span: [0, 149], type: text, context: ▢}
+    - {id: p22_1, span: [0, 150], type: text, context: ▢}
   - {p: 23, role: spacer}
   - {p: 24, role: spacer}
   - p: 25

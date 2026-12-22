@@ -21,13 +21,13 @@ blocks:
 - p: 5
   role: body
   layout: {align: justify, size: 10.0}
-  text: 'Ja, niżej podpisana …………… ………., prowadząca działalność gospodarczą pod firmą ………………………………. ………. , pod adresem ……………………………………, NIP: ……………….,
+  text: 'Ja, niżej podpisana …………… ………., prowadząca działalność gospodarczą pod firmą ………………………………. ………., pod adresem ……………………………………, NIP: ……………….,
     niniejszym:'
   slots:
   - {id: p5_1, span: [20, 30], type: text, context: Ja niżej podpisana ▢ prowadząca działalność}
   - {id: p5_2, span: [77, 95], type: company, context: działalność gospodarczą pod firmą ▢ pod adresem}
-  - {id: p5_3, span: [110, 124], type: address, context: pod firmą pod adresem ▢ NIP niniejszym}
-  - {id: p5_4, span: [131, 138], type: id_number, context: firmą pod adresem NIP ▢ niniejszym}
+  - {id: p5_3, span: [109, 123], type: address, context: pod firmą pod adresem ▢ NIP niniejszym}
+  - {id: p5_4, span: [130, 137], type: id_number, context: firmą pod adresem NIP ▢ niniejszym}
 - p: 6
   role: body
   layout: {align: justify, size: 10.0}

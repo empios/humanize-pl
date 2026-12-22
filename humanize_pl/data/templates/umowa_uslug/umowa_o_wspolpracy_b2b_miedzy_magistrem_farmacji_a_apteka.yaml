@@ -13,7 +13,7 @@ blocks:
 - p: 3
   role: body
   layout: {align: justify, size: 10.0, spans: [{start: 33, end: 46, italic: true}]}
-  text: 'Zawarta w dniu ………………… w ………………… (miejscowość) , '
+  text: 'Zawarta w dniu ………………… w ………………… (miejscowość), '
   slots:
   - {id: p3_1, span: [15, 22], type: date, context: Zawarta w dniu ▢ w}
   - {id: miejscowosc, span: [25, 32], type: place, hint: miejscowość}

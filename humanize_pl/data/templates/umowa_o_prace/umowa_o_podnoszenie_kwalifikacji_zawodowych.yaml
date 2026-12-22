@@ -12,22 +12,22 @@ blocks:
     '
 - p: 1
   role: party_alias
-  layout: {align: justify, size: 10.0, spans: [{start: 42, end: 55, italic: true}, {start: 103, end: 126, italic: true}, {start: 407, end: 417,
+  layout: {align: justify, size: 10.0, spans: [{start: 42, end: 55, italic: true}, {start: 102, end: 125, italic: true}, {start: 406, end: 416,
         bold: true}]}
-  text: 'W dniu ....................... r. w …………. (miejscowość) , pomiędzy: .................................. (oznaczenie pracodawcy) z siedzibą
+  text: 'W dniu ....................... r. w …………. (miejscowość), pomiędzy: .................................. (oznaczenie pracodawcy) z siedzibą
     w .............................................., wpisaną do rejestru przedsiębiorców prowadzonego przez .....................................
     pod numerem KRS ........................., reprezentowaną przez ..............................................., zwaną dalej „Pracodawcą”,'
   slots:
   - {id: p1_1, span: [7, 30], type: date, context: W dniu ▢ r. w}
   - {id: miejscowosc, span: [36, 41], type: place, hint: miejscowość}
-  - {id: oznaczenie_pracodawcy, span: [68, 102], type: text, hint: oznaczenie pracodawcy}
-  - {id: p1_4, span: [140, 186], type: place, context: pomiędzy z siedzibą w ▢ wpisaną do}
-  - {id: p1_5, span: [243, 280], type: person, context: rejestru przedsiębiorców prowadzonego przez ▢ pod numerem}
-  - {id: p1_6, span: [297, 322], type: id_number, context: przez pod numerem KRS ▢ reprezentowaną przez}
-  - {id: p1_7, span: [345, 392], type: person, context: numerem KRS reprezentowaną przez ▢ zwaną dalej}
+  - {id: oznaczenie_pracodawcy, span: [67, 101], type: text, hint: oznaczenie pracodawcy}
+  - {id: p1_4, span: [139, 185], type: place, context: pomiędzy z siedzibą w ▢ wpisaną do}
+  - {id: p1_5, span: [242, 279], type: person, context: rejestru przedsiębiorców prowadzonego przez ▢ pod numerem}
+  - {id: p1_6, span: [296, 321], type: id_number, context: przez pod numerem KRS ▢ reprezentowaną przez}
+  - {id: p1_7, span: [344, 391], type: person, context: numerem KRS reprezentowaną przez ▢ zwaną dalej}
   inline_hints:
   - {span: [42, 55], text: miejscowość}
-  - {span: [103, 126], text: oznaczenie pracodawcy}
+  - {span: [102, 125], text: oznaczenie pracodawcy}
   alias: Pracodawcą
 - {p: 2, role: spacer}
 - p: 3

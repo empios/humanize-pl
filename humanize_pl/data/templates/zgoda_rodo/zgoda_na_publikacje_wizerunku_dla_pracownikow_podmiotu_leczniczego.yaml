@@ -7,10 +7,10 @@ blocks:
 - p: 0
   role: blank_line
   layout: {align: right, indent: {first: 708}, size: 10.0}
-  text: …………………………..,  …………………………..
+  text: ………………………….., …………………………..
   slots:
   - {id: miejscowosc_data, span: [0, 12], type: date, hint: 'miejscowość, data'}
-  - {id: miejscowosc_data_2, span: [15, 27], type: date, hint: 'miejscowość, data'}
+  - {id: miejscowosc_data_2, span: [14, 26], type: date, hint: 'miejscowość, data'}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}

@@ -313,20 +313,23 @@ def test_no_template_leaves_dots_outside_a_blank() -> None:
     assert bare == {("umowa_o_prace", 24), ("statut/statut_stowarzyszenia", 33)}
 
 
-def test_no_blank_sticks_to_the_word_beside_it() -> None:
+def test_every_blank_is_spaced_as_its_value_reads() -> None:
     """ "na rachunek bankowy…" was filled "na rachunek bankowy12 1020 …", "……zł"
-    was filled "100zł" and "…… (nazwa banku)nr:" lost the space with its caption."""
-    stuck = [
+    was filled "100zł" and "…… (nazwa banku)nr:" lost the space with its caption;
+    "w …… (miejscowość) , pomiędzy" was filled "w Krakowie , pomiędzy"."""
+    before = re.compile(r"(?:[^\W_]|[,:]|[,:;][ \xa0]{2,}|[ \xa0][,:;][ \xa0]*)\Z")
+    after = re.compile(r"[^\W_]|[ \xa0]+[,.;:)](?![.…])")  # "……   ……": two columns
+    wrong = [
         f"{row.id} p{b['p']}: {b['text'][max(edge - 12, 0) : edge + 12]!r}"
         for row in templates()
         for b in row.document["blocks"]
-        for edge, beside in [
-            *((s["start"], r"[^\W_]|[,:]") for s in b["slots"]),
-            *((mark["end"] + 1, r"[^\W_]") for mark in b["slots"] + b["inline_hints"]),
+        for edge, found in [
+            *((s["start"], before.search(b["text"][: s["start"]])) for s in b["slots"]),
+            *((m["end"], after.match(b["text"][m["end"] :])) for m in b["slots"] + b["inline_hints"]),
         ]
-        if re.fullmatch(beside, b["text"][max(edge - 1, 0) : edge])
+        if found
     ]
-    assert stuck == []
+    assert wrong == []
 
 
 def test_a_blank_before_the_notice_period_is_named_after_it() -> None:

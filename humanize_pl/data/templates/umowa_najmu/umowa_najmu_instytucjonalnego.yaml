@@ -335,13 +335,13 @@ blocks:
 - p: 73
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
-  text: wydania Najemcy lokalu w dniu ............... ;
+  text: wydania Najemcy lokalu w dniu ...............;
   slots:
   - {id: p73_1, span: [30, 45], type: date, context: Najemcy lokalu w dniu ▢}
 - p: 74
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
-  text: sporządzenia, przy udziale Najemcy, protokołu zdawczo-odbiorczego w dniu ................... ;
+  text: sporządzenia, przy udziale Najemcy, protokołu zdawczo-odbiorczego w dniu ...................;
   slots:
   - {id: p74_1, span: [73, 92], type: date, context: zdawczo odbiorczego w dniu ▢}
 - p: 75

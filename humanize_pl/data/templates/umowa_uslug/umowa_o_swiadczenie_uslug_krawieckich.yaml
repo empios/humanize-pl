@@ -122,13 +122,13 @@ blocks:
 - p: 32
   role: item
   layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
-  text: ……………………………………… ,
+  text: ………………………………………,
   slots:
   - {id: p32_1, span: [0, 15], type: content, context: ▢}
 - p: 33
   role: item
   layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
-  text: ……………………………………… ,
+  text: ………………………………………,
   slots:
   - {id: p33_1, span: [0, 15], type: content, context: ▢}
 - p: 34

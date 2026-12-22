@@ -366,6 +366,11 @@ def test_no_document_writes_a_word_or_a_phrase_twice_in_a_row() -> None:
             "Udostępniający do niewypowiadania",
             "z tytułu zobowiązania Udostępniającego do niewypowiadania Zgody",
         ),
+        (
+            "zgoda_rodo/umowa_na_rozpowszechnianie_wizerunku",
+            "Udostępniający wynagrodzenie",
+            "Korzystający zapłaci Udostępniającemu wynagrodzenie w wysokości",
+        ),
     ],
 )
 def test_a_corrected_wording_stands(template_id: str, wrong: str, right: str) -> None:

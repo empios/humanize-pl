@@ -298,6 +298,8 @@ _PLACEHOLDER = re.compile(
 # Captions sit in round brackets or, in some templates, square ones:
 # "(miejscowość)", "[dzień/miesiąc/rok]".
 _PAREN_GROUPS = re.compile(r"\(([^()]+)\)|\[([^\[\]]+)\]")
+# One caption with brackets of its own: "(dane autora, (opcjonalnie) osoby reprezentującej)".
+_NESTED_CAPTION = re.compile(r"\((?:[^()]*\([^()]*\))+[^()]*\)")
 _CONDITIONAL = re.compile(
     r"dotyczy|nie jest obowiązkow|w przypadku|jeżeli|jeśli|tylko |opcjonaln|rekomenduje|fakultatyw"
     r"|o ile |skreślić|niepotrzebne",
@@ -308,6 +310,8 @@ _INSTRUCTION = re.compile(
     r"w przypadku|jeżeli|jeśli|zgodnie z",
     re.IGNORECASE,
 )
+# A note that asks for what the blank beside it is to hold: "(należy wskazać zakres) ………".
+_ASKS_INPUT = re.compile(r"\bnależy (?:wskazać|podać|opisać|wymienić|wypisać|wpisać)\b", re.IGNORECASE)
 _MANUAL_LABEL = _regex.compile(
     r"""^(?P<lead>\s*)
         (?P<label>
@@ -349,10 +353,11 @@ _CLOSING = re.compile(r"z\s+(?:wyrazami\s+)?(?:poważaniem|szacunkiem)\s*[,.]?",
 _CAPTION_GAP = re.compile(r"[\s;,.]{0,4}|[ \t ]+")
 # A caption in round brackets also names its blank across up to two lower-case
 # words that close the value, its unit or year: "……… złotych brutto (wysokość
-# wynagrodzenia)", "……… 2026 r. (data)". More words, or a capitalised one ("………
-# lub do rąk Sprzedawcy (pośrednika)"), leave the bracket to the sentence; a
-# square one may lead the next blank instead ("……… r. w [miejscowość] ………").
-_VALUE_TAIL = _regex.compile(r"[ \xa0]*(?:[\p{Ll}\d][\p{L}\d]*\.?[ \xa0]+){1,2}")
+# wynagrodzenia)", "……… 2026 r. (data)", "(słownie: ……… złotych) (kwota kary)".
+# More words, or a capitalised one ("……… lub do rąk Sprzedawcy (pośrednika)"),
+# leave the bracket to the sentence; a square one may lead the next blank
+# instead ("……… r. w [miejscowość] ………").
+_VALUE_TAIL = _regex.compile(r"[ \xa0]*(?:[\p{Ll}\d][\p{L}\d]*[.)]?[ \xa0]+){1,2}")
 # A run of dots a caption may name, with the dots that close it ("……………. r. (data)").
 _DOTS = re.compile(r"(?:…|\.{3,}|_{3,})[.…]*")
 # What follows the sentence's own period: nothing, or the next sentence.
@@ -714,6 +719,8 @@ def _hint_groups(text: str) -> list[str] | None:
         return None
     if stripped[0] == "(" and ")" not in stripped and _INSTRUCTION.search(stripped):
         return None if _TERM_DEFINITION.search(stripped) else [stripped[1:].strip()]
+    if _NESTED_CAPTION.fullmatch(stripped) and not _TERM_DEFINITION.search(stripped):
+        return [stripped[1:-1].strip()]
     groups = _captions(stripped)
     rest = stripped
     for start, end, _inner in reversed(groups):
@@ -742,7 +749,7 @@ def _split_captions(content: list[Block]) -> dict[int, list[int]]:
         if pos in split or not b.text.strip().startswith(("(", "[")):
             continue
         depth, parts = 0, []
-        for k in range(pos, min(pos + 3, len(content))):
+        for k in range(pos, min(pos + 4, len(content))):
             text = content[k].text
             depth += text.count("(") + text.count("[") - text.count(")") - text.count("]")
             parts.append(k)
@@ -791,7 +798,8 @@ def classify(blocks: list[Block]) -> None:
             b.hint_kind = (
                 "instruction" if len(joined) > 70 or _INSTRUCTION.search(joined) else "label"
             )
-            if _CONDITIONAL.search(joined):
+            # "(dane autora, (opcjonalnie) osoby reprezentującej)": a part is optional, not the field
+            if _CONDITIONAL.search(joined) and "(" not in joined:
                 b.condition = joined
             continue
 
@@ -856,8 +864,11 @@ def classify(blocks: list[Block]) -> None:
             plain = not _find_blanks(inner) or _INSTRUCTION.search(inner)
             runs = list(_DOTS.finditer(before))
             trails = runs and caption_follows({"start": start}, runs[-1].span(), b.text)
-            # "w [miejscowość] ………": a square-bracket caption may also lead its blank
-            leads = b.text[start] == "[" and re.match(r"[\s;,.]{0,4}(?:…|\.{3,}|_{3,})", b.text[end:])
+            # "w [miejscowość] ………", "(należy wskazać zakres) ………": a square-bracket
+            # caption, or a note on what to write, may also lead its blank
+            leads = (b.text[start] == "[" or _ASKS_INPUT.search(inner)) and re.match(
+                r"[\s;,.]{0,4}(?:…|\.{3,}|_{3,})", b.text[end:]
+            )
             if plain and (trails or leads):
                 b.inline_hints.append({"start": start, "end": end, "text": inner})
                 if _CONDITIONAL.search(inner):

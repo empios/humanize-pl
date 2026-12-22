@@ -240,7 +240,9 @@ document:
       \ w wysokości ……………………. zł (słownie: ………………. złotych) (wskazać kwotę kary umownej) za każde naruszenie. "
     slots:
     - {id: p39_1, span: [148, 157], type: amount, context: kara umowna w wysokości ▢ zł za}
-    - {id: p39_2, span: [171, 178], type: amount, context: w wysokości zł słownie ▢ złotych za}
+    - {id: p39_2, span: [171, 178], type: amount, hint: wskazać kwotę kary umownej, context: w wysokości zł słownie ▢ złotych za}
+    inline_hints:
+    - {span: [188, 216], text: wskazać kwotę kary umownej}
   - p: 40
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 8, bold: true}]}

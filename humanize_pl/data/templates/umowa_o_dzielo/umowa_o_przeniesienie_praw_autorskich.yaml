@@ -22,12 +22,15 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………
   slots:
-  - {id: p4_1, span: [0, 212], type: text, context: ▢}
+  - {id: p4_1, span: [0, 212], type: text, hint: 'miejsce na dane autora dzieła tj. imię i nazwisko/nazwa przedsiębiorstwa, dokładny adres zamieszkania/siedziby,
+      (opcjonalnie) wskazanie osoby reprezentującej w przypadku przedsiębiorstwa, numer i seria dokumentu tożsamości/NIP, REGON, KRS etc.', context: ▢}
 - p: 5
-  role: body
+  role: hint
   layout: {align: justify, indent: {left: 720}, size: 10.0, italic: true}
   text: (miejsce na dane autora dzieła tj. imię i nazwisko/nazwa przedsiębiorstwa, dokładny adres zamieszkania/siedziby, (opcjonalnie) wskazanie
     osoby reprezentującej w przypadku przedsiębiorstwa, numer i seria dokumentu tożsamości/NIP, REGON, KRS etc.)
+  hint_for: 4
+  hint_kind: instruction
 - {p: 6, role: spacer}
 - p: 7
   role: party_alias

@@ -98,7 +98,10 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
   text: (należy wskazać zakres obowiązków pracownika w związku z zawartą umową np. regularne uczęszczanie na zajęcia dydaktyczne) …………………………………
   slots:
-  - {id: p13_1, span: [122, 135], type: content, context: ▢}
+  - {id: p13_1, span: [122, 135], type: content, hint: należy wskazać zakres obowiązków pracownika w związku z zawartą umową np. regularne uczęszczanie
+      na zajęcia dydaktyczne, context: ▢}
+  inline_hints:
+  - {span: [0, 121], text: należy wskazać zakres obowiązków pracownika w związku z zawartą umową np. regularne uczęszczanie na zajęcia dydaktyczne}
 - p: 14
   role: item
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}

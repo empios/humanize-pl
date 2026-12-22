@@ -374,7 +374,10 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: Dowód (w tym miejscu należy wypisać wszystkie dowody stanowiące załącznik do pozwu) ……………………;
     slots:
-    - {id: p62_1, span: [84, 92], type: text, context: Dowód ▢}
+    - {id: p62_1, span: [84, 92], type: text, hint: w tym miejscu należy wypisać wszystkie dowody stanowiące załącznik do pozwu, context: Dowód
+        ▢}
+    inline_hints:
+    - {span: [6, 83], text: w tym miejscu należy wypisać wszystkie dowody stanowiące załącznik do pozwu}
   - p: 63
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}

@@ -242,13 +242,13 @@ blocks:
 - p: 54
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 7), kind: decimal, src: auto, level: 0}}
-  text: zaliczkę na poczet wykorzystania zimnej wody w wysokości ............ /miesiąc;
+  text: zaliczkę na poczet wykorzystania zimnej wody w wysokości ............/miesiąc;
   slots:
   - {id: p54_1, span: [57, 69], type: amount, context: zimnej wody w wysokości ▢ miesiąc}
 - p: 55
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 8), kind: decimal, src: auto, level: 0}}
-  text: zaliczkę na poczet wykorzystania ciepłej wody w wysokości ............ /miesiąc;
+  text: zaliczkę na poczet wykorzystania ciepłej wody w wysokości ............/miesiąc;
   slots:
   - {id: p55_1, span: [58, 70], type: amount, context: ciepłej wody w wysokości ▢ miesiąc}
 - p: 56

@@ -24,25 +24,36 @@ blocks:
 
     ……..……………………..'
   slots:
-  - {id: p2_1, span: [0, 12], type: text, context: ▢}
-  - {id: p2_2, span: [13, 25], type: text, context: ▢}
-  - {id: p2_3, span: [26, 40], type: text, context: ▢}
+  - {id: p2_1, span: [0, 12], type: text, hint: 'dane strony, która wypowiada umowę - Zleceniobiorcy, imię i nazwisko, adres; Zleceniodawcy, imię
+      i nazwisko, adres lub określenie firmy, adresu siedziby, NIP-u', context: ▢}
+  - {id: p2_2, span: [13, 25], type: text, hint: 'dane strony, która wypowiada umowę - Zleceniobiorcy, imię i nazwisko, adres; Zleceniodawcy,
+      imię i nazwisko, adres lub określenie firmy, adresu siedziby, NIP-u', context: ▢}
+  - {id: p2_3, span: [26, 40], type: text, hint: 'dane strony, która wypowiada umowę - Zleceniobiorcy, imię i nazwisko, adres; Zleceniodawcy,
+      imię i nazwisko, adres lub określenie firmy, adresu siedziby, NIP-u', context: ▢}
 - p: 3
-  role: body
+  role: hint
   layout: {size: 10.0, italic: true}
   text: '(dane strony, która wypowiada umowę - '
+  hint_for: 2
+  hint_kind: instruction
 - p: 4
-  role: body
+  role: hint
   layout: {size: 10.0, italic: true}
   text: Zleceniobiorcy, imię i nazwisko, adres;
+  hint_for: 2
+  hint_kind: instruction
 - p: 5
-  role: body
+  role: hint
   layout: {size: 10.0, italic: true}
   text: 'Zleceniodawcy, imię i nazwisko, adres lub '
+  hint_for: 2
+  hint_kind: instruction
 - p: 6
-  role: body
+  role: hint
   layout: {size: 10.0, italic: true}
   text: określenie firmy, adresu siedziby, NIP-u)
+  hint_for: 2
+  hint_kind: instruction
 - p: 7
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}

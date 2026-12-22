@@ -318,7 +318,8 @@ def test_every_blank_is_spaced_as_its_value_reads() -> None:
     was filled "100zł" and "…… (nazwa banku)nr:" lost the space with its caption;
     "w …… (miejscowość) , pomiędzy" was filled "w Krakowie , pomiędzy"."""
     before = re.compile(r"(?:[^\W_]|[,:]|[,:;][ \xa0]{2,}|[ \xa0][,:;][ \xa0]*)\Z")
-    after = re.compile(r"[^\W_]|[ \xa0]+[,.;:)](?![.…])")  # "……   ……": two columns
+    # "……   ……" are two columns, "…… / ……" two variants
+    after = re.compile(r"[^\W_]|[ \xa0]+(?:[,.;:)](?![.…])|/\w)")
     wrong = [
         f"{row.id} p{b['p']}: {b['text'][max(edge - 12, 0) : edge + 12]!r}"
         for row in templates()
@@ -339,6 +340,56 @@ def test_a_blank_before_the_notice_period_is_named_after_it() -> None:
             for s in b["slots"]:
                 if re.match(r"\s+okresu wypowiedzenia", b["text"][s["end"] :]):
                     assert s["hint"] == "okres wypowiedzenia", f"{row.id} p{b['p']}"
+
+
+def test_a_note_on_what_to_write_may_lead_its_blank_or_hold_brackets() -> None:
+    leading, legal, words = layout_ir.from_text(
+        "Dowód (należy wypisać wszystkie dowody) ………;\n"
+        "Zgodnie z ustawą (art. 5 Kodeksu cywilnego) ……… zobowiązuje się do zapłaty.\n"
+        "Kara w wysokości ……… zł (słownie: ……… złotych) (wskazać kwotę) za naruszenie."
+    )["blocks"]
+    assert [h["text"] for h in leading["inline_hints"]] == ["należy wypisać wszystkie dowody"]
+    assert legal["inline_hints"] == []  # a legal basis is the sentence's own
+    assert [h["text"] for h in words["inline_hints"]] == ["wskazać kwotę"]
+    # a part of the details is optional, not the field
+    author, note = layout_ir.from_text(
+        "………………………\n(miejsce na dane autora, (opcjonalnie) wskazanie osoby reprezentującej)"
+    )["blocks"]
+    assert (note["role"], note["hint_for"], author["optional"]) == ("hint", author["p"], False)
+    assert author["slots"][0]["hint"].endswith("(opcjonalnie) wskazanie osoby reprezentującej")
+
+
+def test_a_note_to_the_drafter_names_the_blank_beside_it() -> None:
+    """ "(należy szczegółowo opisać całe zdarzenie)" stood in the finished crime
+    report: a note no blank has for its caption is printed as text. A choice to
+    make ("należy wybrać") names no blank."""
+    note = re.compile(r"należy (?!wybrać)|\b(?:wpisać|wskazać|podać|opisać|miejsce na)\b|\bnp\.")
+    printed = []
+    for row in templates():
+        by_p = {b["p"]: b for b in row.document["blocks"]}
+        above = None
+        for b in row.document["blocks"]:
+            text, where = b["text"], f"{row.id} p{b['p']}"
+            if b["role"] == "hint":
+                target = by_p.get(b["hint_for"])
+                if note.search(text) and target and not target["slots"]:
+                    printed.append(where)
+                continue
+            if above and above["slots"] and re.fullmatch(r"\([^)]*|\(.*\(.*\).*\)", text.strip()):
+                printed.append(where)
+            captions = [h["start"] for h in b["inline_hints"]]
+            for m in re.finditer(r"\([^()]+\)", text):
+                beside = any(
+                    re.fullmatch(r"\W*(?:\w+\W+){0,2}", text[s["end"] : m.start()])
+                    if s["end"] <= m.start()
+                    else not text[m.end() : s["start"]].strip()
+                    for s in b["slots"]
+                )
+                if beside and note.search(m.group()) and m.start() not in captions:
+                    printed.append(where)
+            if b["role"] not in ("spacer", "pagebreak"):
+                above = b
+    assert printed == []
 
 
 def test_no_template_leaves_two_spaces_beside_a_blank_or_a_caption() -> None:

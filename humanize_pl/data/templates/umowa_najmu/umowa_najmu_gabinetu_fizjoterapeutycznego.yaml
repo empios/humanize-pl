@@ -198,12 +198,14 @@ blocks:
   text: 'Umowa zostaje zawarta na czas nieokreślony/określony, czyli od dnia ………….. do dnia ………….. (jeżeli umowa będzie zawarta na czas określony
     należy podać od kiedy do kiedy, bądź np. wskazać, iż umowa będzie zawarta na okres 6 miesięcy od dnia zawarcia niniejszej umowy). '
   slots:
-  - {id: p42_1, span: [68, 74], type: date, context: określony czyli od dnia ▢ do dnia}
+  - {id: p42_1, span: [68, 74], type: date, label: data początku najmu na czas określony, context: określony czyli od dnia ▢ do dnia}
   - {id: jezeli_umowa_bedzie_zawarta_na_czas_okreslony_na, span: [83, 89], type: date, hint: 'jeżeli umowa będzie zawarta na czas określony należy
-      podać od kiedy do kiedy, bądź np. wskazać, iż umowa będzie zawarta na okres 6 miesięcy od dnia zawarcia niniejszej umowy'}
+      podać od kiedy do kiedy, bądź np. wskazać, iż umowa będzie zawarta na okres 6 miesięcy od dnia zawarcia niniejszej umowy', label: data końca
+      najmu na czas określony}
   inline_hints:
   - {span: [90, 265], text: 'jeżeli umowa będzie zawarta na czas określony należy podać od kiedy do kiedy, bądź np. wskazać, iż umowa będzie zawarta
       na okres 6 miesięcy od dnia zawarcia niniejszej umowy'}
+  choices: [[30, 42], [43, 265]]
   optional: true
   condition: jeżeli umowa będzie zawarta na czas określony należy podać od kiedy do kiedy, bądź np. wskazać, iż umowa będzie zawarta na okres
     6 miesięcy od dnia zawarcia niniejszej umowy
@@ -221,16 +223,11 @@ blocks:
   role: clause_heading
   layout: {align: center, size: 12.0, bold: true, marker: {text: § 7, kind: paragraph, src: manual, level: 0}}
   text: § 7
-- p: 47
-  role: hint
-  layout: {align: justify, size: 10.0, bold: true}
-  text: (zapis dotyczący wyłącznie umowy zawartej na czas nieokreślony)
-  hint_for: 46
-  hint_kind: label
 - p: 48
   role: body
   layout: {align: justify, size: 10.0}
-  text: Każda ze stron może umowę wypowiedzieć z zachowaniem 3-miesięcznego okresu wypowiedzenia ze skutkiem na koniec miesiąca kalendarzowego.
+  text: Jeżeli umowa nie została zawarta na czas określony, każda ze stron może umowę wypowiedzieć z zachowaniem 3-miesięcznego okresu wypowiedzenia
+    ze skutkiem na koniec miesiąca kalendarzowego.
 - {p: 49, role: spacer}
 - p: 50
   role: clause_heading

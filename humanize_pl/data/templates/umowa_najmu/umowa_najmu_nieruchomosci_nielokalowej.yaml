@@ -205,39 +205,40 @@ blocks:
   text: Niniejsza umowa zawarta zostaje na czas oznaczony, od dnia ………………… do dnia ………………… (data początku i zakończenia obowiązywania umowy) /
     nieoznaczony począwszy od dnia ……………… (data początku obowiązywania umowy).
   slots:
-  - {id: p43_1, span: [59, 66], type: date, context: czas oznaczony od dnia ▢ do dnia}
-  - {id: data_poczatku_i_zakonczenia_obowiazywania_umowy, span: [75, 82], type: date, hint: data początku i zakończenia obowiązywania umowy}
-  - {id: data_poczatku_obowiazywania_umowy, span: [166, 172], type: date, hint: data początku obowiązywania umowy}
+  - {id: p43_1, span: [59, 66], type: date, label: data początku najmu na czas oznaczony, context: czas oznaczony od dnia ▢ do dnia}
+  - {id: data_poczatku_i_zakonczenia_obowiazywania_umowy, span: [75, 82], type: date, hint: data końca najmu na czas oznaczony}
+  - {id: data_poczatku_obowiazywania_umowy, span: [166, 172], type: date, hint: data początku najmu na czas nieoznaczony}
   inline_hints:
   - {span: [83, 132], text: data początku i zakończenia obowiązywania umowy}
   - {span: [173, 208], text: data początku obowiązywania umowy}
+  choices: [[40, 132], [135, 208]]
 - p: 44
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 57, italic: true}]}
-  text: (postanowienie przy umowie zawartej na czas nieoznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem ………- miesięcznego okresu
-    wypowiedzenia ze skutkiem na koniec miesiąca.
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
+  text: Jeżeli umowa nie została zawarta na czas oznaczony, każda ze Stron może wypowiedzieć umowę z zachowaniem ………- miesięcznego okresu wypowiedzenia
+    ze skutkiem na koniec miesiąca.
   slots:
-  - {id: p44_1, span: [111, 114], type: text, context: wypowiedzieć umowę z zachowaniem ▢ miesięcznego okresu}
+  - {id: p44_1, span: [105, 108], type: text, context: wypowiedzieć umowę z zachowaniem ▢ miesięcznego okresu}
 - p: 45
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 54, italic: true}]}
-  text: '(postanowienie przy umowie zawartej na czas oznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem ………- miesięcznego okresu
-    wypowiedzenia ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie umowy, w szczególności
-    takich jak: '
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
+  text: 'Jeżeli umowa została zawarta na czas oznaczony, każda ze Stron może wypowiedzieć umowę z zachowaniem ………- miesięcznego okresu wypowiedzenia
+    ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie umowy, w szczególności takich
+    jak: '
   slots:
-  - {id: p45_1, span: [108, 111], type: text, context: wypowiedzieć umowę z zachowaniem ▢ miesięcznego okresu}
+  - {id: p45_1, span: [101, 104], type: text, context: wypowiedzieć umowę z zachowaniem ▢ miesięcznego okresu}
 - p: 46
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………..;
   slots:
-  - {id: p46_1, span: [0, 29], type: text, context: ▢}
+  - {id: p46_1, span: [0, 29], type: text, label: ważna przyczyna wypowiedzenia, context: ▢}
 - p: 47
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………..;
   slots:
-  - {id: p47_1, span: [0, 29], type: text, context: ▢}
+  - {id: p47_1, span: [0, 29], type: text, label: ważna przyczyna wypowiedzenia, context: ▢}
 - p: 48
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}, spans: [{start: 29, end: 70, italic: true}]}

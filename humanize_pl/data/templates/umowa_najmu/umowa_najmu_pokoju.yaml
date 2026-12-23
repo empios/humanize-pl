@@ -150,12 +150,11 @@ blocks:
 - p: 32
   role: body
   layout: {align: justify, size: 10.0}
-  text: Umowa najmu zostaje zawarta na okres …… miesięcy/lat od ………........ do ……………../na czas nieokreślony.
+  text: Umowa najmu zostaje zawarta na czas określony od ………........ do ……………../na czas nieokreślony.
   slots:
-  - {id: p32_1, span: [37, 39], type: text, context: zostaje zawarta na okres ▢ miesięcy lat}
-  - {id: p32_2, span: [56, 67], type: date, context: okres miesięcy lat od ▢ do na}
-  - {id: p32_3, span: [71, 78], type: date, context: miesięcy lat od do ▢ na czas}
-  alternatives: 3
+  - {id: p32_2, span: [49, 60], type: date, label: data początku najmu na czas określony, context: na czas określony od ▢ do na}
+  - {id: p32_3, span: [64, 71], type: date, label: data końca najmu na czas określony, context: czas określony od do ▢ na czas}
+  choices: [[28, 71], [72, 92]]
 - p: 33
   role: clause_heading
   layout: {align: center, size: 12.0, bold: true, marker: {text: § 4, kind: paragraph, src: manual, level: 0}}

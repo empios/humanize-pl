@@ -79,13 +79,14 @@ blocks:
 - p: 17
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 37, end: 50, bold: true}, {start: 51,
-        end: 58, bold: true}, {start: 121, end: 168, italic: true}, {start: 181, end: 198, bold: true}]}
-  text: Przedmiotem umowy jest oddanie przez Wynajmującego Najemcy do używania w zamian za umówiony czynsz ……………………………………………………. (należy wskazać
-    rzecz będącą przedmiotem umowy) zwany dalej przedmiotem umowy.
+        end: 58, bold: true}, {start: 142, end: 189, italic: true}, {start: 199, end: 214, bold: true}]}
+  text: 'Przedmiotem umowy jest oddanie przez Wynajmującego Najemcy do używania w zamian za umówiony czynsz następującej rzeczy: …………………………………………………….
+    (należy wskazać rzecz będącą przedmiotem umowy) (dalej: „przedmiot umowy”).'
   slots:
-  - {id: nalezy_wskazac_rzecz_bedaca_przedmiotem_umowy, span: [99, 120], type: text, hint: należy wskazać rzecz będącą przedmiotem umowy}
+  - {id: nalezy_wskazac_rzecz_bedaca_przedmiotem_umowy, span: [120, 141], type: text, hint: należy wskazać rzecz będącą przedmiotem umowy, label: przedmiot
+      najmu (rzecz ruchoma)}
   inline_hints:
-  - {span: [121, 168], text: należy wskazać rzecz będącą przedmiotem umowy}
+  - {span: [142, 189], text: należy wskazać rzecz będącą przedmiotem umowy}
 - p: 18
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 11, bold: true}]}
@@ -112,7 +113,7 @@ blocks:
   text: Wynajmujący zobowiązuje się wydać Najemcy przedmiot umowy opisany w § 1 ust. 1 Umowy nie później niż w ciągu ........... dni kalendarzowych
     od daty zawarcia niniejszej umowy, na podstawie protokołu zdawczo-odbiorczego, którego wzór stanowi Załącznik nr 1 do niniejszej Umowy.
   slots:
-  - {id: p24_1, span: [109, 120], type: text, context: później niż w ciągu ▢ dni kalendarzowych}
+  - {id: p24_1, span: [109, 120], type: text, label: liczba dni na wydanie przedmiotu umowy, context: później niż w ciągu ▢ dni kalendarzowych}
 - p: 25
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 8, bold: true}, {start: 32,
@@ -120,7 +121,7 @@ blocks:
   text: 'Najemca zobowiązuje się zwrócić Wynajmującemu przedmiot umowy opisany w § 1 ust. 1 Umowy nie później niż w ciągu ........... dni kalendarzowych
     od daty wygaśnięcia lub rozwiązania niniejszej umowy z jakiegokolwiek powodu. '
   slots:
-  - {id: p25_1, span: [113, 124], type: text, context: później niż w ciągu ▢ dni kalendarzowych}
+  - {id: p25_1, span: [113, 124], type: text, label: liczba dni na zwrot przedmiotu umowy, context: później niż w ciągu ▢ dni kalendarzowych}
 - p: 26
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 132, end: 141, bold: true}, {
@@ -169,8 +170,8 @@ blocks:
   text: 'Najemca zobowiązuje się do niezwłocznego informowania Wynajmującego o każdym przypadku pogorszenia stanu przedmiotu umowy, jego awarii,
     uszkodzeniu, zniszczeniu lub utracie drogą telefoniczną na nr ………………………… (wskazać nr telefonu) lub mailową: ………………………… (wskazać adres mailowy).'
   slots:
-  - {id: wskazac_nr_telefonu, span: [198, 208], type: text, hint: wskazać nr telefonu}
-  - {id: wskazac_adres_mailowy, span: [244, 254], type: address, hint: wskazać adres mailowy}
+  - {id: wskazac_nr_telefonu, span: [198, 208], type: text, hint: wskazać nr telefonu, label: numer telefonu Wynajmującego}
+  - {id: wskazac_adres_mailowy, span: [244, 254], type: address, hint: wskazać adres mailowy, label: adres e-mail Wynajmującego}
   inline_hints:
   - {span: [209, 230], text: wskazać nr telefonu}
   - {span: [255, 278], text: wskazać adres mailowy}
@@ -226,8 +227,10 @@ blocks:
   text: 'Najemca zapłaci Wynajmującemu karę umowną w wysokości ………… zł (słownie ……………… zł) za każdy stwierdzony przypadek naruszenia § 3 ust.
     1 umowy. '
   slots:
-  - {id: p49_1, span: [54, 58], type: amount, context: karę umowną w wysokości ▢ zł za}
-  - {id: p49_2, span: [71, 77], type: amount, context: w wysokości zł słownie ▢ zł za}
+  - {id: p49_1, span: [54, 58], type: amount, label: kara umowna za używanie niezgodne z przeznaczeniem, context: karę umowną w wysokości ▢ zł
+      za}
+  - {id: p49_2, span: [71, 77], type: amount, label: kara umowna za używanie niezgodne z przeznaczeniem słownie, context: w wysokości zł słownie
+      ▢ zł za}
 - p: 50
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 7, bold: true}, {start: 16,
@@ -235,8 +238,9 @@ blocks:
   text: 'Najemca zapłaci Wynajmującemu karę umowną w wysokości ………… zł (słownie ……………… zł) za każdy stwierdzony przypadek naruszenia § 3 ust.
     2 umowy. '
   slots:
-  - {id: p50_1, span: [54, 58], type: amount, context: karę umowną w wysokości ▢ zł za}
-  - {id: p50_2, span: [71, 77], type: amount, context: w wysokości zł słownie ▢ zł za}
+  - {id: p50_1, span: [54, 58], type: amount, label: kara umowna za oddanie rzeczy osobie trzeciej, context: karę umowną w wysokości ▢ zł za}
+  - {id: p50_2, span: [71, 77], type: amount, label: kara umowna za oddanie rzeczy osobie trzeciej słownie, context: w wysokości zł słownie ▢
+      zł za}
 - p: 51
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 7, bold: true}, {start: 16,
@@ -244,8 +248,9 @@ blocks:
   text: 'Najemca zapłaci Wynajmującemu karę umowną w wysokości ………… zł (słownie ……………… zł) za każdy stwierdzony przypadek naruszenia § 3 ust.
     4 umowy. '
   slots:
-  - {id: p51_1, span: [54, 58], type: amount, context: karę umowną w wysokości ▢ zł za}
-  - {id: p51_2, span: [71, 77], type: amount, context: w wysokości zł słownie ▢ zł za}
+  - {id: p51_1, span: [54, 58], type: amount, label: kara umowna za nieokazanie rzeczy na wezwanie, context: karę umowną w wysokości ▢ zł za}
+  - {id: p51_2, span: [71, 77], type: amount, label: kara umowna za nieokazanie rzeczy na wezwanie słownie, context: w wysokości zł słownie ▢
+      zł za}
 - p: 52
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 7, bold: true}, {start: 16,
@@ -253,8 +258,9 @@ blocks:
   text: 'Najemca zapłaci Wynajmującemu karę umowną w wysokości ………… zł (słownie ……………… zł) za każdy dzień opóźnienia w zwrocie przedmiotu umowy
     po rozwiązaniu lub wygaśnięciu niniejszej umowy.  '
   slots:
-  - {id: p52_1, span: [54, 58], type: amount, context: karę umowną w wysokości ▢ zł za}
-  - {id: p52_2, span: [71, 77], type: amount, context: w wysokości zł słownie ▢ zł za}
+  - {id: p52_1, span: [54, 58], type: amount, label: kara umowna za każdy dzień opóźnienia w zwrocie, context: karę umowną w wysokości ▢ zł za}
+  - {id: p52_2, span: [71, 77], type: amount, label: kara umowna za każdy dzień opóźnienia w zwrocie słownie, context: w wysokości zł słownie
+      ▢ zł za}
 - p: 53
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 26, end: 39, bold: true}]}
@@ -272,13 +278,12 @@ blocks:
 - {p: 57, role: spacer}
 - p: 58
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 130, end: 240, italic: true}]}
-  text: 'Umowa zawarta zostaje na okres ……… od dnia …………………… do dnia ……………….., z zastrzeżeniem ust. 2 tego paragrafu/na czas nieoznaczony. (należy
-    wybrać, czy umowa jest zawierana na czas oznaczony lub nieoznaczony i wykreślić niepotrzebny fragment) '
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
+  text: Umowa zawarta zostaje na czas oznaczony od dnia …………………… do dnia ……………….., z zastrzeżeniem ust. 2 tego paragrafu/na czas nieoznaczony.
   slots:
-  - {id: p58_1, span: [31, 34], type: text, context: zawarta zostaje na okres ▢ od dnia}
-  - {id: p58_2, span: [43, 51], type: date, context: na okres od dnia ▢ do dnia}
-  - {id: p58_3, span: [60, 68], type: date, context: od dnia do dnia ▢ z zastrzeżeniem}
+  - {id: p58_2, span: [48, 56], type: date, label: data początku najmu na czas oznaczony, context: czas oznaczony od dnia ▢ do dnia}
+  - {id: p58_3, span: [65, 73], type: date, label: data końca najmu na czas oznaczony, context: od dnia do dnia ▢ z zastrzeżeniem}
+  choices: [[22, 112], [113, 133]]
 - p: 59
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 73, end: 80, bold: true}, {start: 123,
@@ -301,9 +306,9 @@ blocks:
   text: 'Czynsz najmu wynosi ………. (słownie: ………………….…) złotych brutto/netto miesięcznie i płatny jest z góry w terminie do ….. dnia każdego miesiąca
     przelewem bankowym na rachunek bankowy Wynajmującego prowadzony przez bank …………….. (nazwa banku) o numerze: …………..……… (numer rachunku bankowego).'
   slots:
-  - {id: p64_1, span: [20, 24], type: text, context: Czynsz najmu wynosi ▢ złotych brutto}
-  - {id: p64_2, span: [35, 44], type: amount, context: Czynsz najmu wynosi słownie ▢ złotych brutto}
-  - {id: p64_3, span: [114, 117], type: date, context: góry w terminie do ▢ dnia każdego}
+  - {id: p64_1, span: [20, 24], type: text, label: czynsz miesięczny, context: Czynsz najmu wynosi ▢ złotych brutto}
+  - {id: p64_2, span: [35, 44], type: amount, label: czynsz miesięczny słownie, context: Czynsz najmu wynosi słownie ▢ złotych brutto}
+  - {id: p64_3, span: [114, 117], type: date, label: 'dzień miesiąca, do którego czynsz jest płatny', context: góry w terminie do ▢ dnia każdego}
   - {id: nazwa_banku, span: [215, 222], type: text, hint: nazwa banku}
   - {id: numer_rachunku_bankowego, span: [248, 257], type: text, hint: numer rachunku bankowego}
   inline_hints:
@@ -335,37 +340,36 @@ blocks:
   text: Oświadczenie o wypowiedzeniu lub rozwiązaniu Umowy powinno być złożone w formie pisemnej pod rygorem nieważności.
 - p: 72
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 57, italic: true}]}
-  text: (postanowienie przy umowie zawartej na czas nieoznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem …….. okresu wypowiedzenia
-    ze skutkiem na koniec miesiąca.
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
+  text: Jeżeli umowa nie została zawarta na czas oznaczony, każda ze Stron może wypowiedzieć umowę z zachowaniem …….. okresu wypowiedzenia ze
+    skutkiem na koniec miesiąca.
   slots:
-  - {id: p72_1, span: [111, 115], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p72_1, span: [105, 109], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
 - p: 73
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 54, italic: true}]}
-  text: '(postanowienie przy umowie zawartej na czas oznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem …….. okresu wypowiedzenia
-    ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie mowy, w szczególności takich
-    jak: '
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
+  text: 'Jeżeli umowa została zawarta na czas oznaczony, każda ze Stron może wypowiedzieć umowę z zachowaniem …….. okresu wypowiedzenia ze skutkiem
+    na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie umowy, w szczególności takich jak: '
   slots:
-  - {id: p73_1, span: [108, 112], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p73_1, span: [101, 105], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
 - p: 74
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………..;
   slots:
-  - {id: p74_1, span: [0, 29], type: text, context: ▢}
+  - {id: p74_1, span: [0, 29], type: text, label: ważna przyczyna wypowiedzenia, context: ▢}
 - p: 75
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………..;
   slots:
-  - {id: p75_1, span: [0, 29], type: text, context: ▢}
+  - {id: p75_1, span: [0, 29], type: text, label: ważna przyczyna wypowiedzenia, context: ▢}
 - p: 76
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………… .
   slots:
-  - {id: p76_1, span: [0, 28], type: text, context: ▢}
+  - {id: p76_1, span: [0, 28], type: text, label: ważna przyczyna wypowiedzenia, context: ▢}
 - p: 77
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 11, bold: true}]}
@@ -379,7 +383,8 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 7, bold: true}]}
   text: Najemca zalega z zapłatą czynszu za co najmniej ……………..;
   slots:
-  - {id: p79_1, span: [48, 55], type: text, context: czynszu za co najmniej ▢}
+  - {id: p79_1, span: [48, 55], type: text, label: okres niepłacenia czynszu uprawniający do rozwiązania umowy, context: czynszu za co najmniej
+      ▢}
 - p: 80
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 7, bold: true}]}

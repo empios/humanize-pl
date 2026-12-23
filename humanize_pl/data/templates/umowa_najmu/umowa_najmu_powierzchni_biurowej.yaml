@@ -125,12 +125,12 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: 'Czynsz najmu wynosi za jeden miesiąc …… zł (słownie: ……………. złotych) za każdy metr kwadratowy wynajmowanej ogrzewanej powierzchni, o
-    której mowa w § 3, tj. ……… zł (słownie: …………… złotych) miesięcznie/rocznie.'
+    której mowa w § 3, tj. ……… zł (słownie: …………… złotych) miesięcznie.'
   slots:
   - {id: p31_1, span: [37, 39], type: text, label: stawka czynszu za metr kwadratowy, context: wynosi za jeden miesiąc ▢ zł za}
   - {id: p31_2, span: [53, 59], type: amount, label: stawka czynszu za metr kwadratowy słownie, context: jeden miesiąc zł słownie ▢ złotych za}
-  - {id: p31_3, span: [156, 159], type: text, label: czynsz miesięczny, context: w § 3 tj. ▢ zł miesięcznie}
-  - {id: p31_4, span: [173, 178], type: amount, label: czynsz miesięczny słownie, context: 3 tj. zł słownie ▢ złotych miesięcznie}
+  - {id: p31_3, span: [156, 159], type: text, label: czynsz miesięczny, context: w § 3 tj. ▢ zł miesięcznie.}
+  - {id: p31_4, span: [173, 178], type: amount, label: czynsz miesięczny słownie, context: 3 tj. zł słownie ▢ złotych miesięcznie.}
 - p: 32
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -183,9 +183,10 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Umowę zawiera się na czas określony od …………………. do ……………………/czas nieokreślony, począwszy od dnia …………………… .
   slots:
-  - {id: p42_1, span: [39, 47], type: date, label: początek najmu na czas określony, context: na czas określony od ▢ do czas}
-  - {id: p42_2, span: [51, 59], type: date, label: koniec najmu na czas określony, context: czas określony od do ▢ czas nieokreślony}
-  - {id: p42_3, span: [97, 106], type: date, label: początek najmu na czas nieokreślony, context: nieokreślony począwszy od dnia ▢}
+  - {id: p42_1, span: [39, 47], type: date, label: data początku najmu na czas określony, context: na czas określony od ▢ do czas}
+  - {id: p42_2, span: [51, 59], type: date, label: data końca najmu na czas określony, context: czas określony od do ▢ czas nieokreślony}
+  - {id: p42_3, span: [97, 106], type: date, label: data początku najmu na czas nieokreślony, context: nieokreślony począwszy od dnia ▢}
+  choices: [[21, 59], [60, 106]]
 - p: 43
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

@@ -391,6 +391,21 @@ def test_no_document_writes_a_word_or_a_phrase_twice_in_a_row() -> None:
             "Udostępniający wynagrodzenie",
             "Korzystający zapłaci Udostępniającemu wynagrodzenie w wysokości",
         ),
+        (
+            "umowa_najmu/umowa_najmu_powierzchni_biurowej",
+            "miesięcznie/rocznie",
+            "o której mowa w § 3, tj. ……… zł (słownie: …………… złotych) miesięcznie.",
+        ),
+        (
+            "umowa_najmu/umowa_najmu_rzeczy_ruchomej",
+            "wykonywanie mowy",
+            "uniemożliwiających dalsze wykonywanie umowy, w szczególności",
+        ),
+        (
+            "umowa_najmu/umowa_najmu_powierzchni_reklamowej",
+            "wykonywanie mowy",
+            "uniemożliwiających dalsze wykonywanie umowy, w szczególności",
+        ),
     ],
 )
 def test_a_corrected_wording_stands(template_id: str, wrong: str, right: str) -> None:

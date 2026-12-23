@@ -218,8 +218,9 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Niniejsza umowa zawarta zostaje na czas oznaczony od dnia ............... do dnia .................../czas nieoznaczony.
   slots:
-  - {id: p50_1, span: [58, 73], type: date, context: czas oznaczony od dnia ▢ do dnia}
-  - {id: p50_2, span: [82, 101], type: date, context: od dnia do dnia ▢ czas nieoznaczony.}
+  - {id: p50_1, span: [58, 73], type: date, label: data początku najmu na czas oznaczony, context: czas oznaczony od dnia ▢ do dnia}
+  - {id: p50_2, span: [82, 101], type: date, label: data końca najmu na czas oznaczony, context: od dnia do dnia ▢ czas nieoznaczony.}
+  choices: [[35, 101], [102, 119]]
 - p: 51
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -335,37 +336,36 @@ blocks:
   text: Oświadczenie o wypowiedzeniu lub rozwiązaniu Umowy powinno być złożone w formie pisemnej pod rygorem nieważności.
 - p: 77
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 57, italic: true}]}
-  text: (postanowienie przy umowie zawartej na czas nieoznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem …….. okresu wypowiedzenia
-    ze skutkiem na koniec miesiąca.
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
+  text: Jeżeli umowa nie została zawarta na czas oznaczony, każda ze Stron może wypowiedzieć umowę z zachowaniem …….. okresu wypowiedzenia ze
+    skutkiem na koniec miesiąca.
   slots:
-  - {id: p77_1, span: [111, 115], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p77_1, span: [105, 109], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
 - p: 78
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 54, italic: true}]}
-  text: '(postanowienie przy umowie zawartej na czas oznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem …….. okresu wypowiedzenia
-    ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie mowy, w szczególności takich
-    jak: '
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
+  text: 'Jeżeli umowa została zawarta na czas oznaczony, każda ze Stron może wypowiedzieć umowę z zachowaniem …….. okresu wypowiedzenia ze skutkiem
+    na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie umowy, w szczególności takich jak: '
   slots:
-  - {id: p78_1, span: [108, 112], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
+  - {id: p78_1, span: [101, 105], type: text, hint: okres wypowiedzenia, context: wypowiedzieć umowę z zachowaniem ▢ okresu wypowiedzenia}
 - p: 79
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………..;
   slots:
-  - {id: p79_1, span: [0, 29], type: text, context: ▢}
+  - {id: p79_1, span: [0, 29], type: text, label: ważna przyczyna wypowiedzenia, context: ▢}
 - p: 80
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………..;
   slots:
-  - {id: p80_1, span: [0, 29], type: text, context: ▢}
+  - {id: p80_1, span: [0, 29], type: text, label: ważna przyczyna wypowiedzenia, context: ▢}
 - p: 81
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………… .
   slots:
-  - {id: p81_1, span: [0, 28], type: text, context: ▢}
+  - {id: p81_1, span: [0, 28], type: text, label: ważna przyczyna wypowiedzenia, context: ▢}
 - p: 82
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

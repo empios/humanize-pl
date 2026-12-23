@@ -122,8 +122,8 @@ blocks:
   text: Miejsce parkingowe, o którym mowa w ust. 1 powyżej, ma powierzchnię ……… m2 i jest położone na nieruchomości objętej Księgą Wieczystą nr
     …….. prowadzoną przez Sąd Rejonowy ………………. [oznaczenie właściwego sądu].
   slots:
-  - {id: p30_1, span: [68, 71], type: text, context: 1 powyżej ma powierzchnię ▢ m2 i}
-  - {id: p30_2, span: [136, 140], type: text, context: objętej Księgą Wieczystą nr ▢ prowadzoną przez}
+  - {id: p30_1, span: [68, 71], type: text, label: powierzchnia miejsca parkingowego w m2, context: 1 powyżej ma powierzchnię ▢ m2 i}
+  - {id: p30_2, span: [136, 140], type: text, label: numer księgi wieczystej, context: objętej Księgą Wieczystą nr ▢ prowadzoną przez}
   - {id: oznaczenie_wlasciwego_sadu, span: [171, 178], type: text, hint: oznaczenie właściwego sądu}
   inline_hints:
   - {span: [179, 207], text: oznaczenie właściwego sądu}
@@ -147,9 +147,10 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: 'Umowa najmu zostaje zawarta na czas nieokreślony od dnia ………… / na czas określony od dnia ………………….... do dnia ……………………..….. '
   slots:
-  - {id: p36_1, span: [57, 61], type: date, context: czas nieokreślony od dnia ▢ na czas}
-  - {id: p36_2, span: [90, 101], type: date, context: czas określony od dnia ▢ do dnia}
-  - {id: p36_3, span: [110, 123], type: date, context: od dnia do dnia ▢}
+  - {id: p36_1, span: [57, 61], type: date, label: data początku najmu na czas nieokreślony, context: czas nieokreślony od dnia ▢ na czas}
+  - {id: p36_2, span: [90, 101], type: date, label: data początku najmu na czas określony, context: czas określony od dnia ▢ do dnia}
+  - {id: p36_3, span: [110, 123], type: date, label: data końca najmu na czas określony, context: od dnia do dnia ▢}
+  choices: [[28, 61], [64, 123]]
 - p: 37
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -171,11 +172,12 @@ blocks:
   text: "Czynsz najmu wynosi ………..……. (słownie: ……………….…) złotych miesięcznie i płatny jest \nz góry w terminie do ….. dnia każdego miesiąca na\
     \ rachunek bankowy Wynajmującego ………………. prowadzony przez bank ……………"
   slots:
-  - {id: p41_1, span: [20, 28], type: text, context: Czynsz najmu wynosi ▢ złotych miesięcznie}
-  - {id: p41_2, span: [39, 47], type: amount, context: Czynsz najmu wynosi słownie ▢ złotych miesięcznie}
-  - {id: p41_3, span: [105, 108], type: date, context: góry w terminie do ▢ dnia każdego}
-  - {id: p41_4, span: [165, 172], type: text, context: na rachunek bankowy Wynajmującego ▢ prowadzony przez}
-  - {id: p41_5, span: [195, 200], type: text, context: Wynajmującego prowadzony przez bank ▢}
+  - {id: p41_1, span: [20, 28], type: text, label: czynsz miesięczny, context: Czynsz najmu wynosi ▢ złotych miesięcznie}
+  - {id: p41_2, span: [39, 47], type: amount, label: czynsz miesięczny słownie, context: Czynsz najmu wynosi słownie ▢ złotych miesięcznie}
+  - {id: p41_3, span: [105, 108], type: date, label: 'dzień miesiąca, do którego czynsz jest płatny', context: góry w terminie do ▢ dnia każdego}
+  - {id: p41_4, span: [165, 172], type: text, label: numer rachunku bankowego Wynajmującego, context: na rachunek bankowy Wynajmującego ▢ prowadzony
+      przez}
+  - {id: p41_5, span: [195, 200], type: text, label: nazwa banku, context: Wynajmującego prowadzony przez bank ▢}
 - p: 42
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -198,7 +200,7 @@ blocks:
   text: '[opcjonalnie] Strony zgodnie ustalają, że drobne nakłady na przedmiot najmu obciążają Najemcę. Do drobnych nakładów Strony zaliczają
     w szczególności ……………………………………. .'
   slots:
-  - {id: p46_1, span: [149, 165], type: text, context: Strony zaliczają w szczególności ▢}
+  - {id: p46_1, span: [149, 165], type: text, label: rodzaje drobnych nakładów, context: Strony zaliczają w szczególności ▢}
 - {p: 47, role: spacer}
 - p: 48
   role: clause_heading
@@ -211,12 +213,13 @@ blocks:
     w terminie do dnia ……. na rachunek bankowy …/gotówką …… kaucję w wysokości ………. (słownie: ……………….) złotych. Wpłacona kaucja nie podlega oprocentowaniu
     i podlega zwrotowi przez Wynajmującego na rzecz Najemcy po zakończeniu umowy najmu  w terminie … dni od dnia jej zakończenia.'
   slots:
-  - {id: p49_1, span: [157, 160], type: date, context: w terminie do dnia ▢ na rachunek}
-  - {id: p49_5, span: [181, 182], type: text, context: dnia na rachunek bankowy ▢ gotówką kaucję}
-  - {id: p49_2, span: [191, 193], type: text, context: na rachunek bankowy gotówką ▢ kaucję w}
-  - {id: p49_3, span: [213, 217], type: amount, context: gotówką kaucję w wysokości ▢ złotych. Wpłacona}
-  - {id: p49_4, span: [228, 235], type: amount, context: kaucję w wysokości słownie ▢ złotych. Wpłacona}
-  - {id: p49_6, span: [384, 385], type: text, context: umowy najmu w terminie ▢ dni od}
+  - {id: p49_1, span: [157, 160], type: date, label: 'data, do której kaucja ma być wpłacona', context: w terminie do dnia ▢ na rachunek}
+  - {id: p49_5, span: [181, 182], type: text, label: numer rachunku bankowego (do wpłaty kaucji), context: dnia na rachunek bankowy ▢ gotówką
+      kaucję}
+  - {id: p49_2, span: [191, 193], type: text, label: sposób wpłaty gotówką, context: na rachunek bankowy gotówką ▢ kaucję w}
+  - {id: p49_3, span: [213, 217], type: amount, label: kwota kaucji, context: gotówką kaucję w wysokości ▢ złotych. Wpłacona}
+  - {id: p49_4, span: [228, 235], type: amount, label: kwota kaucji słownie, context: kaucję w wysokości słownie ▢ złotych. Wpłacona}
+  - {id: p49_6, span: [384, 385], type: text, label: liczba dni na zwrot kaucji po zakończeniu najmu, context: umowy najmu w terminie ▢ dni od}
 - {p: 50, role: spacer}
 - p: 51
   role: clause_heading
@@ -256,7 +259,7 @@ blocks:
   text: 'W przypadku zakończenia umowy najmu Najemca jest zobowiązany do zwrotu przedmiotu najmu Wynajmującemu w terminie …. dni od dnia zakończenia
     umowy. '
   slots:
-  - {id: p59_1, span: [113, 115], type: text, context: najmu Wynajmującemu w terminie ▢ dni od}
+  - {id: p59_1, span: [113, 115], type: text, label: liczba dni na zwrot miejsca parkingowego, context: najmu Wynajmującemu w terminie ▢ dni od}
 - {p: 60, role: spacer}
 - p: 61
   role: clause_heading

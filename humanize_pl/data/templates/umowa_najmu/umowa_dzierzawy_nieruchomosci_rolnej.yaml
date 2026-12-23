@@ -103,8 +103,9 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: 'Niniejsza Umowa zostaje zawarta na czas nieokreślony/na okres ………………… (słownie: …………………).'
   slots:
-  - {id: p17_1, span: [62, 69], type: text, context: czas nieokreślony na okres ▢}
-  - {id: p17_2, span: [80, 87], type: amount, context: nieokreślony na okres słownie ▢}
+  - {id: p17_1, span: [62, 69], type: text, label: okres dzierżawy, context: czas nieokreślony na okres ▢}
+  - {id: p17_2, span: [80, 87], type: amount, label: okres dzierżawy słownie, context: nieokreślony na okres słownie ▢}
+  choices: [[32, 52], [53, 88]]
 - p: 18
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

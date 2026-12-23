@@ -472,6 +472,11 @@ def _variant_of(block: dict) -> list[int | None]:
     ]
 
 
+def _labels(row) -> dict[str, str]:
+    """The label of every blank that has one and no name in a caption."""
+    return {s["id"]: s["label"] for b in row.document["blocks"] for s in b["slots"] if s["label"]}
+
+
 def test_a_contract_term_is_a_choice_between_two_dated_variants() -> None:
     """ "na czas nieoznaczony od dnia …/oznaczony od … do …" has two parts, too few
     for `_alternatives`: the template marks each variant and names each date by
@@ -676,9 +681,9 @@ def test_the_office_lease_asks_for_its_premises_once() -> None:
         "p31_4": "czynsz miesięczny słownie",
         "nalezy_wpisac_stawke": "czynsz miesięczny",
         "p33_2": "czynsz miesięczny słownie",
-        "p42_1": "początek najmu na czas określony",
-        "p42_2": "koniec najmu na czas określony",
-        "p42_3": "początek najmu na czas nieokreślony",
+        "p42_1": "data początku najmu na czas określony",
+        "p42_2": "data końca najmu na czas określony",
+        "p42_3": "data początku najmu na czas nieokreślony",
         "p46_1": "data udostępnienia powierzchni",
     }
     assert [s["id"] for s in slots if not (s["label"] or s["hint"])] == []
@@ -686,6 +691,191 @@ def test_the_office_lease_asks_for_its_premises_once() -> None:
     rent = _block(row.id, 33)
     assert [h["text"] for h in rent["inline_hints"]] == ["należy wpisać stawkę"]
     assert rent["slots"][0]["hint"] == "należy wpisać czynsz miesięczny, nie stawkę za metr kwadratowy"
+
+
+@pytest.mark.parametrize(
+    ("template_id", "p", "variants", "labels"),
+    [
+        (
+            "umowa_najmu_miejsca_parkingowego",
+            36,
+            ["na czas nieokreślony od dnia {}", "na czas określony od dnia {} do dnia {}"],
+            ["data początku najmu na czas nieokreślony", "data początku najmu na czas określony",
+             "data końca najmu na czas określony"],
+        ),
+        (
+            "umowa_najmu_powierzchni_biurowej",
+            42,
+            ["czas określony od {} do {}", "czas nieokreślony, począwszy od dnia {}"],
+            ["data początku najmu na czas określony", "data końca najmu na czas określony",
+             "data początku najmu na czas nieokreślony"],
+        ),
+        (
+            "umowa_najmu_rzeczy_ruchomej",
+            58,
+            ["na czas oznaczony od dnia {} do dnia {}, z zastrzeżeniem ust. 2 tego paragrafu",
+             "na czas nieoznaczony"],
+            ["data początku najmu na czas oznaczony", "data końca najmu na czas oznaczony"],
+        ),
+        (
+            "umowa_najmu_powierzchni_reklamowej",
+            50,
+            ["czas oznaczony od dnia {} do dnia {}", "czas nieoznaczony"],
+            ["data początku najmu na czas oznaczony", "data końca najmu na czas oznaczony"],
+        ),
+        (
+            "umowa_najmu_nieruchomosci_nielokalowej",
+            43,
+            ["oznaczony, od dnia {} do dnia {} (data początku i zakończenia obowiązywania umowy)",
+             "nieoznaczony począwszy od dnia {} (data początku obowiązywania umowy)"],
+            ["data początku najmu na czas oznaczony", "data końca najmu na czas oznaczony",
+             "data początku najmu na czas nieoznaczony"],
+        ),
+        (
+            "umowa_najmu_pokoju",
+            32,
+            ["na czas określony od {} do {}", "na czas nieokreślony"],
+            ["data początku najmu na czas określony", "data końca najmu na czas określony"],
+        ),
+        (
+            "umowa_dzierzawy_nieruchomosci_rolnej",
+            17,
+            ["na czas nieokreślony", "na okres {} (słownie: {})"],
+            ["okres dzierżawy", "okres dzierżawy słownie"],
+        ),
+    ],
+)
+def test_a_lease_for_a_term_or_without_one_is_a_choice(
+    template_id: str, p: int, variants: list[str], labels: list[str]
+) -> None:
+    """Unmarked, both terms stayed in the finished contract."""
+    block = _block(f"umowa_najmu/{template_id}", p)
+    cut = iter(block["slots"])
+    expected = [
+        re.sub(r"\{\}", lambda _: block["text"][(s := next(cut))["start"] : s["end"]].strip(), v)
+        for v in variants
+    ]
+    assert [v.strip() for v in _variants(block)] == expected
+    assert _variant_of(block) == [k for k, v in enumerate(variants) for _ in range(v.count("{}"))]
+    assert [s["label"] or s["hint"] for s in block["slots"]] == labels
+
+
+@pytest.mark.parametrize("kind", ["fizjoterapeutycznego", "stomatologicznego"])
+def test_a_surgery_is_let_for_a_term_or_without_one(kind: str) -> None:
+    block = _block(f"umowa_najmu/umowa_najmu_gabinetu_{kind}", 42)
+    open_ended, fixed = _variants(block)
+    assert open_ended == "nieokreślony"
+    assert fixed.startswith("określony, czyli od dnia ")
+    assert _variant_of(block) == [1, 1]
+    assert [s["label"] for s in block["slots"]] == [
+        "data początku najmu na czas określony", "data końca najmu na czas określony"
+    ]
+    assert written(block) == (
+        "Umowa zostaje zawarta na czas nieokreślony/określony, czyli od dnia {{p42_1}} do dnia "
+        "{{jezeli_umowa_bedzie_zawarta_na_czas_okreslony_na}}. "
+    )
+
+
+def test_the_word_for_a_lease_without_a_term_stands_only_in_its_variant() -> None:
+    """A variant without a blank is chosen by a word of the request that nothing else in the
+    template has. A note on the notice clause ("postanowienie przy umowie zawartej na czas
+    nieoznaczony") had it too, and was printed in the contract."""
+    chosen = 0
+    for row in templates():
+        if not row.id.startswith("umowa_najmu/"):
+            continue
+        for block in row.document["blocks"]:
+            if re.search(r"nie(?:oznaczon|określon)", block["text"]):
+                assert len(block["choices"]) == 2, f"{row.id} p{block['p']}"
+                chosen += 1
+    assert chosen == 9
+
+
+@pytest.mark.parametrize(
+    ("template_id", "open_ended", "fixed"),
+    [
+        ("umowa_najmu_rzeczy_ruchomej", 72, 73),
+        ("umowa_najmu_powierzchni_reklamowej", 77, 78),
+        ("umowa_najmu_nieruchomosci_nielokalowej", 44, 45),
+    ],
+)
+def test_the_notice_clause_says_which_lease_it_is_for(
+    template_id: str, open_ended: int, fixed: int
+) -> None:
+    for p, start in (
+        (open_ended, "Jeżeli umowa nie została zawarta na czas oznaczony, każda ze Stron może "),
+        (fixed, "Jeżeli umowa została zawarta na czas oznaczony, każda ze Stron może "),
+    ):
+        block = _block(f"umowa_najmu/{template_id}", p)
+        assert block["text"].startswith(start + "wypowiedzieć umowę z zachowaniem ")
+        assert block["spans"] == []
+
+
+def test_the_parking_lease_names_its_blanks() -> None:
+    """Cut from its sentence, a label said "Góry w terminie do … dnia każdego"."""
+    row = next(r for r in templates() if r.id == "umowa_najmu/umowa_najmu_miejsca_parkingowego")
+    assert _labels(row) == {
+        "p29_2": "ulica i numer nieruchomości",
+        "p30_1": "powierzchnia miejsca parkingowego w m2",
+        "p30_2": "numer księgi wieczystej",
+        "p36_1": "data początku najmu na czas nieokreślony",
+        "p36_2": "data początku najmu na czas określony",
+        "p36_3": "data końca najmu na czas określony",
+        "p41_1": "czynsz miesięczny",
+        "p41_2": "czynsz miesięczny słownie",
+        "p41_3": "dzień miesiąca, do którego czynsz jest płatny",
+        "p41_4": "numer rachunku bankowego Wynajmującego",
+        "p41_5": "nazwa banku",
+        "p46_1": "rodzaje drobnych nakładów",
+        "p49_1": "data, do której kaucja ma być wpłacona",
+        "p49_5": "numer rachunku bankowego (do wpłaty kaucji)",
+        "p49_2": "sposób wpłaty gotówką",
+        "p49_3": "kwota kaucji",
+        "p49_4": "kwota kaucji słownie",
+        "p49_6": "liczba dni na zwrot kaucji po zakończeniu najmu",
+        "p59_1": "liczba dni na zwrot miejsca parkingowego",
+    }
+
+
+def test_the_lease_of_a_movable_names_its_blanks() -> None:
+    row = next(r for r in templates() if r.id == "umowa_najmu/umowa_najmu_rzeczy_ruchomej")
+    assert _labels(row) == {
+        "nalezy_wskazac_rzecz_bedaca_przedmiotem_umowy": "przedmiot najmu (rzecz ruchoma)",
+        "p24_1": "liczba dni na wydanie przedmiotu umowy",
+        "p25_1": "liczba dni na zwrot przedmiotu umowy",
+        "wskazac_nr_telefonu": "numer telefonu Wynajmującego",
+        "wskazac_adres_mailowy": "adres e-mail Wynajmującego",
+        "p49_1": "kara umowna za używanie niezgodne z przeznaczeniem",
+        "p49_2": "kara umowna za używanie niezgodne z przeznaczeniem słownie",
+        "p50_1": "kara umowna za oddanie rzeczy osobie trzeciej",
+        "p50_2": "kara umowna za oddanie rzeczy osobie trzeciej słownie",
+        "p51_1": "kara umowna za nieokazanie rzeczy na wezwanie",
+        "p51_2": "kara umowna za nieokazanie rzeczy na wezwanie słownie",
+        "p52_1": "kara umowna za każdy dzień opóźnienia w zwrocie",
+        "p52_2": "kara umowna za każdy dzień opóźnienia w zwrocie słownie",
+        "p58_2": "data początku najmu na czas oznaczony",
+        "p58_3": "data końca najmu na czas oznaczony",
+        "p64_1": "czynsz miesięczny",
+        "p64_2": "czynsz miesięczny słownie",
+        "p64_3": "dzień miesiąca, do którego czynsz jest płatny",
+        "p74_1": "ważna przyczyna wypowiedzenia",
+        "p75_1": "ważna przyczyna wypowiedzenia",
+        "p76_1": "ważna przyczyna wypowiedzenia",
+        "p79_1": "okres niepłacenia czynszu uprawniający do rozwiązania umowy",
+    }
+
+
+def test_the_lease_of_a_movable_names_it_as_it_is_typed() -> None:
+    """ "czynsz przyczepa zwany dalej przedmiotem umowy": neither the case nor the gender."""
+    block = _block("umowa_najmu/umowa_najmu_rzeczy_ruchomej", 17)
+    assert written(block) == (
+        "Przedmiotem umowy jest oddanie przez Wynajmującego Najemcy do używania w zamian za "
+        "umówiony czynsz następującej rzeczy: {{nalezy_wskazac_rzecz_bedaca_przedmiotem_umowy}} "
+        "(dalej: „przedmiot umowy”)."
+    )
+    assert [block["text"][s["start"] : s["end"]] for s in block["spans"] if s.get("bold")] == [
+        "Wynajmującego", "Najemcy", "przedmiot umowy"
+    ]
 
 
 def test_a_soft_line_break_splits_a_block_for_plain_text_comparison() -> None:

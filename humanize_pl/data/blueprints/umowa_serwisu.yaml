@@ -194,7 +194,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
     text: "Jeżeli Zamawiający nie zawiadomi Wykonawcy w terminie …… dni od dnia wysłania przez Wykonawcę e-maila z projektem graficznym serwisu\
       \ internetowego, o jego przyjęciu, nieprzyjęciu lub uzależnieniu przyjęcia od dokonania określonych zmian w wyznaczonym w tym celu ….. dniowym\
-      \ terminie, uważa się, że projekt graficzny serwisu internetowego został przyjęty be zastrzeżeń. \nW przypadku uzależnienia przyjęcia od dokonania\
+      \ terminie, uważa się, że projekt graficzny serwisu internetowego został przyjęty bez zastrzeżeń. \nW przypadku uzależnienia przyjęcia od dokonania\
       \ określonych zmian, Zamawiający zawiadomi Wykonawcę w terminie ….. dni od dnia dostarczenia poprawionego projektu o jego przyjęciu, nieprzyjęciu\
       \ lub uzależnieniu przyjęcia poprawionego projektu od wprowadzenia dalszych zmian w dodatkowym ….. dniowym terminie."
     slots:
@@ -202,9 +202,9 @@ document:
         ▢ dni od}
     - {id: p35_2, span: [262, 265], type: text, label: 'liczba dni, po których milczenie oznacza przyjęcie projektu', context: wyznaczonym w tym celu
         ▢ dniowym terminie}
-    - {id: p35_3, span: [480, 483], type: text, label: liczba dni na ocenę poprawionego projektu graficznego, context: zawiadomi Wykonawcę w terminie
+    - {id: p35_3, span: [481, 484], type: text, label: liczba dni na ocenę poprawionego projektu graficznego, context: zawiadomi Wykonawcę w terminie
         ▢ dni od}
-    - {id: p35_4, span: [655, 658], type: text, label: liczba dni dodatkowego terminu na dalsze zmiany projektu, context: dalszych zmian w dodatkowym
+    - {id: p35_4, span: [656, 659], type: text, label: liczba dni dodatkowego terminu na dalsze zmiany projektu, context: dalszych zmian w dodatkowym
         ▢ dniowym terminie.}
   - p: 36
     role: item

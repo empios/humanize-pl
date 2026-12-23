@@ -166,18 +166,18 @@ blocks:
   slots:
   - {id: w_tym_postanowieniu_nalezy_okreslic_pola_eksploa, span: [0, 47], type: text, hint: 'w tym postanowieniu należy określić pola eksploatacji
       utworu, do których upoważnia umowa, Licencjobiorca nie będzie mógł korzystać z utworu na polach eksploatacji niewymienionych w umowie. Możliwe
-      jest wskazanie np. tylko jednego pola eksploatacji, jak publikacja utworu na stronie internetowej lub określenie różnych pół eksploatacji',
+      jest wskazanie np. tylko jednego pola eksploatacji, jak publikacja utworu na stronie internetowej lub określenie różnych pól eksploatacji',
     label: pole eksploatacji}
   optional: true
   condition: w tym postanowieniu należy określić pola eksploatacji utworu, do których upoważnia umowa, Licencjobiorca nie będzie mógł korzystać
     z utworu na polach eksploatacji niewymienionych w umowie. Możliwe jest wskazanie np. tylko jednego pola eksploatacji, jak publikacja utworu
-    na stronie internetowej lub określenie różnych pół eksploatacji
+    na stronie internetowej lub określenie różnych pól eksploatacji
 - p: 40
   role: hint
   layout: {align: justify, size: 10.0}
   text: (w tym postanowieniu należy określić pola eksploatacji utworu, do których upoważnia umowa, Licencjobiorca nie będzie mógł korzystać z
     utworu na polach eksploatacji niewymienionych w umowie. Możliwe jest wskazanie np. tylko jednego pola eksploatacji, jak publikacja utworu
-    na stronie internetowej lub określenie różnych pół eksploatacji)
+    na stronie internetowej lub określenie różnych pól eksploatacji)
   hint_for: 39
   hint_kind: instruction
 - p: 41

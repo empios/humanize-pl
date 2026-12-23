@@ -157,7 +157,7 @@ blocks:
   role: body
   layout: {align: justify, size: 10.0}
   text: Działając na podstawie art. 3 ust. 1 i 2 ustawy z dnia 5 sierpnia 2015 r. o rozpatrywaniu reklamacji przez podmioty rynku finansowego,
-    o Rzeczniku Finansowy i o Funduszu Edukacji Finansowej, wnoszę reklamacje od wydanej decyzji
+    o Rzeczniku Finansowym i o Funduszu Edukacji Finansowej, wnoszę reklamacje od wydanej decyzji
 - {p: 26, role: spacer}
 - p: 27
   role: blank_line

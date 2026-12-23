@@ -228,7 +228,7 @@ blocks:
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 54, italic: true}]}
   text: '(postanowienie przy umowie zawartej na czas oznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem ………- miesięcznego okresu
-    wypowiedzenia ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie mowy, w szczególności
+    wypowiedzenia ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie umowy, w szczególności
     takich jak: '
   slots:
   - {id: p49_1, span: [108, 111], type: text, label: liczba miesięcy wypowiedzenia umowy na czas oznaczony, context: wypowiedzieć umowę z zachowaniem

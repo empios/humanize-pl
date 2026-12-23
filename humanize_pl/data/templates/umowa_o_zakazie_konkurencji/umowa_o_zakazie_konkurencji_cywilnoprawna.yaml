@@ -172,12 +172,12 @@ blocks:
   - {id: p37_2, span: [201, 206], type: amount, context: w wysokości zł słownie ▢ złotych}
 - p: 38
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 100, end: 113, bold: true}]}
-  text: 'Karma umowna, o której mowa w ust. 1 będzie płatna w ciągu …….. dni od dnia ……… na rachunek bankowy Zleceniodawcy: …….. .'
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 99, end: 112, bold: true}]}
+  text: 'Kara umowna, o której mowa w ust. 1 będzie płatna w ciągu …….. dni od dnia ……… na rachunek bankowy Zleceniodawcy: …….. .'
   slots:
-  - {id: p38_1, span: [59, 63], type: text, label: liczba dni na zapłatę kary umownej, context: będzie płatna w ciągu ▢ dni od}
-  - {id: p38_2, span: [76, 79], type: date, label: 'data, od której biegnie termin zapłaty kary umownej', context: ciągu dni od dnia ▢ na rachunek}
-  - {id: p38_3, span: [115, 120], type: text, label: numer rachunku bankowego Zleceniodawcy, context: na rachunek bankowy Zleceniodawcy ▢}
+  - {id: p38_1, span: [58, 62], type: text, label: liczba dni na zapłatę kary umownej, context: będzie płatna w ciągu ▢ dni od}
+  - {id: p38_2, span: [75, 78], type: date, label: 'data, od której biegnie termin zapłaty kary umownej', context: ciągu dni od dnia ▢ na rachunek}
+  - {id: p38_3, span: [114, 119], type: text, label: numer rachunku bankowego Zleceniodawcy, context: na rachunek bankowy Zleceniodawcy ▢}
 - {p: 39, role: spacer}
 - p: 40
   role: clause_heading

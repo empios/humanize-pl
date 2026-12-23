@@ -713,7 +713,7 @@ def test_the_office_lease_asks_for_its_premises_once() -> None:
         (
             "umowa_najmu_rzeczy_ruchomej",
             58,
-            ["na czas oznaczony od dnia {} do dnia {}, z zastrzeżeniem ust. 2 tego paragrafu",
+            ["na czas oznaczony od dnia {} do dnia {}, z zastrzeżeniem ust. 2 niniejszego paragrafu",
              "na czas nieoznaczony"],
             ["data początku najmu na czas oznaczony", "data końca najmu na czas oznaczony"],
         ),
@@ -789,6 +789,147 @@ def test_the_word_for_a_lease_without_a_term_stands_only_in_its_variant() -> Non
                 assert len(block["choices"]) == 2, f"{row.id} p{block['p']}"
                 chosen += 1
     assert chosen == 9
+
+
+def _settled(block: dict) -> list[str]:
+    """The block as a document reads with each variant chosen."""
+    first, last = block["choices"][0][0], block["choices"][-1][1]
+
+    def part(a: int, z: int) -> str:
+        kept = {
+            key: [
+                {**row, "start": row["start"] - a, "end": row["end"] - a}
+                for row in block[key]
+                if a <= row["start"] and row["end"] <= z
+            ]
+            for key in ("slots", "inline_hints")
+        }
+        return written({"text": block["text"][a:z], **kept})
+
+    ends = part(0, first), part(last, len(block["text"]))
+    return [part(a, z).join(ends) for a, z in block["choices"]]
+
+
+@pytest.mark.parametrize(
+    ("template_id", "p", "settled"),
+    [
+        (
+            "umowa_pozyczki",
+            21,
+            [
+                "Kwota pożyczki zostanie przekazana przez Pożyczkodawcę przelewem na rachunek "
+                "bankowy Pożyczkobiorcy  prowadzony w banku {{nazwa_banku}} o numerze "
+                "{{numer_rachunku}} po zawarciu niniejszej umowy, nie później niż w terminie "
+                "{{ilosc}} dni od dnia jej zawarcia.",
+                "Kwota pożyczki zostanie przekazana przez Pożyczkodawcę do rąk własnych "
+                "Pożyczkobiorcy po zawarciu niniejszej umowy, nie później niż w terminie "
+                "{{ilosc}} dni od dnia jej zawarcia.",
+            ],
+        ),
+        (
+            "umowa_pozyczki",
+            25,
+            [
+                "Pożyczkobiorca zobowiązuje się do spłaty pożyczki do dnia {{data}} r. na rachunek "
+                "bankowy Pożyczkodawcy prowadzony w banku {{nazwa_banku_2}} o numerze "
+                "{{numer_rachunku_2}}.",
+                "Pożyczkobiorca zobowiązuje się do spłaty pożyczki do dnia {{data}} r. do rąk "
+                "własnych Pożyczkodawcy.",
+            ],
+        ),
+        (
+            "umowa_pozyczki",
+            28,
+            [
+                "(opcjonalnie) Raty pożyczki będą płatne do dnia {{dzien}} każdego miesiąca, na "
+                "rachunek bankowy Pożyczkodawcy, o którym mowa w § 2 ust. 1.",
+                "(opcjonalnie) Raty pożyczki będą płatne do dnia {{dzien}} każdego miesiąca, do "
+                "rąk własnych Pożyczkodawcy.",
+            ],
+        ),
+        (
+            "umowa_pozyczki",
+            29,
+            [
+                "Za dotrzymanie terminu spłaty, o którym mowa w § 2 ust. 1, uważa się "
+                "zaksięgowanie wpłaconej kwoty na rachunku bankowym Pożyczkodawcy, o którym mowa "
+                "w § 2 ust. 1, w tym dniu lub wcześniej.",
+                "Za dotrzymanie terminu spłaty, o którym mowa w § 2 ust. 1, uważa się zapłatę do "
+                "rąk własnych Pożyczkodawcy w tym dniu lub wcześniej.",
+            ],
+        ),
+        (
+            "umowa_najmu/umowa_najmu_instytucjonalnego",
+            67,
+            [
+                "Kaucja zostanie przelana na rachunek bankowy Wynajmującego określony w § 4 "
+                "ust. 3,\nw terminie {{p67_1}} dni od podpisania niniejszej umowy.",
+                "Kaucja zostanie przelana na rachunek bankowy Wynajmującego określony w § 4 "
+                "ust. 3,\nz chwilą podpisania przez Strony protokołu zdawczo-odbiorczego.",
+            ],
+        ),
+        (
+            "umowa_najmu/umowa_najmu_okazjonalnego_lokalu",
+            58,
+            [
+                "Kaucja zostanie przelana na rachunek bankowy Wynajmującego określony w § 4 "
+                "ust. 3,\nw terminie {{p58_1}} dni od podpisania niniejszej umowy.",
+                "Kaucja zostanie przelana na rachunek bankowy Wynajmującego określony w § 4 "
+                "ust. 3,\nz chwilą podpisania przez Strony protokołu zdawczo-odbiorczego.",
+            ],
+        ),
+        (
+            "umowa_uslug/umowa_o_swiadczenie_uslug_sprzatania",
+            38,
+            [
+                "Za wykonanie przedmiotu umowy Zleceniodawca zapłaci Zleceniobiorcy "
+                "wynagrodzenie w\xa0kwocie {{p38_1}} złotych brutto miesięcznie.",
+                "Zleceniodawca zobowiązuje się za wykonanie/wykonywanie czynności wskazanych w "
+                "§ 2, zapłacić Zleceniobiorcy wynagrodzenie w kwocie {{p38_2}} (słownie: "
+                "{{p38_3}}) złotych brutto za każdą przepracowaną godzinę przez Zleceniobiorcę.",
+            ],
+        ),
+    ],
+)
+def test_either_way_of_two_reads_as_a_sentence_of_its_own(
+    template_id: str, p: int, settled: list[str]
+) -> None:
+    """ "przelewem … / (opcjonalnie) do rąk własnych …": unmarked, both stayed in the contract."""
+    assert _settled(_block(template_id, p)) == settled
+
+
+def test_a_way_out_marked_optional_after_a_slash_is_always_a_choice() -> None:
+    marked = 0
+    for row in templates():
+        for block in row.document["blocks"]:
+            for note in re.finditer(r"/\s*[\[(]opcjonalnie[\])]", block["text"]):
+                (_, end), (start, _) = block["choices"]
+                assert end <= note.start() and note.end() <= start, f"{row.id} p{block['p']}"
+                marked += 1
+    assert marked == 7
+
+
+def test_the_blanks_of_either_way_say_what_they_are_for() -> None:
+    rows = {row.id: row for row in templates()}
+    loan = [s for p in (21, 25) for s in _block("umowa_pozyczki", p)["slots"]]
+    assert {s["id"]: s["hint"] for s in loan if "bank" in s["hint"]} == {
+        "nazwa_banku": "nazwa banku Pożyczkobiorcy",
+        "numer_rachunku": "numer rachunku bankowego Pożyczkobiorcy",
+        "nazwa_banku_2": "nazwa banku Pożyczkodawcy",
+        "numer_rachunku_2": "numer rachunku bankowego Pożyczkodawcy",
+    }
+    assert _labels(rows["umowa_najmu/umowa_najmu_instytucjonalnego"]) == {
+        "p67_1": "liczba dni na wpłatę kaucji od podpisania umowy"
+    }
+    assert _labels(rows["umowa_najmu/umowa_najmu_okazjonalnego_lokalu"]) == {
+        "p58_1": "liczba dni na wpłatę kaucji od podpisania umowy"
+    }
+    cleaning = _labels(rows["umowa_uslug/umowa_o_swiadczenie_uslug_sprzatania"])
+    assert {k: v for k, v in cleaning.items() if k.startswith("p38")} == {
+        "p38_1": "wynagrodzenie miesięczne",
+        "p38_2": "wynagrodzenie za godzinę",
+        "p38_3": "wynagrodzenie za godzinę słownie",
+    }
 
 
 @pytest.mark.parametrize(

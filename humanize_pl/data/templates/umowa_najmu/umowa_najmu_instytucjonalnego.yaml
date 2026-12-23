@@ -311,9 +311,10 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: 'Kaucja zostanie przelana na rachunek bankowy Wynajmującego określony w § 4 ust. 3,
 
-    w terminie ......... dni od podpisania niniejszej umowy/[opcjonalnie] z chwilą podpisania przez Strony protokołu przekazania mieszkania.'
+    w terminie ......... dni od podpisania niniejszej umowy/[opcjonalnie] z chwilą podpisania przez Strony protokołu zdawczo-odbiorczego.'
   slots:
-  - {id: p67_1, span: [94, 103], type: text, context: ust. 3 w terminie ▢ dni od}
+  - {id: p67_1, span: [94, 103], type: text, label: liczba dni na wpłatę kaucji od podpisania umowy, context: ust. 3 w terminie ▢ dni od}
+  choices: [[83, 138], [153, 215]]
 - p: 68
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

@@ -135,13 +135,14 @@ document:
       banku) o numerze …………………………… (numer rachunku) / (opcjonalnie) do rąk własnych Pożyczkobiorcy po zawarciu niniejszej umowy, nie później niż
       w terminie …… (ilość) dni od dnia jej zawarcia.
     slots:
-    - {id: nazwa_banku, span: [120, 129], type: text, hint: nazwa banku}
-    - {id: numer_rachunku, span: [154, 165], type: text, hint: numer rachunku}
+    - {id: nazwa_banku, span: [120, 129], type: text, hint: nazwa banku Pożyczkobiorcy}
+    - {id: numer_rachunku, span: [154, 165], type: text, hint: numer rachunku bankowego Pożyczkobiorcy}
     - {id: ilosc, span: [287, 289], type: text, hint: ilość}
     inline_hints:
     - {span: [130, 143], text: nazwa banku}
     - {span: [166, 182], text: numer rachunku}
     - {span: [290, 297], text: ilość}
+    choices: [[55, 182], [199, 229]]
   - {p: 22, role: spacer}
   - p: 23
     role: clause_heading
@@ -152,17 +153,18 @@ document:
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 14, bold: true}, {start: 67,
           end: 73, italic: true}, {start: 94, end: 107, bold: true}, {start: 137, end: 150, italic: true}, {start: 173, end: 190, italic: true},
-        {start: 192, end: 205, italic: true}, {start: 223, end: 236, bold: true}]}
+        {start: 192, end: 205, italic: true}, {start: 222, end: 235, bold: true}]}
     text: Pożyczkobiorca zobowiązuje się do spłaty pożyczki do dnia …………… r. (data) na rachunek bankowy Pożyczkodawcy prowadzony w banku …………………..
-      (nazwa banku) o numerze …………………………… (numer rachunku) / (opcjonalnie) do rąk własnych  Pożyczkodawcy.
+      (nazwa banku) o numerze …………………………… (numer rachunku) / (opcjonalnie) do rąk własnych Pożyczkodawcy.
     slots:
     - {id: data, span: [58, 63], type: date, hint: data}
-    - {id: nazwa_banku_2, span: [127, 136], type: text, hint: nazwa banku}
-    - {id: numer_rachunku_2, span: [161, 172], type: text, hint: numer rachunku}
+    - {id: nazwa_banku_2, span: [127, 136], type: text, hint: nazwa banku Pożyczkodawcy}
+    - {id: numer_rachunku_2, span: [161, 172], type: text, hint: numer rachunku bankowego Pożyczkodawcy}
     inline_hints:
     - {span: [67, 73], text: data}
     - {span: [137, 150], text: nazwa banku}
     - {span: [173, 189], text: numer rachunku}
+    choices: [[74, 189], [206, 235]]
   - p: 26
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 13, italic: true}, {
@@ -184,19 +186,21 @@ document:
   - p: 28
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 13, italic: true}, {
-          start: 51, end: 58, italic: true}, {start: 97, end: 110, bold: true}, {start: 141, end: 154, italic: true}, {start: 172, end: 185, bold: true}]}
+          start: 51, end: 58, italic: true}, {start: 97, end: 110, bold: true}, {start: 141, end: 154, italic: true}, {start: 171, end: 184, bold: true}]}
     text: (opcjonalnie) Raty pożyczki będą płatne do dnia …… (dzień) każdego miesiąca, na rachunek bankowy Pożyczkodawcy, o którym mowa w § 2 ust.
-      1 / (opcjonalnie) do rąk własnych  Pożyczkodawcy.
+      1 / (opcjonalnie) do rąk własnych Pożyczkodawcy.
     slots:
     - {id: dzien, span: [48, 50], type: date, hint: dzień}
     inline_hints:
     - {span: [51, 58], text: dzień}
+    choices: [[77, 138], [155, 184]]
   - p: 29
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 120, end: 133, bold: true}, {
-          start: 164, end: 177, italic: true}, {start: 202, end: 215, bold: true}]}
+          start: 165, end: 178, italic: true}, {start: 203, end: 216, bold: true}]}
     text: Za dotrzymanie terminu spłaty, o którym mowa w § 2 ust. 1, uważa się zaksięgowanie wpłaconej kwoty na rachunku bankowym Pożyczkodawcy,
-      o którym mowa w § 2 ust. 1 / (opcjonalnie) zapłatę do rąk własnych Pożyczkodawcy w tym dniu lub wcześniej.
+      o którym mowa w § 2 ust. 1, / (opcjonalnie) zapłatę do rąk własnych Pożyczkodawcy w tym dniu lub wcześniej.
+    choices: [[69, 162], [179, 216]]
   - p: 30
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 14, bold: true}]}

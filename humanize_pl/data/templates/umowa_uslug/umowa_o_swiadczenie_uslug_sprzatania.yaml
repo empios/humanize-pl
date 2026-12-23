@@ -168,14 +168,14 @@ blocks:
 - p: 38
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-  text: 'Za wykonanie przedmiotu umowy Zleceniodawca zapłaci Zleceniobiorcy wynagrodzenie w kwocie ……………………. zł brutto miesięcznie. / [opcjonalnie]
+  text: 'Za wykonanie przedmiotu umowy Zleceniodawca zapłaci Zleceniobiorcy wynagrodzenie w kwocie ……………………. złotych brutto miesięcznie. / [opcjonalnie]
     Zleceniodawca zobowiązuje się za wykonanie/wykonywanie czynności wskazanych w § 2, zapłacić Zleceniobiorcy wynagrodzenie w kwocie ……………...
     (słownie: ……………………………… ………………………..) złotych brutto za każdą przepracowaną godzinę przez Zleceniobiorcę.'
   slots:
-  - {id: p38_1, span: [90, 99], type: text, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ zł brutto}
-  - {id: p38_2, span: [269, 277], type: text, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ złotych brutto}
-  - {id: p38_3, span: [288, 312], type: amount, context: wynagrodzenie w kwocie słownie ▢ złotych brutto}
-  alternatives: 3
+  - {id: p38_1, span: [90, 99], type: text, label: wynagrodzenie miesięczne, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ złotych brutto}
+  - {id: p38_2, span: [274, 282], type: text, label: wynagrodzenie za godzinę, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ złotych brutto}
+  - {id: p38_3, span: [293, 317], type: amount, label: wynagrodzenie za godzinę słownie, context: wynagrodzenie w kwocie słownie ▢ złotych brutto}
+  choices: [[0, 126], [144, 385]]
 - p: 39
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

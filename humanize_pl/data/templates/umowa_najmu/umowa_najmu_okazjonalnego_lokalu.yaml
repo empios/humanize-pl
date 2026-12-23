@@ -304,7 +304,8 @@ blocks:
 
     w terminie ......... dni od podpisania niniejszej umowy/[opcjonalnie] z chwilą podpisania przez Strony protokołu zdawczo-odbiorczego.'
   slots:
-  - {id: p58_1, span: [94, 103], type: text, context: ust. 3 w terminie ▢ dni od}
+  - {id: p58_1, span: [94, 103], type: text, label: liczba dni na wpłatę kaucji od podpisania umowy, context: ust. 3 w terminie ▢ dni od}
+  choices: [[83, 138], [153, 215]]
 - p: 59
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

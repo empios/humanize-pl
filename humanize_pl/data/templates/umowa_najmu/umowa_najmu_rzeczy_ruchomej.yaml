@@ -279,11 +279,11 @@ blocks:
 - p: 58
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-  text: Umowa zawarta zostaje na czas oznaczony od dnia …………………… do dnia ……………….., z zastrzeżeniem ust. 2 tego paragrafu/na czas nieoznaczony.
+  text: Umowa zawarta zostaje na czas oznaczony od dnia …………………… do dnia ……………….., z zastrzeżeniem ust. 2 niniejszego paragrafu/na czas nieoznaczony.
   slots:
   - {id: p58_2, span: [48, 56], type: date, label: data początku najmu na czas oznaczony, context: czas oznaczony od dnia ▢ do dnia}
   - {id: p58_3, span: [65, 73], type: date, label: data końca najmu na czas oznaczony, context: od dnia do dnia ▢ z zastrzeżeniem}
-  choices: [[22, 112], [113, 133]]
+  choices: [[22, 119], [120, 140]]
 - p: 59
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 73, end: 80, bold: true}, {start: 123,

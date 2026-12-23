@@ -84,10 +84,10 @@ blocks:
 - p: 18
   role: field
   layout: {align: justify, size: 10.0, spans: [{start: 70, end: 95, italic: true}, {start: 116, end: 134, italic: true}, {start: 291, end: 298,
-        italic: true}, {start: 320, end: 347, italic: true}, {start: 392, end: 407, italic: true}]}
+        italic: true}, {start: 320, end: 347, italic: true}, {start: 389, end: 403, italic: true}]}
   text: 'W celu zapewnienia osobistej opieki nad moim dzieckiem: ………………………………… (imię i nazwisko dziecka), urodzonym …………………… (data urodzenia),
     na podstawie art. 186 ustawy z dnia 26 czerwca 1974 r. - Kodeks pracy, zwracam się z wnioskiem o udzielenie mi urlopu wychowawczego w wymiarze
-    ………………………………… (ilość) dni/tygodni/miesięcy (należy wybrać odpowiednie) od dnia ……………………. r. do dnia …………………………. r. (okres urlopu).'
+    ………………………………… (ilość) dni/tygodni/miesięcy (należy wybrać odpowiednie) od dnia ……………………. r. do dnia …………………………. (okres urlopu) r.'
   slots:
   - {id: imie_i_nazwisko_dziecka, span: [56, 69], type: person, hint: imię i nazwisko dziecka, label: W celu zapewnienia osobistej opieki nad
       moim dzieckiem}
@@ -99,7 +99,7 @@ blocks:
   - {span: [70, 95], text: imię i nazwisko dziecka}
   - {span: [116, 132], text: data urodzenia}
   - {span: [291, 298], text: ilość}
-  - {span: [392, 406], text: okres urlopu}
+  - {span: [389, 403], text: okres urlopu}
   alternatives: 3
 - {p: 19, role: spacer}
 - p: 20

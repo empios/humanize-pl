@@ -116,12 +116,12 @@ blocks:
 - {p: 22, role: spacer}
 - p: 23
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 95, end: 116, italic: true}]}
-  text: Ostateczny termin odbioru dzieła strony ustaliły na dzień ................................. r. (data odbioru dzieła).
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 92, end: 113, italic: true}]}
+  text: Ostateczny termin odbioru dzieła strony ustaliły na dzień ................................. (data odbioru dzieła) r.
   slots:
   - {id: data_odbioru_dziela, span: [58, 91], type: date, hint: data odbioru dzieła}
   inline_hints:
-  - {span: [95, 116], text: data odbioru dzieła}
+  - {span: [92, 113], text: data odbioru dzieła}
 - p: 24
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 43, end: 179, italic: true}]}

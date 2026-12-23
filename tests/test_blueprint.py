@@ -270,6 +270,7 @@ def test_no_document_writes_a_word_or_a_phrase_twice_in_a_row() -> None:
         ("powierzenie_przetwarzania", "miejsmiejscowo cowego", "sąd właściwy miejscowo ze względu"),
         ("regulamin_organizacyjny", "Niezbędne informacji", "Niezbędne informacje w zakresie"),
         ("uchwala_spolki", "nawzw", "należy wskazać nazwę spółki"),
+        ("umowa_pozyczki", "wynikające zawarcia", "koszty wynikające z zawarcia niniejszej umowy"),
         ("umowa_przechowywania_dokumentacji", ", ze zapłata", "oświadcza, że zapłata"),
         ("umowa_zlecenia", "nie dołożeniem", "niedołożeniem należytej staranności"),
         ("zamiana", "Koszy zawarcia", "Koszty zawarcia"),

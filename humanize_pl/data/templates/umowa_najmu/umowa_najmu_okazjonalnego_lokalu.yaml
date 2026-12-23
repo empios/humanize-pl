@@ -74,24 +74,24 @@ blocks:
 - p: 15
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 111, end: 124, italic: true},
-      {start: 179, end: 224, italic: true}, {start: 256, end: 257, vert: superscript}, {start: 297, end: 337, italic: true}, {start: 370, end: 455,
-        italic: true}, {start: 480, end: 487, bold: true}]}
+      {start: 179, end: 224, italic: true}, {start: 256, end: 257, vert: superscript}, {start: 296, end: 336, italic: true}, {start: 369, end: 454,
+        italic: true}, {start: 479, end: 486, bold: true}]}
   text: Wynajmujący oświadcza, że jest właścicielem wyodrębnionego lokalu mieszkalnego położonego w .................. (miejscowość) przy ul.
     ............................................ (ulica, numer domu, mieszkania, kod pocztowy) o łącznej powierzchni ....... m2, składającego
-    się z ................., (należy wymienić pomieszczenia w lokalu), do którego przynależy ……………….. (należy wskazać pomieszczenia przynależące
+    się z ................. (należy wymienić pomieszczenia w lokalu), do którego przynależy ……………….. (należy wskazać pomieszczenia przynależące
     do lokalu np. komórka lokatorska, piwnica), zwanego w treści umowy lokalem.
   slots:
   - {id: miejscowosc_2, span: [92, 110], type: place, hint: miejscowość}
   - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [134, 178], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
   - {id: p15_3, span: [247, 254], type: text, context: ul. o łącznej powierzchni ▢ m2 składającego}
   - {id: nalezy_wymienic_pomieszczenia_w_lokalu, span: [278, 295], type: text, hint: należy wymienić pomieszczenia w lokalu}
-  - {id: nalezy_wskazac_pomieszczenia_przynalezace_do_lok, span: [361, 369], type: text, hint: 'należy wskazać pomieszczenia przynależące do lokalu
+  - {id: nalezy_wskazac_pomieszczenia_przynalezace_do_lok, span: [360, 368], type: text, hint: 'należy wskazać pomieszczenia przynależące do lokalu
       np. komórka lokatorska, piwnica'}
   inline_hints:
   - {span: [111, 124], text: miejscowość}
   - {span: [179, 224], text: 'ulica, numer domu, mieszkania, kod pocztowy'}
-  - {span: [297, 337], text: należy wymienić pomieszczenia w lokalu}
-  - {span: [370, 455], text: 'należy wskazać pomieszczenia przynależące do lokalu np. komórka lokatorska, piwnica'}
+  - {span: [296, 336], text: należy wymienić pomieszczenia w lokalu}
+  - {span: [369, 454], text: 'należy wskazać pomieszczenia przynależące do lokalu np. komórka lokatorska, piwnica'}
 - p: 16
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 84, end: 97, italic: true}]}

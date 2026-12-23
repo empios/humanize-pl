@@ -53,7 +53,7 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 49, end: 63, italic: true}]}
     text: 'zawarta dnia ......................... w ………………… (miejscowość) pomiędzy:'
     slots:
-    - {id: p2_1, span: [13, 38], type: date, context: zawarta dnia ▢ w pomiędzy}
+    - {id: p2_1, span: [13, 38], type: date, label: data zawarcia, context: zawarta dnia ▢ w pomiędzy}
     - {id: miejscowosc, span: [41, 48], type: place, hint: miejscowość}
     inline_hints:
     - {span: [49, 62], text: miejscowość}
@@ -137,7 +137,7 @@ document:
     slots:
     - {id: nazwa_banku, span: [120, 129], type: text, hint: nazwa banku Pożyczkobiorcy}
     - {id: numer_rachunku, span: [154, 165], type: text, hint: numer rachunku bankowego Pożyczkobiorcy}
-    - {id: ilosc, span: [287, 289], type: text, hint: ilość}
+    - {id: ilosc, span: [287, 289], type: text, hint: liczba dni na przekazanie pożyczki}
     inline_hints:
     - {span: [130, 143], text: nazwa banku}
     - {span: [166, 182], text: numer rachunku}
@@ -157,7 +157,7 @@ document:
     text: Pożyczkobiorca zobowiązuje się do spłaty pożyczki do dnia …………… r. (data) na rachunek bankowy Pożyczkodawcy prowadzony w banku …………………..
       (nazwa banku) o numerze …………………………… (numer rachunku) / (opcjonalnie) do rąk własnych Pożyczkodawcy.
     slots:
-    - {id: data, span: [58, 63], type: date, hint: data}
+    - {id: data, span: [58, 63], type: date, hint: data spłaty pożyczki}
     - {id: nazwa_banku_2, span: [127, 136], type: text, hint: nazwa banku Pożyczkodawcy}
     - {id: numer_rachunku_2, span: [161, 172], type: text, hint: numer rachunku bankowego Pożyczkodawcy}
     inline_hints:
@@ -177,12 +177,12 @@ document:
   - p: 27
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 13, italic: true}, {
-          start: 57, end: 88, italic: true}]}
-    text: '(opcjonalnie) Spłata pożyczki rozpocznie się od …………… r. (miesiąc i rok początku spłaty). '
+          start: 54, end: 85, italic: true}]}
+    text: '(opcjonalnie) Spłata pożyczki rozpocznie się od …………… (miesiąc i rok początku spłaty) r. '
     slots:
     - {id: miesiac_i_rok_poczatku_splaty, span: [48, 53], type: date, hint: miesiąc i rok początku spłaty}
     inline_hints:
-    - {span: [57, 88], text: miesiąc i rok początku spłaty}
+    - {span: [54, 85], text: miesiąc i rok początku spłaty}
   - p: 28
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 13, italic: true}, {
@@ -190,7 +190,7 @@ document:
     text: (opcjonalnie) Raty pożyczki będą płatne do dnia …… (dzień) każdego miesiąca, na rachunek bankowy Pożyczkodawcy, o którym mowa w § 2 ust.
       1 / (opcjonalnie) do rąk własnych Pożyczkodawcy.
     slots:
-    - {id: dzien, span: [48, 50], type: date, hint: dzień}
+    - {id: dzien, span: [48, 50], type: date, hint: 'dzień miesiąca, do którego rata jest płatna'}
     inline_hints:
     - {span: [51, 58], text: dzień}
     choices: [[77, 138], [155, 184]]
@@ -221,7 +221,7 @@ document:
     text: 'Od kwoty pożyczki określonej w § 1 ust. 1 naliczane będą odsetki kapitałowe w wysokości ……… % rocznie. Odsetki będą naliczone za okres
       od dnia przekazania całej kwoty pożyczki Pożyczkobiorcy do dnia zwrotu całej pożyczki Pożyczkodawcy. '
     slots:
-    - {id: p34_1, span: [88, 91], type: amount, context: odsetki kapitałowe w wysokości ▢ rocznie. Odsetki}
+    - {id: p34_1, span: [88, 91], type: amount, label: oprocentowanie roczne w procentach, context: odsetki kapitałowe w wysokości ▢ rocznie. Odsetki}
   - p: 35
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -242,8 +242,8 @@ document:
     text: Sądem właściwym dla dochodzenia roszczeń z tytułu niniejszej umowy będzie sąd powszechny właściwy dla miejsca zamieszkania Pożyczkodawcy.
   - p: 41
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 78, end: 92, bold: true}]}
-    text: Wszelkie koszty wynikające zawarcia niniejszej umowy zostaną poniesione przez Pożyczkobiorcę.
+    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 80, end: 94, bold: true}]}
+    text: Wszelkie koszty wynikające z zawarcia niniejszej umowy zostaną poniesione przez Pożyczkobiorcę.
   - p: 42
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

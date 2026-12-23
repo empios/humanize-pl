@@ -932,6 +932,46 @@ def test_the_blanks_of_either_way_say_what_they_are_for() -> None:
     }
 
 
+def test_the_loan_names_its_dates_counts_and_interest() -> None:
+    """ "Data" was the day the loan is paid back, "Ilość" the days to pay it out."""
+    row = next(r for r in templates() if r.id == "umowa_pozyczki")
+    named = {s["id"]: s["hint"] or s["label"] for b in row.document["blocks"] for s in b["slots"]}
+    wanted = {
+        "p2_1": "data zawarcia",
+        "ilosc": "liczba dni na przekazanie pożyczki",
+        "data": "data spłaty pożyczki",
+        "dzien": "dzień miesiąca, do którego rata jest płatna",
+        "p34_1": "oprocentowanie roczne w procentach",
+    }
+    assert {name: named[name] for name in wanted} == wanted
+
+
+def test_a_sentence_ends_in_one_full_stop_once_its_captions_leave() -> None:
+    """ "od …… r. (miesiąc i rok początku spłaty)." read "od marca 2027 r..": the caption
+    stands by its blank, before "r.", so a printed form is still read as one left blank."""
+    doubled = [
+        f"{row.id} p{block['p']}: {text[-40:]}"
+        for row in templates()
+        for block in row.document["blocks"]
+        if re.search(r"(?<![.…])\.\s*\.(?![.…])|,\s*,|,\s*\.(?!\.)", text := written(block))
+    ]
+    assert doubled == []
+    for template_id, p in (("umowa_pozyczki", 27), ("umowa_o_dzielo", 23)):
+        row = next(r for r in templates() if r.id == template_id)
+        block = _block(template_id, p)
+        dots = block["text"][block["slots"][0]["start"] : block["slots"][0]["end"]]
+        lead = block["text"].split(dots)[0]
+        caption = f"({block['inline_hints'][0]['text']})"
+        for line, status in (
+            (f"{lead}{dots} r. {caption}.", "unfilled"),
+            (f"{lead}marca 2027 r.", "filled"),
+        ):
+            result = layout_ir.evaluate(
+                layout_ir.text_lines(row.document), layout_ir.from_text(line), layout=False
+            )
+            assert [s["status"] for s in result["slots"] if s["p"] == p] == [status], line
+
+
 @pytest.mark.parametrize(
     ("template_id", "open_ended", "fixed"),
     [

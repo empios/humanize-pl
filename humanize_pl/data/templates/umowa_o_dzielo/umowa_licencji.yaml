@@ -233,12 +233,12 @@ blocks:
 - p: 53
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
-  text: 'Jeżeli korzystanie z Utworu jest odpłatne, wynagrodzenie zostanie przekazane Licencjodawcy przelewem bankowym  w terminie ………… dni  od
+  text: 'Jeżeli za korzystanie z Utworu przysługuje wynagrodzenie, zostanie ono przekazane Licencjodawcy przelewem bankowym  w terminie ………… dni  od
     podpisania niniejszej umowy, na rachunek bankowy Licencjodawcy o numerze: …………………… .'
   slots:
-  - {id: p53_1, span: [122, 126], type: text, label: liczba dni na zapłatę wynagrodzenia od podpisania umowy, context: przelewem bankowym w terminie
+  - {id: p53_1, span: [127, 131], type: text, label: liczba dni na zapłatę wynagrodzenia od podpisania umowy, context: przelewem bankowym w terminie
       ▢ dni od}
-  - {id: p53_2, span: [209, 218], type: text, label: numer rachunku bankowego Licencjodawcy, context: bankowy Licencjodawcy o numerze ▢}
+  - {id: p53_2, span: [214, 223], type: text, label: numer rachunku bankowego Licencjodawcy, context: bankowy Licencjodawcy o numerze ▢}
 - {p: 54, role: spacer}
 - p: 55
   role: clause_heading
@@ -317,7 +317,7 @@ blocks:
   text: ……………………………………………………………… (załącznik może stanowić przykładowo opis utworu, który jest przedmiotem umowy)
   slots:
   - {id: zalacznik_moze_stanowic_przykladowo_opis_utworu, span: [0, 24], type: text, hint: 'załącznik może stanowić przykładowo opis utworu, który
-      jest przedmiotem umowy'}
+      jest przedmiotem umowy', label: załącznik do umowy}
   inline_hints:
   - {span: [25, 104], text: 'załącznik może stanowić przykładowo opis utworu, który jest przedmiotem umowy'}
 - {p: 77, role: spacer}

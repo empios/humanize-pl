@@ -1093,7 +1093,7 @@ def test_the_fee_of_a_licence_is_paid_only_when_there_is_one() -> None:
     fee, payment = (_block("umowa_o_dzielo/umowa_licencji", p) for p in (52, 53))
     assert fee["text"].startswith("[opcjonalnie w przypadku wersji odpłatnej] Tytułem wynagrodzenia")
     assert written(payment) == (
-        "Jeżeli korzystanie z Utworu jest odpłatne, wynagrodzenie zostanie przekazane "
+        "Jeżeli za korzystanie z Utworu przysługuje wynagrodzenie, zostanie ono przekazane "
         "Licencjodawcy przelewem bankowym  w terminie {{p53_1}} dni  od podpisania niniejszej "
         "umowy, na rachunek bankowy Licencjodawcy o numerze: {{p53_2}}."
     )
@@ -1113,6 +1113,7 @@ def test_the_licence_names_its_blanks() -> None:
         "p52_2": "wynagrodzenie za korzystanie z Utworu słownie",
         "p53_1": "liczba dni na zapłatę wynagrodzenia od podpisania umowy",
         "p53_2": "numer rachunku bankowego Licencjodawcy",
+        "zalacznik_moze_stanowic_przykladowo_opis_utworu": "załącznik do umowy",
     }
 
 

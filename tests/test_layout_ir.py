@@ -655,6 +655,35 @@ def test_the_parking_lease_takes_any_landlord() -> None:
     assert "miejsce zamieszkania/siedzibę Wynajmującego." in court["text"]
 
 
+def test_the_office_lease_asks_for_its_premises_once() -> None:
+    """§ 1 and § 2 each asked for the town and the street of the same premises: a
+    request gives them once, so one of the two stayed a gap. A blank with no caption
+    has a label of its own, not the words it was cut from ("Położonym w przy ul. …")."""
+    row = next(r for r in templates() if r.id == "umowa_najmu/umowa_najmu_powierzchni_biurowej")
+    premises, leased = (_block(row.id, p) for p in (19, 22))
+    assert "położonym w {{p19_1}} przy ul. {{p19_2}} (zwanego" in written(premises)
+    assert leased["slots"] == []
+    assert leased["text"].endswith("powierzchnię w pomieszczeniu lokalu, o którym mowa w § 1.")
+    slots = [s for b in row.document["blocks"] for s in b["slots"] if s["type"] != "signature"]
+    assert {s["id"]: s["label"] for s in slots if s["label"]} == {
+        "p19_1": "miejscowość lokalu",
+        "p19_2": "ulica i numer lokalu",
+        "p25_2": "powierzchnia w metrach kwadratowych",
+        "p25_1": "powierzchnia słownie",
+        "p31_1": "stawka czynszu za metr kwadratowy",
+        "p31_2": "stawka czynszu za metr kwadratowy słownie",
+        "p31_3": "czynsz miesięczny",
+        "p31_4": "czynsz miesięczny słownie",
+        "nalezy_wpisac_stawke": "czynsz miesięczny",
+        "p33_2": "czynsz miesięczny słownie",
+        "p42_1": "początek najmu na czas określony",
+        "p42_2": "koniec najmu na czas określony",
+        "p42_3": "początek najmu na czas nieokreślony",
+        "p46_1": "data udostępnienia powierzchni",
+    }
+    assert [s["id"] for s in slots if not (s["label"] or s["hint"])] == []
+
+
 def test_a_soft_line_break_splits_a_block_for_plain_text_comparison() -> None:
     first, blank = "reprezentowanym przez: ………………", "………………"
     ir = layout_ir.from_text(first)

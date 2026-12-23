@@ -43,38 +43,20 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: …………………………………………………………………………………………………...
   slots:
-  - {id: oznaczenie_wspolnoty_mieszkaniowej, span: [0, 40], type: text, hint: oznaczenie wspólnoty mieszkaniowej}
+  - {id: oznaczenie_wynajmujacego_imie_i_nazwisko_firma_m, span: [0, 40], type: text, hint: 'oznaczenie Wynajmującego - imię i nazwisko/firma;
+      miejsce zamieszkania/siedziba i adres; nr i seria dokumentu tożsamości; PESEL, NIP; (opcjonalnie) osoba reprezentująca'}
 - p: 10
   role: hint
   layout: {align: justify, size: 10.0, italic: true}
-  text: '[oznaczenie wspólnoty mieszkaniowej]'
+  text: '[oznaczenie Wynajmującego - imię i nazwisko/firma; miejsce zamieszkania/siedziba i adres; nr i seria dokumentu tożsamości; PESEL, NIP;
+    (opcjonalnie) osoba reprezentująca]'
   hint_for: 9
-  hint_kind: label
+  hint_kind: instruction
 - {p: 11, role: spacer}
-- p: 12
-  role: field
-  layout: {align: justify, size: 10.0}
-  text: 'reprezentowaną przez: …………………………………………………………………..'
-  slots:
-  - {id: reprezentowana_przez, span: [22, 49], type: person, label: reprezentowaną przez}
-- p: 13
-  role: blank_line
-  layout: {align: justify, size: 10.0}
-  text: …………………………………………………………………………………………………...
-  slots:
-  - {id: oznaczenie_osoby_upowaznionej_do_zawarcia_umowy, span: [0, 40], type: text, hint: oznaczenie osoby upoważnionej do zawarcia umowy w imieniu
-      wspólnoty}
-- p: 14
-  role: hint
-  layout: {align: justify, size: 10.0, italic: true}
-  text: '[oznaczenie osoby upoważnionej do zawarcia umowy w imieniu wspólnoty]'
-  hint_for: 13
-  hint_kind: label
-- {p: 15, role: spacer}
 - p: 16
   role: party_alias
-  layout: {align: justify, size: 10.0, spans: [{start: 21, end: 33, bold: true}]}
-  text: 'zwaną w treści umowy Wynajmującym, '
+  layout: {align: justify, size: 10.0, spans: [{start: 22, end: 34, bold: true}]}
+  text: 'zwanym w treści umowy Wynajmującym, '
   alias: Wynajmującym
 - {p: 17, role: spacer}
 - p: 18
@@ -125,17 +107,14 @@ blocks:
   text: § 1
 - p: 29
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 119, end: 132, italic: true},
-      {start: 208, end: 245, italic: true}]}
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 119, end: 132, italic: true}]}
   text: Wynajmujący oświadcza, że jest właścicielem miejsca parkingowego znajdującego się na terenie nieruchomości położonej w [miejscowość] ……….
-    przy ul. ……………… należącej do zasobów Wspólnoty Mieszkaniowej ……………….. [oznaczenie wspólnoty mieszkaniowej].
+    przy ul. ……………… .
   slots:
   - {id: miejscowosc_2, span: [133, 137], type: place, hint: miejscowość}
-  - {id: p29_2, span: [147, 153], type: address, context: położonej w przy ul. ▢ należącej do}
-  - {id: oznaczenie_wspolnoty_mieszkaniowej_2, span: [199, 207], type: text, hint: oznaczenie wspólnoty mieszkaniowej}
+  - {id: p29_2, span: [147, 154], type: address, label: ulica i numer nieruchomości, context: położonej w przy ul. ▢}
   inline_hints:
   - {span: [119, 132], text: miejscowość}
-  - {span: [208, 244], text: oznaczenie wspólnoty mieszkaniowej}
 - p: 30
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 73, end: 74, vert: superscript},
@@ -295,7 +274,8 @@ blocks:
 - p: 65
   role: body
   layout: {align: justify, size: 10.0}
-  text: Ewentualne spory wynikłe na tle niniejszy umowy rozstrzygane będą przez sąd powszechny właściwy ze względu na miejsce zamieszkania Wynajmującego.
+  text: Ewentualne spory wynikłe na tle niniejszy umowy rozstrzygane będą przez sąd powszechny właściwy ze względu na miejsce zamieszkania/siedzibę
+    Wynajmującego.
 - {p: 66, role: spacer}
 - p: 67
   role: clause_heading

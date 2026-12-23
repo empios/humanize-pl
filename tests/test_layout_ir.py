@@ -625,6 +625,36 @@ def test_umowa_zlecenia_names_each_task_line() -> None:
     ]
 
 
+def test_the_parking_lease_takes_any_landlord() -> None:
+    """The template took the landlord for a housing community: a private person was
+    written in as the community's representative. The landlord is asked for as the
+    tenant is, and who represents one is a part of the same blank, so a person
+    leaves no "reprezentowaną przez" with a gap behind."""
+    row = next(r for r in templates() if r.id == "umowa_najmu/umowa_najmu_miejsca_parkingowego")
+    blocks = [b for b in row.document["blocks"] if b["role"] != "spacer"]
+    assert not [b["text"] for b in blocks if re.search("wspólnot|reprezentowan", b["text"], re.I)]
+    parties = blocks[2 : [b["role"] for b in blocks].index("clause_heading")]
+    landlord, tenant = (b for b in parties if b["role"] == "hint")
+    details = (
+        "imię i nazwisko/firma; miejsce zamieszkania/siedziba i adres; "
+        "nr i seria dokumentu tożsamości; PESEL, NIP"
+    )
+    assert landlord["text"] == (
+        f"[oznaczenie Wynajmującego - {details}; (opcjonalnie) osoba reprezentująca]"
+    )
+    assert tenant["text"] == f"[oznaczenie Najemcy - {details}]"
+    assert [b["text"].strip() for b in parties if not b["slots"] and b["role"] != "hint"] == [
+        "pomiędzy:",
+        "zwanym w treści umowy Wynajmującym,",
+        "a",
+        "zwanym w treści umowy Najemcą,",
+        "zwanymi dalej łącznie Stronami.",
+    ]
+    plot, court = (_block(row.id, p) for p in (29, 65))
+    assert plot["text"].endswith("nieruchomości położonej w [miejscowość] ………. przy ul. ……………… .")
+    assert "miejsce zamieszkania/siedzibę Wynajmującego." in court["text"]
+
+
 def test_a_soft_line_break_splits_a_block_for_plain_text_comparison() -> None:
     first, blank = "reprezentowanym przez: ………………", "………………"
     ir = layout_ir.from_text(first)

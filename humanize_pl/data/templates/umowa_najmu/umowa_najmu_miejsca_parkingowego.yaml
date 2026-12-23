@@ -188,7 +188,7 @@ blocks:
 - p: 45
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
-  text: Najemca zobowiązuję się nie dokonywać żadnych zmian budowlanych w przedmiocie najmu, chyba że wyrazi na to zgodę Wynajmujący. Nakłady
+  text: Najemca zobowiązuje się nie dokonywać żadnych zmian budowlanych w przedmiocie najmu, chyba że wyrazi na to zgodę Wynajmujący. Nakłady
     poniesione przez Najemcę w celu trwałego ulepszenia przedmiotu najmu, dokonane po uzyskaniu uprzedniej zgody Wynajmującego, z chwilą rozwiązania
     umowy, Wynajmujący ma prawo, według własnego uznania, zwrócić ich równowartość Najemcy lub też żądać ich odłączenia od przedmiotu najmu i
     przywrócenia go do stanu poprzedniego.
@@ -274,7 +274,7 @@ blocks:
 - p: 65
   role: body
   layout: {align: justify, size: 10.0}
-  text: Ewentualne spory wynikłe na tle niniejszy umowy rozstrzygane będą przez sąd powszechny właściwy ze względu na miejsce zamieszkania/siedzibę
+  text: Ewentualne spory wynikłe na tle niniejszej umowy rozstrzygane będą przez sąd powszechny właściwy ze względu na miejsce zamieszkania/siedzibę
     Wynajmującego.
 - {p: 66, role: spacer}
 - p: 67

@@ -306,6 +306,16 @@ def test_no_document_writes_a_word_or_a_phrase_twice_in_a_row() -> None:
             "zobowiązany na podstawie § 5",
         ),
         (
+            "umowa_najmu/umowa_najmu_miejsca_parkingowego",
+            "zobowiązuję",
+            "Najemca zobowiązuje się nie dokonywać",
+        ),
+        (
+            "umowa_najmu/umowa_najmu_miejsca_parkingowego",
+            "niniejszy umowy",
+            "wynikłe na tle niniejszej umowy rozstrzygane",
+        ),
+        (
             "umowa_najmu/umowa_najmu_powierzchni_biurowej",
             "egzemplarz po jednej",
             "w dwóch jednobrzmiących egzemplarzach, po jednym dla każdej ze stron.",

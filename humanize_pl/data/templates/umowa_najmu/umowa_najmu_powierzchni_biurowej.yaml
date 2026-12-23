@@ -81,7 +81,7 @@ blocks:
   layout: {align: justify, indent: {right: -6}, size: 10.0, spans: [{start: 120, end: 139, bold: true}]}
   text: Wynajmujący oświadcza, że posiada prawo dysponowania lokalem biurowym położonym w ………… przy ul. …………………… (zwanego dalej „Przedmiot najmu”).
   slots:
-  - {id: p19_1, span: [82, 86], type: place, label: miejscowość lokalu, context: lokalem biurowym położonym w ▢ przy ul.}
+  - {id: p19_1, span: [82, 86], type: place, label: położenie lokalu (miejscowość), context: lokalem biurowym położonym w ▢ przy ul.}
   - {id: p19_2, span: [96, 104], type: address, label: ulica i numer lokalu, context: położonym w przy ul. ▢}
   alias: Przedmiot
 - {p: 20, role: spacer}
@@ -140,7 +140,8 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 75, end: 97, italic: true}]}
   text: 'Najemca płacić będzie Wynajmującemu czynsz najmu w wysokości ………………………….. (należy wpisać stawkę) (słownie: …………………. złotych) miesięcznie.'
   slots:
-  - {id: nalezy_wpisac_stawke, span: [61, 73], type: amount, hint: należy wpisać stawkę, label: czynsz miesięczny}
+  - {id: nalezy_wpisac_stawke, span: [61, 73], type: amount, hint: 'należy wpisać czynsz miesięczny, nie stawkę za metr kwadratowy', label: czynsz
+      miesięczny}
   - {id: p33_2, span: [107, 115], type: amount, label: czynsz miesięczny słownie, context: najmu w wysokości słownie ▢ złotych miesięcznie.}
   inline_hints:
   - {span: [74, 96], text: należy wpisać stawkę}

@@ -666,7 +666,7 @@ def test_the_office_lease_asks_for_its_premises_once() -> None:
     assert leased["text"].endswith("powierzchnię w pomieszczeniu lokalu, o którym mowa w § 1.")
     slots = [s for b in row.document["blocks"] for s in b["slots"] if s["type"] != "signature"]
     assert {s["id"]: s["label"] for s in slots if s["label"]} == {
-        "p19_1": "miejscowość lokalu",
+        "p19_1": "położenie lokalu (miejscowość)",
         "p19_2": "ulica i numer lokalu",
         "p25_2": "powierzchnia w metrach kwadratowych",
         "p25_1": "powierzchnia słownie",
@@ -682,6 +682,10 @@ def test_the_office_lease_asks_for_its_premises_once() -> None:
         "p46_1": "data udostępnienia powierzchni",
     }
     assert [s["id"] for s in slots if not (s["label"] or s["hint"])] == []
+    # the printed caption says "stawkę", which § 5 ust. 1 uses for the rent of one metre
+    rent = _block(row.id, 33)
+    assert [h["text"] for h in rent["inline_hints"]] == ["należy wpisać stawkę"]
+    assert rent["slots"][0]["hint"] == "należy wpisać czynsz miesięczny, nie stawkę za metr kwadratowy"
 
 
 def test_a_soft_line_break_splits_a_block_for_plain_text_comparison() -> None:

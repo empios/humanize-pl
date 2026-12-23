@@ -18,13 +18,14 @@ blocks:
     w .............................................., wpisaną do rejestru przedsiębiorców prowadzonego przez .....................................
     pod numerem KRS ........................., reprezentowaną przez ..............................................., zwaną dalej „Pracodawcą”,'
   slots:
-  - {id: p1_1, span: [7, 30], type: date, context: W dniu ▢ r. w}
-  - {id: miejscowosc, span: [36, 41], type: place, hint: miejscowość}
+  - {id: p1_1, span: [7, 30], type: date, label: data zawarcia umowy, context: W dniu ▢ r. w}
+  - {id: miejscowosc, span: [36, 41], type: place, hint: miejscowość zawarcia umowy}
   - {id: oznaczenie_pracodawcy, span: [67, 101], type: text, hint: oznaczenie pracodawcy}
-  - {id: p1_4, span: [139, 185], type: place, context: pomiędzy z siedzibą w ▢ wpisaną do}
-  - {id: p1_5, span: [242, 279], type: person, context: rejestru przedsiębiorców prowadzonego przez ▢ pod numerem}
-  - {id: p1_6, span: [296, 321], type: id_number, context: przez pod numerem KRS ▢ reprezentowaną przez}
-  - {id: p1_7, span: [344, 391], type: person, context: numerem KRS reprezentowaną przez ▢ zwaną dalej}
+  - {id: p1_4, span: [139, 185], type: place, label: miejscowość siedziby Pracodawcy, context: pomiędzy z siedzibą w ▢ wpisaną do}
+  - {id: p1_5, span: [242, 279], type: person, label: organ prowadzący rejestr przedsiębiorców dla Pracodawcy, context: rejestru przedsiębiorców
+      prowadzonego przez ▢ pod numerem}
+  - {id: p1_6, span: [296, 321], type: id_number, label: numer KRS Pracodawcy, context: przez pod numerem KRS ▢ reprezentowaną przez}
+  - {id: p1_7, span: [344, 391], type: person, label: osoba reprezentująca Pracodawcę, context: numerem KRS reprezentowaną przez ▢ zwaną dalej}
   inline_hints:
   - {span: [42, 55], text: miejscowość}
   - {span: [102, 125], text: oznaczenie pracodawcy}
@@ -44,8 +45,8 @@ blocks:
   slots:
   - {id: imie_i_nazwisko_pracownika, span: [0, 50], type: person, hint: imię i nazwisko pracownika}
   - {id: miejscowosc_i_adres, span: [95, 133], type: address, hint: miejscowość i adres}
-  - {id: p4_3, span: [196, 227], type: text, context: się dowodem osobistym Nr ▢ posiadający nr}
-  - {id: p4_4, span: [251, 263], type: pesel, context: Nr posiadający nr PESEL ▢ zwanym dalej}
+  - {id: p4_3, span: [196, 227], type: text, label: numer dowodu osobistego Pracownika, context: się dowodem osobistym Nr ▢ posiadający nr}
+  - {id: p4_4, span: [251, 263], type: pesel, label: PESEL Pracownika, context: Nr posiadający nr PESEL ▢ zwanym dalej}
   inline_hints:
   - {span: [51, 79], text: imię i nazwisko pracownika}
   - {span: [134, 155], text: miejscowość i adres}
@@ -72,12 +73,13 @@ blocks:
     może odbywać się w ramach podjętych studiów na uczelni wyższej, niemniej podwyższanie kwalifikacji pracowniczych może odbywać się poprzez
     np. odbycie kilkumiesięcznego szkolenia)
   slots:
-  - {id: p10_1, span: [29, 56], type: date, context: celu Pracownik od dnia ▢ r. rozpocznie}
-  - {id: p10_2, span: [119, 157], type: text, context: studiów podyplomowych na uczelni ▢ na Wydziale}
-  - {id: p10_3, span: [170, 213], type: text, context: na uczelni na Wydziale ▢ na kierunku}
+  - {id: p10_1, span: [29, 56], type: date, label: data rozpoczęcia nauki przez Pracownika, context: celu Pracownik od dnia ▢ r. rozpocznie}
+  - {id: p10_2, span: [119, 157], type: text, label: 'nazwa uczelni, na której Pracownik podejmuje studia', context: studiów podyplomowych na
+      uczelni ▢ na Wydziale}
+  - {id: p10_3, span: [170, 213], type: text, label: nazwa wydziału uczelni, context: na uczelni na Wydziale ▢ na kierunku}
   - {id: przykladowo_podwyzszanie_kwalifikacji_moze_odbyw, span: [227, 268], type: text, hint: 'przykładowo podwyższanie kwalifikacji może odbywać
       się w ramach podjętych studiów na uczelni wyższej, niemniej podwyższanie kwalifikacji pracowniczych może odbywać się poprzez np. odbycie
-      kilkumiesięcznego szkolenia'}
+      kilkumiesięcznego szkolenia', label: kierunek studiów podyplomowych Pracownika}
   inline_hints:
   - {span: [269, 486], text: 'przykładowo podwyższanie kwalifikacji może odbywać się w ramach podjętych studiów na uczelni wyższej, niemniej podwyższanie
       kwalifikacji pracowniczych może odbywać się poprzez np. odbycie kilkumiesięcznego szkolenia'}
@@ -86,7 +88,8 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 78, end: 119, italic: true}]}
   text: Kształcenie będzie odbywało się w systemie .................................. (np. zaocznym, weekendowym, wieczorowym).
   slots:
-  - {id: np_zaocznym_weekendowym_wieczorowym, span: [43, 77], type: text, hint: 'np. zaocznym, weekendowym, wieczorowym'}
+  - {id: np_zaocznym_weekendowym_wieczorowym, span: [43, 77], type: text, hint: 'np. zaocznym, weekendowym, wieczorowym', label: system kształcenia
+      Pracownika}
   inline_hints:
   - {span: [78, 118], text: 'np. zaocznym, weekendowym, wieczorowym'}
 - p: 12
@@ -99,7 +102,7 @@ blocks:
   text: (należy wskazać zakres obowiązków pracownika w związku z zawartą umową np. regularne uczęszczanie na zajęcia dydaktyczne) …………………………………
   slots:
   - {id: p13_1, span: [122, 135], type: content, hint: należy wskazać zakres obowiązków pracownika w związku z zawartą umową np. regularne uczęszczanie
-      na zajęcia dydaktyczne, context: ▢}
+      na zajęcia dydaktyczne, label: obowiązek Pracownika związany z nauką, context: ▢}
   inline_hints:
   - {span: [0, 121], text: należy wskazać zakres obowiązków pracownika w związku z zawartą umową np. regularne uczęszczanie na zajęcia dydaktyczne}
 - p: 14
@@ -107,13 +110,13 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
   text: ……………………………………………………
   slots:
-  - {id: p14_1, span: [0, 20], type: content, context: ▢}
+  - {id: p14_1, span: [0, 20], type: content, label: obowiązek Pracownika związany z nauką, context: ▢}
 - p: 15
   role: item
   layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
   text: ……………………………………………………
   slots:
-  - {id: p15_1, span: [0, 20], type: content, context: ▢}
+  - {id: p15_1, span: [0, 20], type: content, label: obowiązek Pracownika związany z nauką, context: ▢}
 - {p: 16, role: spacer}
 - p: 17
   role: clause_heading
@@ -154,7 +157,8 @@ blocks:
   text: zwrot kosztów przejazdu do .................................. na zajęcia w szkole według zasad jak przy podróżach służbowych na terenie
     kraju,
   slots:
-  - {id: p24_1, span: [27, 61], type: date, context: zwrot kosztów przejazdu do ▢ na zajęcia}
+  - {id: p24_1, span: [27, 61], type: date, label: 'miejscowość szkoły, do której zwracany jest koszt przejazdu', context: zwrot kosztów przejazdu
+      do ▢ na zajęcia}
 - p: 25
   role: item
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
@@ -173,7 +177,7 @@ blocks:
   text: 'zwrot kosztów opłaty (czesnego), za naukę pobieraną przez szkołę w całości (w przypadku uczęszczania na studia), w wysokości do ............................. zł
     (słownie: ………………………………….……………. złotych)'
   slots:
-  - {id: p28_1, span: [128, 157], type: date, context: całości w wysokości do ▢ zł}
+  - {id: p28_1, span: [128, 157], type: date, label: 'kwota, do której Pracodawca zwraca czesne', context: całości w wysokości do ▢ zł}
   - {id: p28_2, span: [171, 191], type: amount, context: wysokości do zł słownie ▢ złotych}
 - {p: 29, role: spacer}
 - p: 30

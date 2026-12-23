@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: ………………………… (miejscowość), dnia ……………… (data)
   slots:
-  - {id: miejscowosc, span: [0, 10], type: place, hint: miejscowość}
-  - {id: data, span: [31, 37], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 10], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [31, 37], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [11, 24], text: miejscowość}
   - {span: [38, 44], text: data}
@@ -37,13 +37,13 @@ blocks:
   text: "\tJednocześnie informuję, że zostałam(-em) poinformowana/y w sposób jasny i zrozumiały:\no proponowanych metodach leczenia polegających\
     \ na: …………………………………………………………………"
   slots:
-  - {id: p8_1, span: [138, 163], type: text, context: metodach leczenia polegających na ▢}
+  - {id: p8_1, span: [138, 163], type: text, label: proponowane metody leczenia, context: metodach leczenia polegających na ▢}
 - p: 9
   role: blank_line
   layout: {align: justify, size: 10.0}
   text: …………………………………………………………………………………………………………………………………………………
   slots:
-  - {id: p9_1, span: [0, 55], type: text, context: ▢}
+  - {id: p9_1, span: [0, 55], type: text, label: proponowane metody leczenia, context: ▢}
 - p: 10
   role: blank_line
   layout: {align: justify, size: 10.0}
@@ -56,8 +56,9 @@ blocks:
   text: ………………………………………………………………………………………………………………………………………………… (wskazać metody leczenia zaproponowane przez lekarza), jak również o alternatywnych
     metodach leczenia polegających na …………………………………………………………………………………………………………  ……………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………
   slots:
-  - {id: wskazac_metody_leczenia_zaproponowane_przez_leka, span: [0, 55], type: text, hint: wskazać metody leczenia zaproponowane przez lekarza}
-  - {id: p11_2, span: [174, 326], type: text, context: metodach leczenia polegających na ▢}
+  - {id: wskazac_metody_leczenia_zaproponowane_przez_leka, span: [0, 55], type: text, hint: wskazać metody leczenia zaproponowane przez lekarza,
+    label: proponowane metody leczenia}
+  - {id: p11_2, span: [174, 326], type: text, label: alternatywne metody leczenia, context: metodach leczenia polegających na ▢}
   inline_hints:
   - {span: [56, 109], text: wskazać metody leczenia zaproponowane przez lekarza}
 - p: 12
@@ -66,7 +67,7 @@ blocks:
   text: …………………………………………………………………………………………………………………………………………………
   slots:
   - {id: wskazac_dopuszczalne_alternatywne_metody_leczeni, span: [0, 55], type: text, hint: wskazać dopuszczalne alternatywne metody leczenia
-      zaproponowane przez lekarza}
+      zaproponowane przez lekarza, label: alternatywne metody leczenia}
 - p: 13
   role: hint
   layout: {align: justify, size: 10.0, spans: [{start: 0, end: 79, italic: true}]}
@@ -79,13 +80,13 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: oraz o wszelkich możliwych następstwach  i powikłaniach powyższego zabiegu w postaci …………………
   slots:
-  - {id: p15_1, span: [85, 92], type: text, context: powyższego zabiegu w postaci ▢}
+  - {id: p15_1, span: [85, 92], type: text, label: możliwe następstwa i powikłania zabiegu, context: powyższego zabiegu w postaci ▢}
 - p: 16
   role: blank_line
   layout: {align: justify, size: 10.0}
   text: '………………………………………………………………………………………………………………………………………………… '
   slots:
-  - {id: p16_1, span: [0, 55], type: text, context: ▢}
+  - {id: p16_1, span: [0, 55], type: text, label: możliwe następstwa i powikłania zabiegu, context: ▢}
 - p: 17
   role: blank_line
   layout: {align: justify, size: 10.0}
@@ -98,7 +99,8 @@ blocks:
   text: '………………………………………………………………………………………………………………………………………………… (opisać ewentualne konsekwencje danego zabiegu) oraz akceptuję możliwość ich
     wystąpienia. '
   slots:
-  - {id: opisac_ewentualne_konsekwencje_danego_zabiegu, span: [0, 55], type: text, hint: opisać ewentualne konsekwencje danego zabiegu}
+  - {id: opisac_ewentualne_konsekwencje_danego_zabiegu, span: [0, 55], type: text, hint: opisać ewentualne konsekwencje danego zabiegu, label: możliwe
+      następstwa i powikłania zabiegu}
   inline_hints:
   - {span: [56, 103], text: opisać ewentualne konsekwencje danego zabiegu}
 - {p: 19, role: spacer}

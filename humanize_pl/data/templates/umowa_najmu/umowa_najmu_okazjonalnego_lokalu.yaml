@@ -14,8 +14,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 42, end: 48, italic: true}, {start: 76, end: 91, italic: true}]}
   text: 'Zawarta dnia ............................ (data) w ………..................... (miejscowość), pomiędzy:'
   slots:
-  - {id: data, span: [13, 41], type: date, hint: data}
-  - {id: miejscowosc, span: [51, 75], type: place, hint: miejscowość}
+  - {id: data, span: [13, 41], type: date, hint: data zawarcia umowy}
+  - {id: miejscowosc, span: [51, 75], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [42, 48], text: data}
   - {span: [76, 89], text: miejscowość}
@@ -81,12 +81,13 @@ blocks:
     się z ................. (należy wymienić pomieszczenia w lokalu), do którego przynależy ……………….. (należy wskazać pomieszczenia przynależące
     do lokalu np. komórka lokatorska, piwnica), zwanego w treści umowy lokalem.
   slots:
-  - {id: miejscowosc_2, span: [92, 110], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [134, 178], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
-  - {id: p15_3, span: [247, 254], type: text, context: ul. o łącznej powierzchni ▢ m2 składającego}
-  - {id: nalezy_wymienic_pomieszczenia_w_lokalu, span: [278, 295], type: text, hint: należy wymienić pomieszczenia w lokalu}
+  - {id: miejscowosc_2, span: [92, 110], type: place, hint: miejscowość położenia lokalu}
+  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [134, 178], type: address, hint: 'ulica, numer i kod pocztowy lokalu'}
+  - {id: p15_3, span: [247, 254], type: text, label: powierzchnia lokalu w m2, context: ul. o łącznej powierzchni ▢ m2 składającego}
+  - {id: nalezy_wymienic_pomieszczenia_w_lokalu, span: [278, 295], type: text, hint: należy wymienić pomieszczenia w lokalu, label: pomieszczenia
+      wchodzące w skład lokalu}
   - {id: nalezy_wskazac_pomieszczenia_przynalezace_do_lok, span: [360, 368], type: text, hint: 'należy wskazać pomieszczenia przynależące do lokalu
-      np. komórka lokatorska, piwnica'}
+      np. komórka lokatorska, piwnica', label: pomieszczenia przynależne do lokalu}
   inline_hints:
   - {span: [111, 124], text: miejscowość}
   - {span: [179, 224], text: 'ulica, numer domu, mieszkania, kod pocztowy'}
@@ -98,9 +99,9 @@ blocks:
   text: Wynajmujący oświadcza, że dla lokalu opisanego w ust. 1 Sąd Rejonowy w ............ (miejscowość) Wydział .... Ksiąg Wieczystych prowadzi
     księgę wieczystą nr .............
   slots:
-  - {id: miejscowosc_3, span: [71, 83], type: place, hint: miejscowość}
-  - {id: p16_2, span: [106, 110], type: text, context: Sąd Rejonowy w Wydział ▢ Ksiąg Wieczystych}
-  - {id: p16_3, span: [158, 171], type: text, context: prowadzi księgę wieczystą nr ▢}
+  - {id: miejscowosc_3, span: [71, 83], type: place, hint: miejscowość siedziby Sądu Rejonowego}
+  - {id: p16_2, span: [106, 110], type: text, label: numer Wydziału Ksiąg Wieczystych, context: Sąd Rejonowy w Wydział ▢ Ksiąg Wieczystych}
+  - {id: p16_3, span: [158, 171], type: text, label: numer księgi wieczystej lokalu, context: prowadzi księgę wieczystą nr ▢}
   inline_hints:
   - {span: [84, 97], text: miejscowość}
 - p: 17
@@ -147,14 +148,14 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Niniejsza umowa zawarta zostaje na czas określony od dnia ............... do dnia .................. .
   slots:
-  - {id: p27_1, span: [58, 73], type: date, context: czas określony od dnia ▢ do dnia}
-  - {id: p27_2, span: [82, 101], type: date, context: od dnia do dnia ▢}
+  - {id: p27_1, span: [58, 73], type: date, label: data początku najmu na czas określony, context: czas określony od dnia ▢ do dnia}
+  - {id: p27_2, span: [82, 101], type: date, label: data końca najmu na czas określony, context: od dnia do dnia ▢}
 - p: 28
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Wydanie lokalu Najemcy nastąpi w dniu ................... .
   slots:
-  - {id: p28_1, span: [38, 58], type: date, context: Najemcy nastąpi w dniu ▢}
+  - {id: p28_1, span: [38, 58], type: date, label: data wydania lokalu Najemcy, context: Najemcy nastąpi w dniu ▢}
 - {p: 29, role: spacer}
 - p: 30
   role: clause_heading
@@ -165,14 +166,14 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: 'Wysokość miesięcznego czynszu za wynajem lokalu wynosi ………… zł (słownie: ……….. złotych).'
   slots:
-  - {id: p31_1, span: [55, 59], type: text, context: za wynajem lokalu wynosi ▢ zł}
+  - {id: p31_1, span: [55, 59], type: text, label: czynsz miesięczny za wynajem lokalu, context: za wynajem lokalu wynosi ▢ zł}
   - {id: p31_2, span: [73, 78], type: amount, context: lokalu wynosi zł słownie ▢ złotych}
 - p: 32
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Najemca zobowiązany jest uiszczać kwotę określoną w § 4 ust. 1 z góry do dnia ..... -ego każdego miesiąca.
   slots:
-  - {id: p32_1, span: [78, 83], type: date, context: z góry do dnia ▢ ego każdego}
+  - {id: p32_1, span: [78, 83], type: date, label: 'dzień miesiąca, do którego czynsz jest płatny', context: z góry do dnia ▢ ego każdego}
 - p: 33
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 108, end: 121, italic: true},
@@ -197,7 +198,7 @@ blocks:
     \ zawarcia aneksu w formie pisemnej. Pierwsza waloryzacja nastąpi \nw …………… r., kolejne waloryzacje będą następowały w lutym każdego kolejnego\
     \ roku."
   slots:
-  - {id: p35_1, span: [343, 348], type: place, context: Pierwsza waloryzacja nastąpi w ▢ r. kolejne}
+  - {id: p35_1, span: [343, 348], type: place, label: rok pierwszej waloryzacji czynszu, context: Pierwsza waloryzacja nastąpi w ▢ r. kolejne}
 - {p: 36, role: spacer}
 - p: 37
   role: clause_heading
@@ -222,14 +223,14 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: 'Wysokość zaliczki na miesięczne opłaty związane z eksploatacją lokalu wynosi …….. zł (słownie: ………….. złotych).'
   slots:
-  - {id: p42_1, span: [77, 81], type: text, context: z eksploatacją lokalu wynosi ▢ zł}
+  - {id: p42_1, span: [77, 81], type: text, label: zaliczka miesięczna na opłaty eksploatacyjne, context: z eksploatacją lokalu wynosi ▢ zł}
   - {id: p42_2, span: [95, 101], type: amount, context: lokalu wynosi zł słownie ▢ złotych}
 - p: 43
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: 'Najemca zobowiązany jest uiszczać kwotę określoną w § 6 ust. 1 z góry do dnia ..... -ego każdego miesiąca. '
   slots:
-  - {id: p43_1, span: [78, 83], type: date, context: z góry do dnia ▢ ego każdego}
+  - {id: p43_1, span: [78, 83], type: date, label: 'dzień miesiąca, do którego płatna jest zaliczka', context: z góry do dnia ▢ ego każdego}
 - p: 44
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -245,7 +246,7 @@ blocks:
   text: Wynajmujący zobowiązany jest przedstawić Najemcy bieżące rachunki obejmujące opłaty eksploatacyjne, o których mowa w § 5 ust. 1, do dnia
     ..... -ego każdego miesiąca.
   slots:
-  - {id: p47_1, span: [137, 142], type: date, context: ust. 1 do dnia ▢ ego każdego}
+  - {id: p47_1, span: [137, 142], type: date, label: 'dzień miesiąca, do którego Najemca otrzymuje rachunki', context: ust. 1 do dnia ▢ ego każdego}
 - p: 48
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -257,8 +258,9 @@ blocks:
   text: "Wynajmujący co ……. miesięcy dokona podsumowania wszystkich opłat wynikających \nz eksploatacji lokalu oraz zaliczek wpłaconych przez\
     \ Najemcę i przedstawi wyliczenia Najemcy w sposób …………………..……. (należy wskazać np. drogą listowną, mailową itp.)."
   slots:
-  - {id: p49_1, span: [15, 18], type: text, context: Wynajmujący co ▢ miesięcy dokona}
-  - {id: nalezy_wskazac_np_droga_listowna_mailowa_itp, span: [181, 193], type: text, hint: 'należy wskazać np. drogą listowną, mailową itp.'}
+  - {id: p49_1, span: [15, 18], type: text, label: liczba miesięcy między rozliczeniami opłat i zaliczek, context: Wynajmujący co ▢ miesięcy dokona}
+  - {id: nalezy_wskazac_np_droga_listowna_mailowa_itp, span: [181, 193], type: text, hint: 'należy wskazać np. drogą listowną, mailową itp.',
+    label: sposób przedstawienia Najemcy rozliczenia opłat}
   inline_hints:
   - {span: [194, 243], text: 'należy wskazać np. drogą listowną, mailową itp.'}
 - p: 50
@@ -295,7 +297,7 @@ blocks:
   layout: {align: justify, indent: {left: 705, first: 357}, size: 10.0, marker: {text: '-', kind: bullet, src: manual, level: 2}}
   text: '- Najemca wpłaci Wynajmującemu kaucję w wysokości ........... zł (słownie: ............... złotych).'
   slots:
-  - {id: p57_1, span: [50, 61], type: amount, context: Wynajmującemu kaucję w wysokości ▢ zł}
+  - {id: p57_1, span: [50, 61], type: amount, label: kwota kaucji, context: Wynajmującemu kaucję w wysokości ▢ zł}
   - {id: p57_2, span: [75, 90], type: amount, context: w wysokości zł słownie ▢ złotych}
 - p: 58
   role: item
@@ -341,7 +343,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: wydania Najemcy lokalu w dniu ...............;
   slots:
-  - {id: p66_1, span: [30, 45], type: date, context: Najemcy lokalu w dniu ▢}
+  - {id: p66_1, span: [30, 45], type: date, label: 'data, w której Wynajmujący wyda lokal', context: Najemcy lokalu w dniu ▢}
 - p: 67
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
@@ -403,7 +405,7 @@ blocks:
   text: udostępniania Wynajmującemu lokalu do wglądu, przy czym Wynajmujący może dokonać wglądu jedynie w obecności Najemcy. Strony zgodnie postanawiają,
     że przeglądy będą się odbywać okresowo, nie częściej niż .............;
   slots:
-  - {id: p81_1, span: [203, 216], type: text, context: okresowo nie częściej niż ▢}
+  - {id: p81_1, span: [203, 216], type: text, label: maksymalna częstotliwość przeglądów lokalu, context: okresowo nie częściej niż ▢}
 - p: 82
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 10), kind: decimal, src: auto, level: 0}}
@@ -491,8 +493,8 @@ blocks:
   text: "Pokazywanie lokalu potencjalnym najemcom odbywać się może maksymalnie jednego dnia \nw tygodniu, w godzinach od …. do …., chyba że Strony\
     \ uzgodnią większą częstotliwość lub inny przedział czasowy."
   slots:
-  - {id: p99_1, span: [111, 113], type: date, context: tygodniu w godzinach od ▢ do chyba}
-  - {id: p99_2, span: [117, 119], type: date, context: w godzinach od do ▢ chyba że}
+  - {id: p99_1, span: [111, 113], type: date, label: godzina rozpoczęcia pokazywania lokalu, context: tygodniu w godzinach od ▢ do chyba}
+  - {id: p99_2, span: [117, 119], type: date, label: godzina zakończenia pokazywania lokalu, context: w godzinach od do ▢ chyba że}
 - {p: 100, role: spacer}
 - p: 101
   role: clause_heading
@@ -531,7 +533,8 @@ blocks:
     oraz przedstawić nowe oświadczenie, o którym mowa w ust. 1 pkt 2 i 3, dotyczące tego lokalu, pod rygorem prawa Wynajmującego do wypowiedzenia
     niniejszej umowy, z zachowaniem ..... – dniowego okresu wypowiedzenia.
   slots:
-  - {id: p106_1, span: [456, 461], type: text, context: niniejszej umowy z zachowaniem ▢ dniowego okresu}
+  - {id: p106_1, span: [456, 461], type: text, label: liczba dni wypowiedzenia z braku nowego oświadczenia, context: niniejszej umowy z zachowaniem
+      ▢ dniowego okresu}
 - p: 107
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -575,7 +578,7 @@ blocks:
     odpowiednie źródło komunikacji, np. telefonicznie, poprzez SMS, mailowo itp.).'
   slots:
   - {id: nalezy_wskazac_odpowiednie_zrodlo_komunikacji_np, span: [220, 264], type: text, hint: 'należy wskazać odpowiednie źródło komunikacji,
-      np. telefonicznie, poprzez SMS, mailowo itp.'}
+      np. telefonicznie, poprzez SMS, mailowo itp.', label: sposób informowania Wynajmującego o korespondencji}
   inline_hints:
   - {span: [265, 358], text: 'należy wskazać odpowiednie źródło komunikacji, np. telefonicznie, poprzez SMS, mailowo itp.'}
 - {p: 117, role: spacer}

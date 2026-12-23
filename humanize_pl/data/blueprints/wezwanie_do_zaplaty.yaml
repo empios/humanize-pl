@@ -70,8 +70,8 @@ document:
     layout: {align: right, size: 11.0}
     text: ………………………… (miejscowość), dnia ………………… (data)
     slots:
-    - {id: miejscowosc, span: [0, 10], type: place, hint: miejscowość}
-    - {id: data, span: [31, 38], type: date, hint: data}
+    - {id: miejscowosc, span: [0, 10], type: place, hint: miejscowość sporządzenia}
+    - {id: data, span: [31, 38], type: date, hint: data sporządzenia}
     inline_hints:
     - {span: [11, 24], text: miejscowość}
     - {span: [39, 45], text: data}
@@ -150,7 +150,7 @@ document:
     text: Wskazaną kwotę należy zapłacić w terminie ………… (liczba dni) dni od dnia doręczenia niniejszego wezwania na rachunek bankowy Wierzyciela
       nr ……………………………… (numer rachunku).
     slots:
-    - {id: liczba_dni, span: [42, 46], type: text, hint: liczba dni}
+    - {id: liczba_dni, span: [42, 46], type: text, hint: liczba dni na zapłatę}
     - {id: numer_rachunku, span: [139, 151], type: text, hint: numer rachunku}
     inline_hints:
     - {span: [47, 59], text: liczba dni}

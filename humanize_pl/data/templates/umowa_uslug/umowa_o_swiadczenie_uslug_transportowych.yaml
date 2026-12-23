@@ -18,8 +18,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 18, end: 31, italic: true}]}
   text: 'zawarta w ………………. (miejscowość) w dniu ……………………….. roku, pomiędzy:'
   slots:
-  - {id: miejscowosc, span: [10, 17], type: place, hint: miejscowość}
-  - {id: p3_2, span: [39, 50], type: date, context: zawarta w w dniu ▢ roku pomiędzy}
+  - {id: miejscowosc, span: [10, 17], type: place, hint: miejscowość zawarcia umowy}
+  - {id: p3_2, span: [39, 50], type: date, label: data zawarcia umowy, context: zawarta w w dniu ▢ roku pomiędzy}
   inline_hints:
   - {span: [18, 31], text: miejscowość}
 - {p: 4, role: spacer}
@@ -66,11 +66,12 @@ blocks:
 
     z siedzibą w ……………………, NIP …………………………., REGON …………………………………… '
   slots:
-  - {id: p14_1, span: [0, 16], type: text, context: ▢ prowadzącym jednoosobową}
-  - {id: p14_2, span: [66, 76], type: text, context: prowadzącym jednoosobową działalność gospodarczą ▢ z siedzibą}
-  - {id: p14_3, span: [90, 98], type: place, context: gospodarczą z siedzibą w ▢ NIP REGON}
-  - {id: p14_4, span: [104, 115], type: id_number, context: z siedzibą w NIP ▢ REGON}
-  - {id: p14_5, span: [123, 137], type: id_number, context: siedzibą w NIP REGON ▢}
+  - {id: p14_1, span: [0, 16], type: text, label: imię i nazwisko Przyjmującego zamówienie, context: ▢ prowadzącym jednoosobową}
+  - {id: p14_2, span: [66, 76], type: text, label: nazwa Przyjmującego zamówienie, context: prowadzącym jednoosobową działalność gospodarczą ▢
+      z siedzibą}
+  - {id: p14_3, span: [90, 98], type: place, label: miejscowość siedziby Przyjmującego zamówienie, context: gospodarczą z siedzibą w ▢ NIP REGON}
+  - {id: p14_4, span: [104, 115], type: id_number, label: NIP Przyjmującego zamówienie, context: z siedzibą w NIP ▢ REGON}
+  - {id: p14_5, span: [123, 137], type: id_number, label: REGON Przyjmującego zamówienie, context: siedzibą w NIP REGON ▢}
 - {p: 15, role: spacer}
 - p: 16
   role: party_alias
@@ -229,19 +230,19 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
   text: ………..
   slots:
-  - {id: p55_1, span: [0, 5], type: text, context: ▢}
+  - {id: p55_1, span: [0, 5], type: text, label: składnik wynagrodzenia Przyjmującego zamówienie, context: ▢}
 - p: 56
   role: item
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
   text: ………..
   slots:
-  - {id: p56_1, span: [0, 5], type: text, context: ▢}
+  - {id: p56_1, span: [0, 5], type: text, label: składnik wynagrodzenia Przyjmującego zamówienie, context: ▢}
 - p: 57
   role: item
   layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
   text: ………..
   slots:
-  - {id: p57_1, span: [0, 5], type: text, context: ▢}
+  - {id: p57_1, span: [0, 5], type: text, label: składnik wynagrodzenia Przyjmującego zamówienie, context: ▢}
 - p: 58
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -292,9 +293,9 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Umowa jest zawarta na czas nieokreślony i wchodzi w życie w dniu …………… / określony i obowiązuje od ………………………… r. do ………..……………… r.
   slots:
-  - {id: p71_1, span: [65, 70], type: date, context: w życie w dniu ▢ określony i}
-  - {id: p71_2, span: [99, 109], type: date, context: określony i obowiązuje od ▢ r. do}
-  - {id: p71_3, span: [116, 127], type: date, context: obowiązuje od r. do ▢ r.}
+  - {id: p71_1, span: [65, 70], type: date, label: data wejścia umowy w życie, context: w życie w dniu ▢ określony i}
+  - {id: p71_2, span: [99, 109], type: date, label: data początku obowiązywania umowy, context: określony i obowiązuje od ▢ r. do}
+  - {id: p71_3, span: [116, 127], type: date, label: data końca obowiązywania umowy, context: obowiązuje od r. do ▢ r.}
 - p: 72
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

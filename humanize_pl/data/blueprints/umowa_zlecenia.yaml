@@ -55,8 +55,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 27, end: 33, italic: true}, {start: 48, end: 61, italic: true}]}
     text: 'Zawarta w dniu …………………………… (data) w …………………………… (miejscowość), '
     slots:
-    - {id: data, span: [15, 26], type: date, hint: data}
-    - {id: miejscowosc, span: [36, 47], type: place, hint: miejscowość}
+    - {id: data, span: [15, 26], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [36, 47], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [27, 33], text: data}
     - {span: [48, 61], text: miejscowość}
@@ -176,7 +176,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 84, end: 98, italic: true}]}
     text: Miejscem wykonywania czynności objętych przedmiotem niniejszej umowy jest ……………………. (miejscowość).
     slots:
-    - {id: miejscowosc_2, span: [74, 83], type: place, hint: miejscowość}
+    - {id: miejscowosc_2, span: [74, 83], type: place, hint: miejscowość wykonywania czynności}
     inline_hints:
     - {span: [84, 97], text: miejscowość}
   - p: 30
@@ -257,13 +257,13 @@ document:
     layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: ………………………………………………………………………………………………………………………………
     slots:
-    - {id: p44_1, span: [0, 48], type: text, context: ▢}
+    - {id: p44_1, span: [0, 48], type: text, label: przypadek natychmiastowego rozwiązania umowy przez Zleceniodawcę, context: ▢}
   - p: 45
     role: item
     layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: ………………………………………………………………………………………………………………………………
     slots:
-    - {id: p45_1, span: [0, 48], type: text, context: ▢}
+    - {id: p45_1, span: [0, 48], type: text, label: przypadek natychmiastowego rozwiązania umowy przez Zleceniodawcę, context: ▢}
   - p: 46
     role: item
     layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}

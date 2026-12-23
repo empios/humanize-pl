@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 12, end: 26, italic: true}, {start: 46, end: 52, italic: true}]}
   text: …………………………… (miejscowość), dnia …………… 2025 r. (data)
   slots:
-  - {id: miejscowosc, span: [0, 11], type: place, hint: miejscowość}
-  - {id: data, span: [32, 37], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 11], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [32, 37], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [12, 25], text: miejscowość}
   - {span: [46, 52], text: data}
@@ -103,9 +103,10 @@ blocks:
   text: Niniejszym, działając w imieniu własnym, wnoszę odwołanie od decyzji z dnia ……………….. (data wydania decyzji przez ubezpieczyciela) w sprawie
     odszkodowania dotyczącego szkody o numerze ………………… (nadany numer szkody) z tytułu ……………………………………………………… (wskazanie czego dotyczy szkoda)
   slots:
-  - {id: data_wydania_decyzji_przez_ubezpieczyciela, span: [76, 84], type: date, hint: data wydania decyzji przez ubezpieczyciela}
+  - {id: data_wydania_decyzji_przez_ubezpieczyciela, span: [76, 84], type: date, hint: data zaskarżonej decyzji ubezpieczyciela}
   - {id: nadany_numer_szkody, span: [183, 190], type: text, hint: nadany numer szkody}
-  - {id: wskazanie_czego_dotyczy_szkoda, span: [222, 243], type: text, hint: wskazanie czego dotyczy szkoda}
+  - {id: wskazanie_czego_dotyczy_szkoda, span: [222, 243], type: text, hint: wskazanie czego dotyczy szkoda, label: 'przedmiot szkody, czyli czego
+      dotyczy'}
   inline_hints:
   - {span: [85, 129], text: data wydania decyzji przez ubezpieczyciela}
   - {span: [191, 212], text: nadany numer szkody}
@@ -120,7 +121,7 @@ blocks:
     bankowy ……………………………………… (numer rachunku bankowego), prowadzonego w banku …………………… (nazwa banku) w terminie 30 dni od dnia otrzymania niniejszego
     pisma.'
   slots:
-  - {id: p17_1, span: [66, 75], type: amount, context: przyznanie odszkodowania na kwotę ▢ zł Kwotę}
+  - {id: p17_1, span: [66, 75], type: amount, label: kwota żądanego odszkodowania, context: przyznanie odszkodowania na kwotę ▢ zł Kwotę}
   - {id: p17_2, span: [89, 98], type: amount, context: na kwotę zł słownie ▢ zł Kwotę}
   - {id: numer_rachunku_bankowego, span: [146, 161], type: text, hint: numer rachunku bankowego}
   - {id: nazwa_banku, span: [211, 219], type: text, hint: nazwa banku}
@@ -145,9 +146,9 @@ blocks:
   text: Na mocy decyzji z dnia ……………….. (data wydania decyzji przez ubezpieczyciela), odmówili Państwo wypłaty odszkodowania z uwagi na ………………………………………………………………….
     (należy wskazać powód odmowy wypłaty odszkodowania przez ubezpieczyciela, wskazany w decyzji).
   slots:
-  - {id: data_wydania_decyzji_przez_ubezpieczyciela_2, span: [23, 31], type: date, hint: data wydania decyzji przez ubezpieczyciela}
+  - {id: data_wydania_decyzji_przez_ubezpieczyciela_2, span: [23, 31], type: date, hint: data decyzji o odmowie wypłaty odszkodowania}
   - {id: nalezy_wskazac_powod_odmowy_wyplaty_odszkodowani, span: [128, 154], type: text, hint: 'należy wskazać powód odmowy wypłaty odszkodowania
-      przez ubezpieczyciela, wskazany w decyzji'}
+      przez ubezpieczyciela, wskazany w decyzji', label: powód odmowy wypłaty odszkodowania}
   inline_hints:
   - {span: [32, 76], text: data wydania decyzji przez ubezpieczyciela}
   - {span: [155, 248], text: 'należy wskazać powód odmowy wypłaty odszkodowania przez ubezpieczyciela, wskazany w decyzji'}
@@ -165,7 +166,7 @@ blocks:
   slots:
   - {id: nalezy_sprecyzowac_zarzuty_dotyczace_wydanej_dec, span: [0, 166], type: text, hint: 'Należy sprecyzować zarzuty dotyczące wydanej decyzji,
       wskazując oraz udowadniając zaistnienie okoliczności, wedle których ubezpieczyciel winien wypłacić odszkodowanie, w szczególności wskazując
-      odpowiednie postanowienia Ogólnych Warunków Ubezpieczenia'}
+      odpowiednie postanowienia Ogólnych Warunków Ubezpieczenia', label: zarzuty wobec decyzji ubezpieczyciela}
 - p: 28
   role: hint
   layout: {align: justify, size: 10.0, italic: true}

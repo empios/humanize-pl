@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 20, end: 40, italic: true}, {start: 61, end: 74, italic: true}]}
   text: Zawarta w dniu ………… [dzień/miesiąc/rok] w ..……………………….……………… [miejscowość]
   slots:
-  - {id: dzien_miesiac_rok, span: [15, 19], type: date, hint: dzień/miesiąc/rok}
-  - {id: miejscowosc, span: [42, 60], type: place, hint: miejscowość}
+  - {id: dzien_miesiac_rok, span: [15, 19], type: date, hint: data zawarcia umowy}
+  - {id: miejscowosc, span: [42, 60], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [20, 39], text: dzień/miesiąc/rok}
   - {span: [61, 74], text: miejscowość}
@@ -107,14 +107,15 @@ blocks:
   text: § 1
 - p: 29
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 119, end: 132, italic: true}]}
-  text: Wynajmujący oświadcza, że jest właścicielem miejsca parkingowego znajdującego się na terenie nieruchomości położonej w [miejscowość] ……….
-    przy ul. ……………… .
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 126, end: 139, italic: true}]}
+  text: Wynajmujący oświadcza, że jest właścicielem miejsca parkingowego nr ……… znajdującego się na terenie nieruchomości położonej w [miejscowość]
+    ………. przy ul. ……………… .
   slots:
-  - {id: miejscowosc_2, span: [133, 137], type: place, hint: miejscowość}
-  - {id: p29_2, span: [147, 154], type: address, label: ulica i numer nieruchomości, context: położonej w przy ul. ▢}
+  - {id: numer_miejsca_parkingowego, span: [68, 71], type: text, label: numer miejsca parkingowego}
+  - {id: miejscowosc_2, span: [140, 144], type: place, hint: miejscowość położenia nieruchomości}
+  - {id: p29_2, span: [154, 161], type: address, label: ulica i numer nieruchomości, context: położonej w przy ul. ▢}
   inline_hints:
-  - {span: [119, 132], text: miejscowość}
+  - {span: [126, 139], text: miejscowość}
 - p: 30
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 73, end: 74, vert: superscript},

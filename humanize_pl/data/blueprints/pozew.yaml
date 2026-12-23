@@ -64,8 +64,8 @@ document:
     layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 8, end: 21, italic: true}, {start: 43, end: 49, italic: true}]}
     text: ………………… (miejscowość), dnia ……………… 2026 r. (data)
     slots:
-    - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość}
-    - {id: data, span: [28, 34], type: date, hint: data}
+    - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość sporządzenia}
+    - {id: data, span: [28, 34], type: date, hint: data sporządzenia}
     inline_hints:
     - {span: [8, 21], text: miejscowość}
     - {span: [43, 49], text: data}
@@ -151,17 +151,18 @@ document:
     text: 'Zasądzenie od pozwanego na rzecz powoda łącznej kwoty ….............……… zł (słownie: …………………………………… zł) wraz z ustawowymi odsetkami za
       opóźnienie liczonymi od dnia ………………………… do dnia zapłaty tytułem roszczeń, które stały się wymagalne z dniem …………………, na co składają się:'
     slots:
-    - {id: p21_1, span: [54, 71], type: amount, context: rzecz powoda łącznej kwoty ▢ zł wraz}
+    - {id: p21_1, span: [54, 71], type: amount, label: kwota łącznie dochodzona od pozwanego, context: rzecz powoda łącznej kwoty ▢ zł wraz}
     - {id: p21_2, span: [85, 99], type: amount, context: łącznej kwoty zł słownie ▢ zł wraz}
-    - {id: p21_3, span: [164, 174], type: date, context: opóźnienie liczonymi od dnia ▢ do dnia}
-    - {id: p21_4, span: [243, 250], type: text, context: się wymagalne z dniem ▢ na co}
+    - {id: p21_3, span: [164, 174], type: date, label: data początku naliczania odsetek, context: opóźnienie liczonymi od dnia ▢ do dnia}
+    - {id: p21_4, span: [243, 250], type: text, label: data wymagalności dochodzonych roszczeń, context: się wymagalne z dniem ▢ na co}
   - p: 22
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 31, end: 83, italic: true}]}
     text: odszkodowanie za ………………………………… (należy wskazać podstawę dochodzenia odszkodowania) w wysokości …………… zł;
     slots:
-    - {id: nalezy_wskazac_podstawe_dochodzenia_odszkodowani, span: [17, 30], type: text, hint: należy wskazać podstawę dochodzenia odszkodowania}
-    - {id: p22_2, span: [95, 100], type: amount, context: odszkodowanie za w wysokości ▢ zł}
+    - {id: nalezy_wskazac_podstawe_dochodzenia_odszkodowani, span: [17, 30], type: text, hint: należy wskazać podstawę dochodzenia odszkodowania, label: podstawa
+        dochodzenia odszkodowania}
+    - {id: p22_2, span: [95, 100], type: amount, label: kwota odszkodowania, context: odszkodowanie za w wysokości ▢ zł}
     inline_hints:
     - {span: [31, 82], text: należy wskazać podstawę dochodzenia odszkodowania}
   - p: 23
@@ -169,8 +170,9 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 59, end: 113, italic: true}]}
     text: 'zadośćuczynienie w wysokości ………………….. zł z tytułu ………………… (należy wskazać podstawę dochodzenia zadośćuczynienia); '
     slots:
-    - {id: p23_1, span: [29, 38], type: amount, context: zadośćuczynienie w wysokości ▢ zł z}
-    - {id: nalezy_wskazac_podstawe_dochodzenia_zadoscuczyni, span: [51, 58], type: text, hint: należy wskazać podstawę dochodzenia zadośćuczynienia}
+    - {id: p23_1, span: [29, 38], type: amount, label: kwota zadośćuczynienia, context: zadośćuczynienie w wysokości ▢ zł z}
+    - {id: nalezy_wskazac_podstawe_dochodzenia_zadoscuczyni, span: [51, 58], type: text, hint: należy wskazać podstawę dochodzenia zadośćuczynienia,
+        label: podstawa dochodzenia zadośćuczynienia}
     inline_hints:
     - {span: [59, 113], text: należy wskazać podstawę dochodzenia zadośćuczynienia}
   - p: 24
@@ -183,8 +185,8 @@ document:
     text: Dopuszczenie dowodu z dokumentów wskazanych w uzasadnieniu niniejszego pozwu na okoliczność ….............……… (należy wskazać okoliczności,
       które mają wynikać z danych dokumentów);
     slots:
-    - {id: nalezy_wskazac_okolicznosci_ktore_maja_wynikac_z, span: [92, 109], type: text, hint: 'należy wskazać okoliczności, które mają wynikać
-        z danych dokumentów'}
+    - {id: nalezy_wskazac_okolicznosci_ktore_maja_wynikac_z, span: [92, 109], type: text, hint: 'należy wskazać okoliczności, które mają wynikać z danych
+        dokumentów', label: 'okoliczności, które mają wynikać z dokumentów'}
     inline_hints:
     - {span: [110, 179], text: 'należy wskazać okoliczności, które mają wynikać z danych dokumentów'}
   - p: 26
@@ -193,9 +195,9 @@ document:
     text: Dopuszczenie dowodu z ….............……… na okoliczność ….............……… (można powołać inne dowody, np. zeznania świadków, opinie biegłych
       itd.);
     slots:
-    - {id: p26_1, span: [22, 39], type: text, context: Dopuszczenie dowodu z ▢ na okoliczność}
-    - {id: mozna_powolac_inne_dowody_np_zeznania_swiadkow_o, span: [55, 72], type: text, hint: 'można powołać inne dowody, np. zeznania świadków,
-        opinie biegłych itd.'}
+    - {id: p26_1, span: [22, 39], type: text, label: inny dowód wnioskowany w pozwie, context: Dopuszczenie dowodu z ▢ na okoliczność}
+    - {id: mozna_powolac_inne_dowody_np_zeznania_swiadkow_o, span: [55, 72], type: text, hint: 'można powołać inne dowody, np. zeznania świadków, opinie
+        biegłych itd.', label: 'okoliczności, które ma wykazać inny dowód'}
     inline_hints:
     - {span: [73, 145], text: 'można powołać inne dowody, np. zeznania świadków, opinie biegłych itd.'}
   - p: 27
@@ -205,7 +207,7 @@ document:
       okoliczności, na które powód/pozwany będą zeznawać);
     slots:
     - {id: nalezy_wskazac_okolicznosci_na_ktore_powod_pozwa, span: [106, 123], type: text, hint: 'należy wskazać okoliczności, na które powód/pozwany
-        będą zeznawać'}
+        będą zeznawać', label: 'okoliczności, na które mają być przesłuchane strony'}
     inline_hints:
     - {span: [124, 191], text: 'należy wskazać okoliczności, na które powód/pozwany będą zeznawać'}
   - p: 28
@@ -237,9 +239,9 @@ document:
       sporu z uwagi na ………………… (należy dokładnie wskazać z jakich względów nie podjęto próby polubownego zakończenia sporu).
     slots:
     - {id: nalezy_wskazac_w_jaki_sposob_podjeto_probe_polub, span: [80, 88], type: person, hint: należy wskazać w jaki sposób podjęto próbę polubownego
-        zakończenia sporu np. – wystosowanie wezwania do zapłaty}
-    - {id: nalezy_dokladnie_wskazac_z_jakich_wzgledow_nie_p, span: [306, 313], type: text, hint: należy dokładnie wskazać z jakich względów nie
-        podjęto próby polubownego zakończenia sporu}
+        zakończenia sporu np. – wystosowanie wezwania do zapłaty, label: sposób podjęcia próby polubownego zakończenia sporu}
+    - {id: nalezy_dokladnie_wskazac_z_jakich_wzgledow_nie_p, span: [306, 313], type: text, hint: należy dokładnie wskazać z jakich względów nie podjęto
+        próby polubownego zakończenia sporu, label: przyczyna niepodjęcia próby polubownego zakończenia sporu}
     inline_hints:
     - {span: [89, 202], text: należy wskazać w jaki sposób podjęto próbę polubownego zakończenia sporu np. – wystosowanie wezwania do zapłaty}
     - {span: [314, 406], text: należy dokładnie wskazać z jakich względów nie podjęto próby polubownego zakończenia sporu}
@@ -339,8 +341,8 @@ document:
     layout: {align: justify, size: 10.0}
     text: …………………………………………………………………………………………………………………………………………………
     slots:
-    - {id: w_tym_miejscu_nalezy_uzasadnic_zlozenie_pozwu_tj, span: [0, 55], type: text, hint: 'W tym miejscu należy uzasadnić złożenie pozwu, tj.
-        przedstawić wszelkie okoliczności sprawy, dowody oraz informacje mające wpływ na rozstrzygnięcie sporu.'}
+    - {id: w_tym_miejscu_nalezy_uzasadnic_zlozenie_pozwu_tj, span: [0, 55], type: text, hint: 'W tym miejscu należy uzasadnić złożenie pozwu, tj. przedstawić
+        wszelkie okoliczności sprawy, dowody oraz informacje mające wpływ na rozstrzygnięcie sporu.', label: uzasadnienie}
   - p: 54
     role: hint
     layout: {align: justify, size: 10.0, italic: true}
@@ -374,8 +376,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: Dowód (w tym miejscu należy wypisać wszystkie dowody stanowiące załącznik do pozwu) ……………………;
     slots:
-    - {id: p62_1, span: [84, 92], type: text, hint: w tym miejscu należy wypisać wszystkie dowody stanowiące załącznik do pozwu, context: Dowód
-        ▢}
+    - {id: p62_1, span: [84, 92], type: text, hint: w tym miejscu należy wypisać wszystkie dowody stanowiące załącznik do pozwu, label: dowód załączony
+        do pozwu, context: Dowód ▢}
     inline_hints:
     - {span: [6, 83], text: w tym miejscu należy wypisać wszystkie dowody stanowiące załącznik do pozwu}
   - p: 63
@@ -383,13 +385,13 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
     text: Dowód ……………………;
     slots:
-    - {id: p63_1, span: [6, 14], type: text, context: Dowód ▢}
+    - {id: p63_1, span: [6, 14], type: text, label: dowód załączony do pozwu, context: Dowód ▢}
   - p: 64
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
     text: Dowód ……………………;
     slots:
-    - {id: p64_1, span: [6, 14], type: text, context: Dowód ▢}
+    - {id: p64_1, span: [6, 14], type: text, label: dowód załączony do pozwu, context: Dowód ▢}
   - p: 65
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}

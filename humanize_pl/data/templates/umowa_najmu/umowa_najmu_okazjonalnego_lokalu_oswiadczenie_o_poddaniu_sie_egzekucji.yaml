@@ -9,8 +9,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 0, end: 14, bold: true}, {start: 15, end: 95, italic: true}]}
   text: Załącznik nr … (należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu)
   slots:
-  - {id: p0_1, span: [13, 14], type: text, hint: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu', context: Załącznik
-      nr ▢}
+  - {id: p0_1, span: [13, 14], type: text, hint: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu', label: numer
+      załącznika do umowy najmu, context: Załącznik nr ▢}
   inline_hints:
   - {span: [15, 95], text: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu'}
 - {p: 1, role: spacer}
@@ -39,11 +39,11 @@ blocks:
     zamieszkania/siedziba i adres; nr i seria dokumentu tożsamości; PESEL; NIP wynajmującego] została zawarta umowa najmu okazjonalnego lokalu
     mieszkalnego położonego w ……………………... [miejscowość] przy ul. ………………… [ulica, numer domu, mieszkania, kod pocztowy].
   slots:
-  - {id: dzien_miesiac_rok, span: [41, 52], type: date, hint: dzień/miesiąc/rok}
+  - {id: dzien_miesiac_rok, span: [41, 52], type: date, hint: data zawarcia umowy najmu}
   - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz, span: [89, 107], type: text, hint: 'imię i nazwisko/firma, miejsce zamieszkania/siedziba
       i adres; nr i seria dokumentu tożsamości; PESEL; NIP wynajmującego'}
-  - {id: miejscowosc, span: [305, 316], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [340, 347], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {id: miejscowosc, span: [305, 316], type: place, hint: miejscowość położenia wynajmowanego lokalu}
+  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [340, 347], type: address, hint: 'ulica, numer i kod pocztowy wynajmowanego lokalu'}
   inline_hints:
   - {span: [53, 72], text: dzień/miesiąc/rok}
   - {span: [108, 229], text: 'imię i nazwisko/firma, miejsce zamieszkania/siedziba i adres; nr i seria dokumentu tożsamości; PESEL; NIP wynajmującego'}
@@ -58,9 +58,10 @@ blocks:
     położonego w ……………………… [miejscowość] przy ul. ………………….. [ulica, numer domu, mieszkania, kod pocztowy] na co dysponuje pisemną zgodą właściciela
     ww. lokalu.
   slots:
-  - {id: p10_1, span: [37, 45], type: text, context: oświadcza iż na podstawie ▢ przedmiotowej umowy}
-  - {id: miejscowosc_2, span: [299, 308], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_kod_pocztowy_2, span: [332, 341], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {id: p10_1, span: [37, 45], type: text, label: postanowienie umowy będące podstawą obowiązku opróżnienia lokalu, context: oświadcza iż na
+      podstawie ▢ przedmiotowej umowy}
+  - {id: miejscowosc_2, span: [299, 308], type: place, hint: miejscowość położenia lokalu zastępczego}
+  - {id: ulica_numer_domu_mieszkania_kod_pocztowy_2, span: [332, 341], type: address, hint: 'ulica, numer i kod pocztowy lokalu zastępczego'}
   inline_hints:
   - {span: [309, 322], text: miejscowość}
   - {span: [342, 387], text: 'ulica, numer domu, mieszkania, kod pocztowy'}

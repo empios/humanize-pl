@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: ……………..………………, dnia ……… 2025r.
   slots:
-  - {id: p0_1, span: [0, 13], type: text, context: ▢ dnia 2025r.}
-  - {id: p0_2, span: [20, 23], type: date, context: dnia ▢ 2025r.}
+  - {id: p0_1, span: [0, 13], type: text, label: miejscowość sporządzenia, context: ▢ dnia 2025r.}
+  - {id: p0_2, span: [20, 23], type: date, label: data sporządzenia, context: dnia ▢ 2025r.}
 - {p: 1, role: spacer}
 - p: 2
   role: blank_line
@@ -35,13 +35,13 @@ blocks:
   layout: {indent: {left: 4820}, size: 10.0, spans: [{start: 0, end: 12, bold: true}]}
   text: Sąd Rejonowy w ……………….
   slots:
-  - {id: p5_1, span: [15, 22], type: place, context: Sąd Rejonowy w ▢}
+  - {id: p5_1, span: [15, 22], type: place, label: miejscowość siedziby sądu, context: Sąd Rejonowy w ▢}
 - p: 6
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}
   text: …………………………………………
   slots:
-  - {id: p6_1, span: [0, 16], type: text, context: ▢}
+  - {id: p6_1, span: [0, 16], type: text, label: wydział i adres sądu, context: ▢}
 - p: 7
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}
@@ -61,10 +61,10 @@ blocks:
     karnego o serii i numerze …………………. nałożonego na mnie w dniu …………………………….. za wykroczenie z art. ….. Kodeksu wykroczeń polegające na rzekomym
     ……………………………………………… .
   slots:
-  - {id: p11_1, span: [160, 168], type: text, context: o serii i numerze ▢ nałożonego na}
-  - {id: p11_2, span: [195, 208], type: date, context: na mnie w dniu ▢ za wykroczenie}
-  - {id: p11_3, span: [231, 234], type: text, context: za wykroczenie z art. ▢ Kodeksu wykroczeń}
-  - {id: p11_4, span: [276, 295], type: text, context: wykroczeń polegające na rzekomym ▢}
+  - {id: p11_1, span: [160, 168], type: text, label: seria i numer mandatu karnego, context: o serii i numerze ▢ nałożonego na}
+  - {id: p11_2, span: [195, 208], type: date, label: data nałożenia mandatu karnego, context: na mnie w dniu ▢ za wykroczenie}
+  - {id: p11_3, span: [231, 234], type: text, label: numer artykułu Kodeksu wykroczeń, context: za wykroczenie z art. ▢ Kodeksu wykroczeń}
+  - {id: p11_4, span: [276, 295], type: text, label: opis zarzucanego wykroczenia, context: wykroczeń polegające na rzekomym ▢}
 - {p: 12, role: spacer}
 - {p: 13, role: spacer}
 - p: 14
@@ -76,7 +76,7 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: ………………………………………………………………………………………………………………………………………………….
   slots:
-  - {id: p15_1, span: [0, 56], type: text, context: ▢}
+  - {id: p15_1, span: [0, 56], type: text, label: uzasadnienie wniosku o uchylenie mandatu, context: ▢}
 - p: 16
   role: blank_line
   layout: {align: justify, size: 10.0}
@@ -114,7 +114,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: …………………
   slots:
-  - {id: p25_1, span: [0, 7], type: text, context: ▢}
+  - {id: p25_1, span: [0, 7], type: text, label: załącznik do wniosku, context: ▢}
 - {p: 26, role: spacer}
 - {p: 27, role: spacer}
 - p: 28

@@ -84,8 +84,8 @@ document:
     layout: {align: justify, size: 11.0}
     text: 'zawarta w dniu ………………… (data) w ………………… (miejscowość) pomiędzy:'
     slots:
-    - {id: data, span: [15, 22], type: date, hint: data}
-    - {id: miejscowosc, span: [32, 39], type: place, hint: miejscowość}
+    - {id: data, span: [15, 22], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [32, 39], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [23, 29], text: data}
     - {span: [40, 53], text: miejscowość}
@@ -227,7 +227,7 @@ document:
     text: 2. Wynagrodzenie płatne jest na podstawie prawidłowo wystawionej faktury albo rachunku, w terminie ………… (liczba dni) dni od dnia jego
       doręczenia Zamawiającemu, na rachunek bankowy Wykonawcy nr ……………………………… (numer rachunku).
     slots:
-    - {id: liczba_dni, span: [99, 103], type: text, hint: liczba dni}
+    - {id: liczba_dni, span: [99, 103], type: text, hint: liczba dni na zapłatę wynagrodzenia}
     - {id: numer_rachunku, span: [193, 205], type: text, hint: numer rachunku}
     inline_hints:
     - {span: [104, 116], text: liczba dni}

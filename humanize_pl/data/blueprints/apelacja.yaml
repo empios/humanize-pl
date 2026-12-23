@@ -66,8 +66,8 @@ document:
     layout: {align: right, size: 11.0}
     text: '………………… (miejscowość), dnia ………………… (data)'
     slots:
-    - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość}
-    - {id: data, span: [28, 35], type: date, hint: data}
+    - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość sporządzenia}
+    - {id: data, span: [28, 35], type: date, hint: data sporządzenia}
     inline_hints:
     - {span: [8, 21], text: miejscowość}
     - {span: [36, 42], text: data}
@@ -200,7 +200,8 @@ document:
     layout: {align: justify, size: 11.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: '………………… (zmianę wyroku przez określone rozstrzygnięcie albo jego uchylenie i przekazanie sprawy do ponownego rozpoznania);'
     slots:
-    - {id: wnioski_apelacyjne, span: [0, 7], type: text, hint: zmianę wyroku przez określone rozstrzygnięcie albo jego uchylenie i przekazanie sprawy do ponownego rozpoznania}
+    - {id: wnioski_apelacyjne, span: [0, 7], type: text, hint: zmianę wyroku przez określone rozstrzygnięcie albo jego uchylenie i przekazanie sprawy
+        do ponownego rozpoznania, label: wnioski apelacyjne o zmianę albo uchylenie wyroku}
     inline_hints:
     - {span: [8, 121], text: zmianę wyroku przez określone rozstrzygnięcie albo jego uchylenie i przekazanie sprawy do ponownego rozpoznania}
   - p: 30

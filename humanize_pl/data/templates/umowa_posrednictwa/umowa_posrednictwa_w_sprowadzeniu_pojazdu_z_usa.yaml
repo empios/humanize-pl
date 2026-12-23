@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: 'Niniejsza Umowa została zawarta dnia …………………….. r. w …………… pomiędzy:'
   slots:
-  - {id: p3_1, span: [37, 47], type: date, context: Umowa została zawarta dnia ▢ r. w}
-  - {id: p3_2, span: [53, 58], type: place, context: zawarta dnia r. w ▢ pomiędzy}
+  - {id: p3_1, span: [37, 47], type: date, label: data zawarcia umowy, context: Umowa została zawarta dnia ▢ r. w}
+  - {id: p3_2, span: [53, 58], type: place, label: miejscowość zawarcia umowy, context: zawarta dnia r. w ▢ pomiędzy}
 - {p: 4, role: spacer}
 - p: 5
   role: body
@@ -46,7 +46,7 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: '.………………………………………….. (imię i nazwisko)  '
   slots:
-  - {id: imie_i_nazwisko, span: [0, 19], type: person, hint: imię i nazwisko}
+  - {id: imie_i_nazwisko, span: [0, 19], type: person, hint: imię i nazwisko Nabywcy}
   inline_hints:
   - {span: [20, 37], text: imię i nazwisko}
 - p: 12
@@ -128,7 +128,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 40, end: 50, bold: true}]}
   text: Miejscem dostarczenia przez Sprzedawcę (pośrednika) pojazdu jest …………………….
   slots:
-  - {id: p26_1, span: [65, 74], type: text, context: przez Sprzedawcę pojazdu jest ▢}
+  - {id: p26_1, span: [65, 74], type: text, label: miejsce dostarczenia pojazdu, context: przez Sprzedawcę pojazdu jest ▢}
 - p: 27
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 10, bold: true}, {start: 12,
@@ -170,7 +170,7 @@ blocks:
   text: 'Nabywca wpłaca prowizję, o której mowa w ust. 1, na rachunek bankowy Sprzedawcy (pośrednika): …………………………………………….. lub do rąk własnych
     Sprzedawcy (pośrednika).'
   slots:
-  - {id: p36_1, span: [94, 113], type: text, context: na rachunek bankowy Sprzedawcy ▢ lub do}
+  - {id: p36_1, span: [94, 113], type: text, label: numer rachunku bankowego Sprzedawcy, context: na rachunek bankowy Sprzedawcy ▢ lub do}
 - p: 37
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 27, end: 37, bold: true}]}

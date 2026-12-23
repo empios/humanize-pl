@@ -60,8 +60,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 23, end: 43, italic: true}, {start: 44, end: 57, italic: true}]}
     text: 'Zawarta dnia ……………………… (data) w …………………………. (miejscowość) pomiędzy:'
     slots:
-    - {id: data, span: [13, 22], type: date, hint: data}
-    - {id: miejscowosc, span: [32, 43], type: place, hint: miejscowość}
+    - {id: data, span: [13, 22], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [32, 43], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [23, 29], text: data}
     - {span: [44, 57], text: miejscowość}
@@ -134,9 +134,10 @@ document:
     text: Sprzedawca oświadcza, iż jest właścicielem ………………………………. (należy wskazać przedmiot umowy sprzedaży, np. samochód), …………………………………... (należy
       określić cechy przedmiotu umowy, np. marka samochodu, rok produkcji itp.)
     slots:
-    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy_np_samo, span: [43, 56], type: text, hint: 'należy wskazać przedmiot umowy sprzedaży, np. samochód'}
-    - {id: nalezy_okreslic_cechy_przedmiotu_umowy_np_marka, span: [115, 131], type: text, hint: 'należy określić cechy przedmiotu umowy, np. marka
-        samochodu, rok produkcji itp.'}
+    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy_np_samo, span: [43, 56], type: text, hint: 'należy wskazać przedmiot umowy sprzedaży, np. samochód',
+        label: 'rzecz, której właścicielem jest Sprzedawca'}
+    - {id: nalezy_okreslic_cechy_przedmiotu_umowy_np_marka, span: [115, 131], type: text, hint: 'należy określić cechy przedmiotu umowy, np. marka samochodu,
+        rok produkcji itp.', label: cechy identyfikujące przedmiot sprzedaży}
     inline_hints:
     - {span: [57, 113], text: 'należy wskazać przedmiot umowy sprzedaży, np. samochód'}
     - {span: [132, 213], text: 'należy określić cechy przedmiotu umowy, np. marka samochodu, rok produkcji itp.'}
@@ -146,7 +147,8 @@ document:
     text: Sprzedawca oświadcza, że ……….. (należy wskazać przedmiot umowy sprzedaży) jest wolny od jakichkolwiek obciążeń i praw osób trzecich oraz
       wszelkich innych wad prawnych.
     slots:
-    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy, span: [25, 30], type: text, hint: należy wskazać przedmiot umowy sprzedaży}
+    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy, span: [25, 30], type: text, hint: należy wskazać przedmiot umowy sprzedaży, label: przedmiot sprzedaży
+        wolny od obciążeń}
     inline_hints:
     - {span: [31, 73], text: należy wskazać przedmiot umowy sprzedaży}
   - p: 26
@@ -155,7 +157,8 @@ document:
     text: Kupujący oświadcza, iż dokonał oględzin ……………………………. (należy wskazać przedmiot umowy sprzedaży) i nie wnosi żadnych zastrzeżeń, co do
       jego stanu technicznego.
     slots:
-    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy_2, span: [40, 52], type: text, hint: należy wskazać przedmiot umowy sprzedaży}
+    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy_2, span: [40, 52], type: text, hint: należy wskazać przedmiot umowy sprzedaży, label: przedmiot
+        sprzedaży obejrzany przez Kupującego}
     inline_hints:
     - {span: [53, 95], text: należy wskazać przedmiot umowy sprzedaży}
   - {p: 27, role: spacer}
@@ -169,7 +172,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 80, end: 122, italic: true}]}
     text: Przedmiotem umowy jest zobowiązanie się Stron do zawarcia umowy sprzedaży ……….. (należy wskazać przedmiot umowy sprzedaży)
     slots:
-    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy_3, span: [74, 79], type: text, hint: należy wskazać przedmiot umowy sprzedaży}
+    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy_3, span: [74, 79], type: text, hint: należy wskazać przedmiot umowy sprzedaży, label: przedmiot
+        umowy sprzedaży}
     inline_hints:
     - {span: [80, 122], text: należy wskazać przedmiot umowy sprzedaży}
   - p: 31
@@ -180,11 +184,12 @@ document:
       wskazać formę zawarcia umowy przyrzeczonej, np. pisemnej, aktu notarialnego) w terminie do dnia …………………..………. (data) za cenę ………………. (wskazać
       kwotę) (słownie ………………. złotych)
     slots:
-    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy_4, span: [65, 70], type: text, hint: należy wskazać przedmiot umowy sprzedaży}
+    - {id: nalezy_wskazac_przedmiot_umowy_sprzedazy_4, span: [65, 70], type: text, hint: należy wskazać przedmiot umowy sprzedaży, label: przedmiot
+        przyrzeczonej umowy sprzedaży}
     - {id: nalezy_wskazac_forme_zawarcia_umowy_przyrzeczone, span: [124, 130], type: text, hint: 'należy wskazać formę zawarcia umowy przyrzeczonej,
-        np. pisemnej, aktu notarialnego'}
-    - {id: data_2, span: [235, 248], type: date, hint: data}
-    - {id: wskazac_kwote, span: [264, 271], type: amount, hint: wskazać kwotę}
+        np. pisemnej, aktu notarialnego', label: forma zawarcia umowy przyrzeczonej}
+    - {id: data_2, span: [235, 248], type: date, hint: data zawarcia umowy przyrzeczonej}
+    - {id: wskazac_kwote, span: [264, 271], type: amount, hint: wskazać kwotę, label: cena sprzedaży w umowie przyrzeczonej}
     - {id: p31_5, span: [297, 304], type: amount, context: dnia za cenę słownie ▢ złotych}
     inline_hints:
     - {span: [71, 113], text: należy wskazać przedmiot umowy sprzedaży}
@@ -196,8 +201,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 31, end: 122, italic: true}]}
     text: ……………………………………………………………………………… (należy określić warunki umowy przyrzeczonej, np. czy sprzedaż samochodu za milion złotych)
     slots:
-    - {id: nalezy_okreslic_warunki_umowy_przyrzeczonej_np_c, span: [0, 30], type: text, hint: 'należy określić warunki umowy przyrzeczonej, np.
-        czy sprzedaż samochodu za milion złotych'}
+    - {id: nalezy_okreslic_warunki_umowy_przyrzeczonej_np_c, span: [0, 30], type: text, hint: 'należy określić warunki umowy przyrzeczonej, np. czy
+        sprzedaż samochodu za milion złotych', label: warunki umowy przyrzeczonej}
     inline_hints:
     - {span: [31, 122], text: 'należy określić warunki umowy przyrzeczonej, np. czy sprzedaż samochodu za milion złotych'}
   - {p: 33, role: spacer}
@@ -212,7 +217,7 @@ document:
     text: ……………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………
     slots:
     - {id: w_tresci_niniejszej_umowy_mozna_okreslic_inne_ob, span: [0, 110], type: text, hint: 'W treści niniejszej umowy można określić inne obowiązki
-        stron w związku z zawarciem niniejszej umowy, które zależne będą od przedmiotu umowy'}
+        stron w związku z zawarciem niniejszej umowy, które zależne będą od przedmiotu umowy', label: inne obowiązki stron}
   - p: 37
     role: hint
     layout: {align: justify, size: 10.0, italic: true}
@@ -243,10 +248,10 @@ document:
       (należy określić przesłanki umożliwiające odstąpienie od niniejszej umowy).  Prawo do odstąpienia przysługuje Sprzedawcy w terminie ……. (liczba
       dni) dni od uzyskania wiedzy o wspomnianych przesłankach odstąpienia. '
     slots:
-    - {id: data_3, span: [109, 118], type: date, hint: data}
+    - {id: data_3, span: [109, 118], type: date, hint: data zawarcia umowy przyrzeczonej}
     - {id: nalezy_okreslic_przeslanki_umozliwiajace_odstapi, span: [127, 146], type: text, hint: należy określić przesłanki umożliwiające odstąpienie
-        od niniejszej umowy}
-    - {id: liczba_dni, span: [279, 282], type: text, hint: liczba dni}
+        od niniejszej umowy, label: przesłanka odstąpienia od umowy przez Sprzedawcę}
+    - {id: liczba_dni, span: [279, 282], type: text, hint: liczba dni na odstąpienie Sprzedawcy od umowy}
     inline_hints:
     - {span: [119, 125], text: data}
     - {span: [147, 221], text: należy określić przesłanki umożliwiające odstąpienie od niniejszej umowy}
@@ -259,10 +264,10 @@ document:
       (należy określić przesłanki umożliwiające odstąpienie od niniejszej umowy).  Prawo do odstąpienia przysługuje Kupującemu w terminie ……. (liczba
       dni) dni od uzyskania wiedzy o wspomnianych przesłankach odstąpienia. '
     slots:
-    - {id: data_4, span: [109, 118], type: date, hint: data}
+    - {id: data_4, span: [109, 118], type: date, hint: data zawarcia umowy przyrzeczonej}
     - {id: nalezy_okreslic_przeslanki_umozliwiajace_odstapi_2, span: [127, 146], type: text, hint: należy określić przesłanki umożliwiające odstąpienie
-        od niniejszej umowy}
-    - {id: liczba_dni_2, span: [279, 282], type: text, hint: liczba dni}
+        od niniejszej umowy, label: przesłanka odstąpienia od umowy przez Kupującego}
+    - {id: liczba_dni_2, span: [279, 282], type: text, hint: liczba dni na odstąpienie Kupującego od umowy}
     inline_hints:
     - {span: [119, 125], text: data}
     - {span: [147, 221], text: należy określić przesłanki umożliwiające odstąpienie od niniejszej umowy}
@@ -278,7 +283,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 93, end: 115, italic: true}]}
     text: Wszelkie zmiany niniejszej umowy pod rygorem nieważności wymagają zachowania formy ………………….. (należy wskazać formę)
     slots:
-    - {id: nalezy_wskazac_forme, span: [83, 92], type: text, hint: należy wskazać formę}
+    - {id: nalezy_wskazac_forme, span: [83, 92], type: text, hint: należy wskazać formę, label: forma wymagana dla zmian umowy}
     inline_hints:
     - {span: [93, 115], text: należy wskazać formę}
   - p: 49

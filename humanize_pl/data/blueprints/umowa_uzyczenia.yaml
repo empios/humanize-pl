@@ -55,8 +55,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 42, end: 48, italic: true}, {start: 63, end: 78, italic: true}]}
     text: 'Zawarta dnia ............................ (data) w …………………………… (miejscowość), pomiędzy:'
     slots:
-    - {id: data, span: [13, 41], type: date, hint: data}
-    - {id: miejscowosc, span: [51, 62], type: place, hint: miejscowość}
+    - {id: data, span: [13, 41], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [51, 62], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [42, 48], text: data}
     - {span: [63, 76], text: miejscowość}
@@ -199,7 +199,7 @@ document:
     text: Niniejsza umowa zawarta zostaje na czas oznaczony, od dnia ………………… do dnia ………………… (data początku i zakończenia obowiązywania umowy) /
       nieoznaczony począwszy od dnia ……………… (data początku obowiązywania umowy).
     slots:
-    - {id: p35_1, span: [59, 66], type: date, context: czas oznaczony od dnia ▢ do dnia}
+    - {id: p35_1, span: [59, 66], type: date, label: data początku umowy zawartej na czas oznaczony, context: czas oznaczony od dnia ▢ do dnia}
     - {id: data_poczatku_i_zakonczenia_obowiazywania_umowy, span: [75, 82], type: date, hint: data początku i zakończenia obowiązywania umowy}
     - {id: data_poczatku_obowiazywania_umowy, span: [166, 172], type: date, hint: data początku obowiązywania umowy}
     inline_hints:
@@ -211,7 +211,8 @@ document:
     text: (postanowienie przy umowie zawartej na czas nieoznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem ………- miesięcznego okresu
       wypowiedzenia ze skutkiem na koniec miesiąca.
     slots:
-    - {id: p36_1, span: [111, 114], type: text, context: wypowiedzieć umowę z zachowaniem ▢ miesięcznego okresu}
+    - {id: p36_1, span: [111, 114], type: text, label: liczba miesięcy wypowiedzenia umowy na czas nieoznaczony, context: wypowiedzieć umowę z zachowaniem
+        ▢ miesięcznego okresu}
   - p: 37
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 54, italic: true}]}
@@ -219,19 +220,20 @@ document:
       wypowiedzenia ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie mowy, w szczególności
       takich jak: '
     slots:
-    - {id: p37_1, span: [108, 111], type: text, context: wypowiedzieć umowę z zachowaniem ▢ miesięcznego okresu}
+    - {id: p37_1, span: [108, 111], type: text, label: liczba miesięcy wypowiedzenia umowy na czas oznaczony, context: wypowiedzieć umowę z zachowaniem
+        ▢ miesięcznego okresu}
   - p: 38
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: …………………………………………………………………………;
     slots:
-    - {id: p38_1, span: [0, 28], type: text, context: ▢}
+    - {id: p38_1, span: [0, 28], type: text, label: ważny powód wypowiedzenia umowy, context: ▢}
   - p: 39
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: …………………………………………………………………………;
     slots:
-    - {id: p39_1, span: [0, 28], type: text, context: ▢}
+    - {id: p39_1, span: [0, 28], type: text, label: ważny powód wypowiedzenia umowy, context: ▢}
   - p: 40
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}, spans: [{start: 29, end: 70, italic: true}]}
@@ -269,7 +271,8 @@ document:
     text: 'Biorący zobowiązuje się zwrócić Przedmiot użyczenia w stanie niepogorszonym najpóźniej w terminie …… dni od dnia wygaśnięcia lub rozwiązania
       umowy z jakiegokolwiek powodu. '
     slots:
-    - {id: p46_1, span: [98, 100], type: text, context: niepogorszonym najpóźniej w terminie ▢ dni od}
+    - {id: p46_1, span: [98, 100], type: text, label: liczba dni na zwrot Przedmiotu użyczenia, context: niepogorszonym najpóźniej w terminie ▢ dni
+        od}
   - {p: 47, role: spacer}
   - p: 48
     role: clause_heading

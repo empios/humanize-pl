@@ -94,8 +94,8 @@ document:
     - {id: nazwa_administratora, span: [75, 96], type: text, hint: nazwa Administratora}
     - {id: siedziba_administratora, span: [133, 149], type: address, hint: siedziba Administratora}
     - {id: oznaczenie_firmy, span: [222, 236], type: company, hint: oznaczenie firmy}
-    - {id: p4_4, span: [261, 270], type: id_number, context: gospodarczą pod firmą NIP ▢ REGON}
-    - {id: p4_5, span: [279, 290], type: id_number, context: pod firmą NIP REGON ▢}
+    - {id: p4_4, span: [261, 270], type: id_number, label: NIP Administratora, context: gospodarczą pod firmą NIP ▢ REGON}
+    - {id: p4_5, span: [279, 290], type: id_number, label: REGON Administratora, context: pod firmą NIP REGON ▢}
     inline_hints:
     - {span: [97, 119], text: nazwa Administratora}
     - {span: [150, 175], text: siedziba Administratora}
@@ -121,8 +121,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
     text: ………… (przepis) RODO - …………………………………… (ewentualnie podstawy przetwarzania danych).
     slots:
-    - {id: przepis, span: [0, 4], type: text, hint: przepis}
-    - {id: ewentualnie_podstawy_przetwarzania_danych, span: [22, 36], type: text, hint: ewentualnie podstawy przetwarzania danych}
+    - {id: przepis, span: [0, 4], type: text, hint: przepis RODO będący podstawą przetwarzania}
+    - {id: ewentualnie_podstawy_przetwarzania_danych, span: [22, 36], type: text, hint: dodatkowa podstawa przetwarzania danych}
     inline_hints:
     - {span: [5, 14], text: przepis}
     - {span: [37, 80], text: ewentualnie podstawy przetwarzania danych}
@@ -131,8 +131,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
     text: ………… (przepis) RODO - …………………………………… (ewentualnie podstawy przetwarzania danych).
     slots:
-    - {id: przepis_2, span: [0, 4], type: text, hint: przepis}
-    - {id: ewentualnie_podstawy_przetwarzania_danych_2, span: [22, 36], type: text, hint: ewentualnie podstawy przetwarzania danych}
+    - {id: przepis_2, span: [0, 4], type: text, hint: przepis RODO będący podstawą przetwarzania}
+    - {id: ewentualnie_podstawy_przetwarzania_danych_2, span: [22, 36], type: text, hint: dodatkowa podstawa przetwarzania danych}
     inline_hints:
     - {span: [5, 14], text: przepis}
     - {span: [37, 80], text: ewentualnie podstawy przetwarzania danych}
@@ -141,8 +141,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
     text: ………… (przepis) RODO - …………………………………… (ewentualnie podstawy przetwarzania danych).
     slots:
-    - {id: przepis_3, span: [0, 4], type: text, hint: przepis}
-    - {id: ewentualnie_podstawy_przetwarzania_danych_3, span: [22, 36], type: text, hint: ewentualnie podstawy przetwarzania danych}
+    - {id: przepis_3, span: [0, 4], type: text, hint: przepis RODO będący podstawą przetwarzania}
+    - {id: ewentualnie_podstawy_przetwarzania_danych_3, span: [22, 36], type: text, hint: dodatkowa podstawa przetwarzania danych}
     inline_hints:
     - {span: [5, 14], text: przepis}
     - {span: [37, 80], text: ewentualnie podstawy przetwarzania danych}
@@ -163,7 +163,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}, spans: [{start: 42, end: 55, italic: true}]}
     text: w celu wykonania umowy ……………………………………………… (nazwa umowy)
     slots:
-    - {id: nazwa_umowy, span: [23, 41], type: text, hint: nazwa umowy}
+    - {id: nazwa_umowy, span: [23, 41], type: text, hint: 'nazwa umowy, której wykonaniu służy przetwarzanie'}
     inline_hints:
     - {span: [42, 55], text: nazwa umowy}
   - p: 13
@@ -173,7 +173,7 @@ document:
       \ informatyczne i księgowe oraz inne podmioty, które muszą zostać dopuszczone do przetwarzania Pani/Pana danych osobowych \nw celu należytego\
       \ wykonania umowy …………………………………………… (nazwa umowy)."
     slots:
-    - {id: nazwa_umowy_2, span: [288, 305], type: text, hint: nazwa umowy}
+    - {id: nazwa_umowy_2, span: [288, 305], type: text, hint: 'nazwa umowy, przy której inne podmioty przetwarzają dane'}
     inline_hints:
     - {span: [306, 319], text: nazwa umowy}
   - p: 14
@@ -226,7 +226,8 @@ document:
     text: W przypadku pozyskania danych osobowych w sposób inny niż od osoby, której dane dotyczą, źródłem pochodzenia takich danych są …………………………………………………………………
       ………………………………………………………………… (źródła pozyskania danych, np. Internet)
     slots:
-    - {id: zrodla_pozyskania_danych_np_internet, span: [126, 177], type: text, hint: 'źródła pozyskania danych, np. Internet'}
+    - {id: zrodla_pozyskania_danych_np_internet, span: [126, 177], type: text, hint: 'źródła pozyskania danych, np. Internet', label: źródła pozyskania
+        danych osobowych}
     inline_hints:
     - {span: [178, 218], text: 'źródła pozyskania danych, np. Internet'}
   - p: 25
@@ -244,8 +245,8 @@ document:
     text: jest niezbędne i jest warunkiem zawarcia umowy ………………………………… (nazwa umowy) i jej należytego wykonania – dotyczy osób, z którymi Administrator
       zawarł umowę lub podjął czynności zmierzające do wykonania umowy ………………………………… (nazwa umowy).
     slots:
-    - {id: nazwa_umowy_3, span: [47, 60], type: text, hint: nazwa umowy}
-    - {id: nazwa_umowy_4, span: [207, 220], type: text, hint: nazwa umowy}
+    - {id: nazwa_umowy_3, span: [47, 60], type: text, hint: 'nazwa umowy, której zawarcie wymaga podania danych'}
+    - {id: nazwa_umowy_4, span: [207, 220], type: text, hint: 'nazwa umowy zawartej z osobą, której dane dotyczą'}
     inline_hints:
     - {span: [61, 74], text: nazwa umowy}
     - {span: [221, 234], text: nazwa umowy}

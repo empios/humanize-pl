@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: ………………., dnia …………………
   slots:
-  - {id: miejscowosc_data, span: [0, 7], type: date, hint: 'miejscowość, data'}
-  - {id: miejscowosc_data_2, span: [14, 21], type: date, hint: 'miejscowość, data'}
+  - {id: miejscowosc_data, span: [0, 7], type: date, hint: miejscowość sporządzenia}
+  - {id: miejscowosc_data_2, span: [14, 21], type: date, hint: data sporządzenia}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -41,15 +41,16 @@ blocks:
     pod nr KRS: ……………………, posiadająca NIP: ………………… oraz REGON: …………………………… o kapitale zakładowym w wysokości ……………………, reprezentowana przez: …………………………
     w celu …………………………………'
   slots:
-  - {id: p9_1, span: [562, 574], type: text, context: przez Administratora którym jest ▢ sp. z.o.o.}
-  - {id: p9_2, span: [599, 607], type: place, context: z.o.o. z siedzibą w ▢ wpisana do}
-  - {id: p9_3, span: [695, 706], type: text, context: Sądowego prowadzonego przez Sąd ▢ pod nr}
-  - {id: p9_4, span: [719, 727], type: id_number, context: Sąd pod nr KRS ▢ posiadająca NIP}
-  - {id: p9_5, span: [746, 753], type: id_number, context: nr KRS posiadająca NIP ▢ oraz REGON}
-  - {id: p9_6, span: [766, 777], type: id_number, context: posiadająca NIP oraz REGON ▢ o kapitale}
-  - {id: p9_7, span: [812, 820], type: amount, context: kapitale zakładowym w wysokości ▢ reprezentowana przez}
-  - {id: p9_8, span: [844, 854], type: person, context: w wysokości reprezentowana przez ▢ w celu}
-  - {id: p9_9, span: [862, 875], type: text, context: reprezentowana przez w celu ▢}
+  - {id: p9_1, span: [562, 574], type: text, label: nazwa Administratora, context: przez Administratora którym jest ▢ sp. z.o.o.}
+  - {id: p9_2, span: [599, 607], type: place, label: miejscowość siedziby Administratora, context: z.o.o. z siedzibą w ▢ wpisana do}
+  - {id: p9_3, span: [695, 706], type: text, label: sąd rejestrowy Administratora, context: Sądowego prowadzonego przez Sąd ▢ pod nr}
+  - {id: p9_4, span: [719, 727], type: id_number, label: numer KRS Administratora, context: Sąd pod nr KRS ▢ posiadająca NIP}
+  - {id: p9_5, span: [746, 753], type: id_number, label: NIP Administratora, context: nr KRS posiadająca NIP ▢ oraz REGON}
+  - {id: p9_6, span: [766, 777], type: id_number, label: REGON Administratora, context: posiadająca NIP oraz REGON ▢ o kapitale}
+  - {id: p9_7, span: [812, 820], type: amount, label: kwota kapitału zakładowego Administratora, context: kapitale zakładowym w wysokości ▢ reprezentowana
+      przez}
+  - {id: p9_8, span: [844, 854], type: person, label: osoba reprezentująca Administratora, context: w wysokości reprezentowana przez ▢ w celu}
+  - {id: p9_9, span: [862, 875], type: text, label: cel przetwarzania danych osobowych, context: reprezentowana przez w celu ▢}
   alias: RODO
 - {p: 10, role: spacer}
 - p: 11

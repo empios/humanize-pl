@@ -14,8 +14,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 23, end: 43, size: 9.0}, {start: 67, end: 80, size: 9.0}]}
   text: W dniu ………………………………….. [dzień/miesiąc/rok] w …..…………………..……….…………… [miejscowość]
   slots:
-  - {id: dzien_miesiac_rok, span: [7, 22], type: date, hint: dzień/miesiąc/rok}
-  - {id: miejscowosc, span: [45, 66], type: place, hint: miejscowość}
+  - {id: dzien_miesiac_rok, span: [7, 22], type: date, hint: data zawarcia umowy}
+  - {id: miejscowosc, span: [45, 66], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [23, 42], text: dzień/miesiąc/rok}
   - {span: [67, 80], text: miejscowość}
@@ -96,10 +96,10 @@ blocks:
   text: Wynajmujący oświadcza, że jest właścicielem lokalu mieszkalnego położonego w [miejscowość] ………. przy ul. ……………… dla którego Sąd Rejonowy
     w [miejscowość] ………………. prowadzi Księgą Wieczystą nr ……..
   slots:
-  - {id: miejscowosc_2, span: [91, 95], type: place, hint: miejscowość}
-  - {id: p22_2, span: [105, 111], type: address, context: położonego w przy ul. ▢ dla którego}
-  - {id: miejscowosc_3, span: [153, 160], type: place, hint: miejscowość}
-  - {id: p22_4, span: [190, 194], type: text, context: prowadzi Księgą Wieczystą nr ▢}
+  - {id: miejscowosc_2, span: [91, 95], type: place, hint: miejscowość położenia lokalu mieszkalnego}
+  - {id: p22_2, span: [105, 111], type: address, label: ulica i numer lokalu mieszkalnego, context: położonego w przy ul. ▢ dla którego}
+  - {id: miejscowosc_3, span: [153, 160], type: place, hint: miejscowość siedziby Sądu Rejonowego}
+  - {id: p22_4, span: [190, 194], type: text, label: numer księgi wieczystej lokalu, context: prowadzi Księgą Wieczystą nr ▢}
   inline_hints:
   - {span: [77, 90], text: miejscowość}
   - {span: [139, 152], text: miejscowość}
@@ -118,7 +118,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Lokal mieszkalny ma powierzchnię ……… m2.
   slots:
-  - {id: p24_1, span: [33, 36], type: text, context: Lokal mieszkalny ma powierzchnię ▢ m2.}
+  - {id: p24_1, span: [33, 36], type: text, label: powierzchnia lokalu mieszkalnego w m2, context: Lokal mieszkalny ma powierzchnię ▢ m2.}
 - {p: 25, role: spacer}
 - p: 26
   role: clause_heading
@@ -133,15 +133,15 @@ blocks:
     umówiony czynsz. Pokój jest wyposażony i umeblowany zgodnie z protokołem zdawczo-odbiorczym lokalu, stanowiącym załącznik nr 1 do niniejszej
     umowy.
   slots:
-  - {id: p28_1, span: [79, 84], type: text, context: jeden pokój o powierzchni ▢ m2 w}
+  - {id: p28_1, span: [79, 84], type: text, label: powierzchnia wynajmowanego pokoju w m2, context: jeden pokój o powierzchni ▢ m2 w}
 - p: 29
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: 'Wraz z pokojem Wynajmujący oddaje Najemcy do współkorzystania z innymi lokatorami części wspólne lokalu (kuchnia, łazienka, przedpokój,
     ……….) oraz urządzenia, takie jak …………………… . '
   slots:
-  - {id: p29_1, span: [136, 140], type: text, context: lokalu kuchnia łazienka przedpokój ▢ oraz urządzenia}
-  - {id: p29_2, span: [169, 178], type: text, context: oraz urządzenia takie jak ▢}
+  - {id: p29_1, span: [136, 140], type: text, label: pozostałe części wspólne lokalu, context: lokalu kuchnia łazienka przedpokój ▢ oraz urządzenia}
+  - {id: p29_2, span: [169, 178], type: text, label: urządzenia do wspólnego korzystania, context: oraz urządzenia takie jak ▢}
 - p: 30
   role: clause_heading
   layout: {align: center, size: 12.0, bold: true, marker: {text: § 3, kind: paragraph, src: manual, level: 0}}
@@ -166,11 +166,12 @@ blocks:
   text: 'Czynsz najmu wynosi ………. (słownie: ……………) złotych miesięcznie i płatny jest z góry w terminie do ….. dnia każdego miesiąca, na numer
     rachunku bankowego ............................................................... prowadzony w banku ........................................................... '
   slots:
-  - {id: p35_1, span: [20, 24], type: text, context: Czynsz najmu wynosi ▢ złotych miesięcznie}
+  - {id: p35_1, span: [20, 24], type: text, label: czynsz najmu pokoju za miesiąc, context: Czynsz najmu wynosi ▢ złotych miesięcznie}
   - {id: p35_2, span: [35, 40], type: amount, context: Czynsz najmu wynosi słownie ▢ złotych miesięcznie}
-  - {id: p35_3, span: [97, 100], type: date, context: góry w terminie do ▢ dnia każdego}
-  - {id: p35_4, span: [152, 215], type: text, context: na numer rachunku bankowego ▢ prowadzony w}
-  - {id: p35_5, span: [235, 294], type: text, context: bankowego prowadzony w banku ▢}
+  - {id: p35_3, span: [97, 100], type: date, label: 'dzień miesiąca, do którego czynsz jest płatny', context: góry w terminie do ▢ dnia każdego}
+  - {id: p35_4, span: [152, 215], type: text, label: numer rachunku bankowego Wynajmującego, context: na numer rachunku bankowego ▢ prowadzony
+      w}
+  - {id: p35_5, span: [235, 294], type: text, label: nazwa banku prowadzącego rachunek Wynajmującego, context: bankowego prowadzony w banku ▢}
 - p: 36
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -190,19 +191,20 @@ blocks:
   layout: {align: justify, indent: {left: 720}, size: 10.0}
   text: opłat za wodę, prąd i gaz na podstawie pomiarów liczników odczytywanych ………………….
   slots:
-  - {id: p41_1, span: [72, 80], type: text, context: podstawie pomiarów liczników odczytywanych ▢}
+  - {id: p41_1, span: [72, 80], type: text, label: częstotliwość lub terminy odczytywania liczników, context: podstawie pomiarów liczników odczytywanych
+      ▢}
 - p: 42
   role: body
   layout: {align: justify, indent: {left: 720}, size: 10.0}
   text: opłat za media, tj. …………………….
   slots:
-  - {id: p42_1, span: [20, 29], type: text, context: opłat za media tj. ▢}
+  - {id: p42_1, span: [20, 29], type: text, label: rodzaje mediów objętych opłatami, context: opłat za media tj. ▢}
 - p: 43
   role: blank_line
   layout: {align: justify, indent: {left: 720}, size: 10.0}
   text: ………………………………………
   slots:
-  - {id: p43_1, span: [0, 15], type: text, context: ▢}
+  - {id: p43_1, span: [0, 15], type: text, label: pozostałe opłaty eksploatacyjne Najemcy, context: ▢}
 - p: 44
   role: body
   layout: {align: justify, indent: {left: 720}, size: 10.0}
@@ -227,7 +229,7 @@ blocks:
   text: 'Na poczet nieopłaconych należności z tytułu najmu oraz kosztów napraw obciążających Najemcę, Najemca wpłaca Wynajmującemu kaucję w wysokości
     ………. (słownie: ……………….) złotych.'
   slots:
-  - {id: p49_1, span: [141, 145], type: amount, context: Wynajmującemu kaucję w wysokości ▢ złotych.}
+  - {id: p49_1, span: [141, 145], type: amount, label: kwota kaucji, context: Wynajmującemu kaucję w wysokości ▢ złotych.}
   - {id: p49_2, span: [156, 163], type: amount, context: kaucję w wysokości słownie ▢ złotych.}
 - p: 50
   role: item
@@ -237,9 +239,9 @@ blocks:
     w całości w przypadku braku należności opisanych w ust. 1 na numer rachunku bankowego .........................................................
     prowadzony w banku ..........................................................'
   slots:
-  - {id: p50_1, span: [43, 50], type: text, context: zwrotowi Najemcy w terminie ▢ dni po}
-  - {id: p50_2, span: [174, 231], type: text, context: na numer rachunku bankowego ▢ prowadzony w}
-  - {id: p50_3, span: [251, 309], type: text, context: bankowego prowadzony w banku ▢}
+  - {id: p50_1, span: [43, 50], type: text, label: liczba dni na zwrot kaucji Najemcy, context: zwrotowi Najemcy w terminie ▢ dni po}
+  - {id: p50_2, span: [174, 231], type: text, label: numer rachunku bankowego Najemcy, context: na numer rachunku bankowego ▢ prowadzony w}
+  - {id: p50_3, span: [251, 309], type: text, label: nazwa banku prowadzącego rachunek Najemcy, context: bankowego prowadzony w banku ▢}
 - {p: 51, role: spacer}
 - p: 52
   role: clause_heading
@@ -277,7 +279,7 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: …………………….……………………….……………………….……………………….
   slots:
-  - {id: p63_1, span: [0, 39], type: text, context: ▢}
+  - {id: p63_1, span: [0, 39], type: text, label: sposób informowania Wynajmującego o korespondencji, context: ▢}
 - {p: 64, role: spacer}
 - p: 65
   role: clause_heading
@@ -325,7 +327,7 @@ blocks:
     .........................................(słownie: ....................................................) w ciągu 14 dni  od wezwania w związku
     z naruszeniem postanowień umowy.'
   slots:
-  - {id: p75_1, span: [135, 176], type: amount, context: kary umownej w wysokości ▢ w ciągu}
+  - {id: p75_1, span: [135, 176], type: amount, label: kara umowna za naruszenie postanowień umowy, context: kary umownej w wysokości ▢ w ciągu}
   - {id: p75_2, span: [186, 238], type: amount, context: umownej w wysokości słownie ▢ w ciągu}
 - p: 76
   role: item
@@ -367,8 +369,8 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: 'Umowę spisano w …….… jednobrzmiących egzemplarzach, po ….…… dla każdej ze stron. '
   slots:
-  - {id: p86_1, span: [16, 20], type: place, context: Umowę spisano w ▢ jednobrzmiących egzemplarzach}
-  - {id: p86_2, span: [55, 59], type: text, context: w jednobrzmiących egzemplarzach po ▢ dla każdej}
+  - {id: p86_1, span: [16, 20], type: place, label: liczba egzemplarzy umowy, context: Umowę spisano w ▢ jednobrzmiących egzemplarzach}
+  - {id: p86_2, span: [55, 59], type: text, label: liczba egzemplarzy dla każdej ze stron, context: w jednobrzmiących egzemplarzach po ▢ dla każdej}
 - {p: 87, role: spacer}
 - p: 88
   role: clause_heading

@@ -58,8 +58,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 42, end: 48, italic: true}, {start: 76, end: 91, italic: true}]}
     text: 'Zawarta dnia ............................ (data) w ………..................... (miejscowość), pomiędzy:'
     slots:
-    - {id: data, span: [13, 41], type: date, hint: data}
-    - {id: miejscowosc, span: [51, 75], type: place, hint: miejscowość}
+    - {id: data, span: [13, 41], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [51, 75], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [42, 48], text: data}
     - {span: [76, 89], text: miejscowość}
@@ -143,7 +143,7 @@ document:
     layout: {align: justify, size: 10.0}
     text: '.....................................................................................................................................................'
     slots:
-    - {id: czas_nieokreslony_czas_okreslony_od_do, span: [0, 149], type: text, hint: 'czas nieokreślony, czas określony od………  do.........'}
+    - {id: czas_nieokreslony_czas_okreslony_od_do, span: [0, 149], type: text, hint: rodzaj umowy o pracę i czas jej trwania}
   - p: 24
     role: hint
     layout: {align: center, size: 10.0, italic: true}
@@ -185,7 +185,7 @@ document:
           italic: true}]}
     text: 'wymiar czasu pracy ..........................................................; (np. pełen etat, 1/2 etatu) '
     slots:
-    - {id: np_pelen_etat_1_2_etatu, span: [19, 77], type: text, hint: 'np. pełen etat, 1/2 etatu'}
+    - {id: np_pelen_etat_1_2_etatu, span: [19, 77], type: text, hint: 'np. pełen etat, 1/2 etatu', label: wymiar czasu pracy}
     inline_hints:
     - {span: [79, 106], text: 'np. pełen etat, 1/2 etatu'}
   - p: 32
@@ -193,15 +193,15 @@ document:
     layout: {align: justify, indent: {left: 1068}, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}}
     text: 'wynagrodzenie zasadnicze w wysokości …………………………. zł (słownie: …………………. złotych)'
     slots:
-    - {id: p32_1, span: [37, 48], type: amount, context: wynagrodzenie zasadnicze w wysokości ▢ zł}
+    - {id: p32_1, span: [37, 48], type: amount, label: wynagrodzenie zasadnicze Pracownika, context: wynagrodzenie zasadnicze w wysokości ▢ zł}
     - {id: p32_2, span: [62, 70], type: amount, context: w wysokości zł słownie ▢ złotych}
   - p: 33
     role: body
     layout: {align: justify, indent: {left: 1068}, size: 10.0}
     text: zostanie wypłacone pracownikowi w formie przelewu na numer rachunku bankowego ..................................... w terminie do ..........................................................................
     slots:
-    - {id: p33_1, span: [78, 115], type: text, context: na numer rachunku bankowego ▢ w terminie}
-    - {id: p33_2, span: [130, 204], type: date, context: bankowego w terminie do ▢}
+    - {id: p33_1, span: [78, 115], type: text, label: numer rachunku bankowego Pracownika, context: na numer rachunku bankowego ▢ w terminie}
+    - {id: p33_2, span: [130, 204], type: date, label: termin płatności wynagrodzenia, context: bankowego w terminie do ▢}
   - p: 34
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -238,19 +238,19 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: ………………………………………………………………………………………..;
     slots:
-    - {id: p44_1, span: [0, 35], type: content, context: ▢}
+    - {id: p44_1, span: [0, 35], type: content, label: obowiązek Pracownika, context: ▢}
   - p: 45
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: ………………………………………………………………………………………..;
     slots:
-    - {id: p45_1, span: [0, 35], type: content, context: ▢}
+    - {id: p45_1, span: [0, 35], type: content, label: obowiązek Pracownika, context: ▢}
   - p: 46
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
     text: ……………………………………………………………………………………….. .
     slots:
-    - {id: p46_1, span: [0, 36], type: content, context: ▢}
+    - {id: p46_1, span: [0, 36], type: content, label: obowiązek Pracownika, context: ▢}
   - {p: 47, role: spacer}
   - p: 48
     role: clause_heading

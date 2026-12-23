@@ -55,8 +55,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 28, end: 34, italic: true}, {start: 55, end: 68, italic: true}]}
     text: 'Zawarta dnia .............. (data) w ................. (miejscowość) między: '
     slots:
-    - {id: data, span: [13, 27], type: date, hint: data}
-    - {id: miejscowosc, span: [37, 54], type: place, hint: miejscowość}
+    - {id: data, span: [13, 27], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [37, 54], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [28, 34], text: data}
     - {span: [55, 68], text: miejscowość}
@@ -130,8 +130,8 @@ document:
     layout: {align: justify, size: 10.0}
     text: Przyjęte do wykonania prace Wykonawca zobowiązuje się wykonać w okresie od dnia ............ do dnia ................. .
     slots:
-    - {id: p19_1, span: [80, 92], type: date, context: w okresie od dnia ▢ do dnia}
-    - {id: p19_2, span: [101, 119], type: date, context: od dnia do dnia ▢}
+    - {id: p19_1, span: [80, 92], type: date, label: data rozpoczęcia prac Wykonawcy, context: w okresie od dnia ▢ do dnia}
+    - {id: p19_2, span: [101, 119], type: date, label: data zakończenia prac Wykonawcy, context: od dnia do dnia ▢}
   - p: 20
     role: clause_heading
     layout: {align: center, size: 12.0, bold: true, marker: {text: § 3, kind: paragraph, src: manual, level: 0}}
@@ -201,7 +201,8 @@ document:
     text: O terminie odbioru Wykonawca zobowiązany jest powiadomić Zamawiającego co najmniej na .......... dni robocze przed planowanym terminem
       odbioru robót.
     slots:
-    - {id: p35_1, span: [86, 96], type: text, context: Zamawiającego co najmniej na ▢ dni robocze}
+    - {id: p35_1, span: [86, 96], type: text, label: liczba dni roboczych wyprzedzenia zawiadomienia o odbiorze, context: Zamawiającego co najmniej
+        na ▢ dni robocze}
   - {p: 36, role: spacer}
   - p: 37
     role: clause_heading
@@ -213,7 +214,7 @@ document:
     text: Wykonawca udziela .....-letniej gwarancji dobrej jakości wykonanych robót. Okres gwarancji rozpoczyna się od protokolarnego odbioru przedmiotu
       umowy.
     slots:
-    - {id: p38_1, span: [18, 23], type: text, context: Wykonawca udziela ▢ letniej gwarancji}
+    - {id: p38_1, span: [18, 23], type: text, label: liczba lat gwarancji jakości robót, context: Wykonawca udziela ▢ letniej gwarancji}
   - p: 39
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -233,8 +234,8 @@ document:
       ..................... złotych, powiększonej o należny podatek od towarów i usług VAT w wysokości obowiązującej w dniu wystawienia faktury,
       razem w kwocie .......................... (słownie: ..............................) złotych.'
     slots:
-    - {id: p42_1, span: [137, 158], type: text, context: przez Zamawiającego w kwocie ▢ złotych powiększonej}
-    - {id: p42_2, span: [291, 317], type: text, context: faktury razem w kwocie ▢ złotych.}
+    - {id: p42_1, span: [137, 158], type: text, label: wynagrodzenie ryczałtowe netto Wykonawcy, context: przez Zamawiającego w kwocie ▢ złotych powiększonej}
+    - {id: p42_2, span: [291, 317], type: text, label: wynagrodzenie ryczałtowe brutto Wykonawcy z VAT, context: faktury razem w kwocie ▢ złotych.}
     - {id: p42_3, span: [328, 358], type: amount, context: razem w kwocie słownie ▢ złotych.}
   - p: 43
     role: item
@@ -256,14 +257,14 @@ document:
     text: Wykonawca zapłaci Zamawiającemu karę umowną w wysokości .............. zł za każdy dzień zwłoki w oddaniu przedmiotu umowy, jednak nie
       więcej niż wartość wynagrodzenia, o której mowa w § 7 ust. 1.
     slots:
-    - {id: p47_1, span: [56, 70], type: amount, context: karę umowną w wysokości ▢ zł za}
+    - {id: p47_1, span: [56, 70], type: amount, label: kara umowna za dzień zwłoki w oddaniu robót, context: karę umowną w wysokości ▢ zł za}
   - p: 48
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: 'Wykonawca zapłaci Zamawiającemu karę umowną w wysokości .............. zł za odstąpienie od umowy przez którąkolwiek ze Stron z przyczyn
       leżących po stronie Wykonawcy. '
     slots:
-    - {id: p48_1, span: [56, 70], type: amount, context: karę umowną w wysokości ▢ zł za}
+    - {id: p48_1, span: [56, 70], type: amount, label: kara umowna za odstąpienie z przyczyn Wykonawcy, context: karę umowną w wysokości ▢ zł za}
   - p: 49
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

@@ -65,8 +65,8 @@ document:
     layout: {align: right, size: 11.0}
     text: '………………… (miejscowość), dnia ………………… (data)'
     slots:
-    - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość}
-    - {id: data, span: [28, 35], type: date, hint: data}
+    - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość sporządzenia}
+    - {id: data, span: [28, 35], type: date, hint: data sporządzenia}
     inline_hints:
     - {span: [8, 21], text: miejscowość}
     - {span: [36, 42], text: data}
@@ -76,7 +76,7 @@ document:
     layout: {align: left, size: 11.0}
     text: Wojewódzki Sąd Administracyjny ………………… (siedziba sądu, np. w Warszawie)
     slots:
-    - {id: sad, span: [31, 38], type: place, hint: 'siedziba sądu, np. w Warszawie'}
+    - {id: sad, span: [31, 38], type: place, hint: 'siedziba sądu, np. w Warszawie', label: miejscowość siedziby sądu}
     inline_hints:
     - {span: [39, 71], text: 'siedziba sądu, np. w Warszawie'}
   - p: 3

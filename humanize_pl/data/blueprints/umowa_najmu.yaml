@@ -60,8 +60,8 @@ document:
     layout: {align: justify, size: 11.0}
     text: 'zawarta w dniu ………………… (data) w ………………… (miejscowość) pomiędzy:'
     slots:
-    - {id: data, span: [15, 22], type: date, hint: data}
-    - {id: miejscowosc, span: [32, 39], type: place, hint: miejscowość}
+    - {id: data, span: [15, 22], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [32, 39], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [23, 29], text: data}
     - {span: [40, 53], text: miejscowość}

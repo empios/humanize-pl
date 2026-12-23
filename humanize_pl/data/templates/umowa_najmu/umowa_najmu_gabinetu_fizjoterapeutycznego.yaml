@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 50, end: 63, italic: true}]}
   text: 'zawarta dnia ......................... w …………………. (miejscowość) pomiędzy:'
   slots:
-  - {id: p3_1, span: [13, 38], type: date, context: zawarta dnia ▢ w pomiędzy}
-  - {id: miejscowosc, span: [41, 49], type: place, hint: miejscowość}
+  - {id: p3_1, span: [13, 38], type: date, label: data zawarcia umowy, context: zawarta dnia ▢ w pomiędzy}
+  - {id: miejscowosc, span: [41, 49], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [50, 63], text: miejscowość}
 - {p: 4, role: spacer}
@@ -92,7 +92,7 @@ blocks:
     który to z pokoi) wyposażony zgodnie z przeznaczeniem, o powierzchni …….………, znajdujący się w ……………………………………. (adres lokalu), na potrzeby
     prowadzenia działalności leczniczej/wykonywania zabiegów masażu przez Najemcę.
   slots:
-  - {id: p19_1, span: [207, 213], type: text, context: z przeznaczeniem o powierzchni ▢ znajdujący się}
+  - {id: p19_1, span: [207, 213], type: text, label: powierzchnia wynajmowanego lokalu, context: z przeznaczeniem o powierzchni ▢ znajdujący się}
   - {id: adres_lokalu, span: [232, 247], type: address, hint: adres lokalu}
   inline_hints:
   - {span: [248, 262], text: adres lokalu}
@@ -130,8 +130,8 @@ blocks:
     \ świadczył usługi w wynajmowanym lokalu, można tutaj wpisać, inny przedział czasowy. Wskazać, czy korzystanie z lokalu będzie się odbywało\
     \ jednocześnie w tych samych godzinach przez właściciela i najemcę). "
   slots:
-  - {id: p26_1, span: [73, 78], type: text, context: wyżej lokalu w dniach ▢ w godzinach}
-  - {id: p26_2, span: [94, 103], type: date, context: dniach w godzinach od ▢ lub zapis}
+  - {id: p26_1, span: [73, 78], type: text, label: 'dni, w których Najemca świadczy usługi w lokalu', context: wyżej lokalu w dniach ▢ w godzinach}
+  - {id: p26_2, span: [94, 103], type: date, label: godzina rozpoczęcia świadczenia usług w lokalu, context: dniach w godzinach od ▢ lub zapis}
 - p: 27
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -152,7 +152,7 @@ blocks:
     za każdą godzinę, w której Najemca faktycznie korzystał z lokalu. Podstawą do ustalenia wymiaru godzin jest rozliczenie, o którym mowa w §
     2 ust. 3 niniejszej umowy.'
   slots:
-  - {id: tutaj_nalezy_wpisac_stawke, span: [61, 73], type: amount, hint: tutaj należy wpisać stawkę}
+  - {id: tutaj_nalezy_wpisac_stawke, span: [61, 73], type: amount, hint: tutaj należy wpisać stawkę, label: czynsz najmu za miesiąc lub godzinę}
   inline_hints:
   - {span: [74, 102], text: tutaj należy wpisać stawkę}
 - p: 32
@@ -241,8 +241,10 @@ blocks:
     \ dodatkowego terminu miesięcznego do zapłaty zaległego czynszu. \nW przypadku zaistnienia okoliczności, o których mowa wyżej, Najemca obowiązany\
     \ jest rozliczyć się z Wynajmującym i opuścić przedmiot najmu w terminie …….……… (Należy wskazać termin, np. 7 dni.)."
   slots:
-  - {id: nalezy_wskazac_okres_np_2_pelne_okresy_platnosci, span: [117, 125], type: text, hint: 'Należy wskazać okres, np. 2 pełne okresy płatności.'}
-  - {id: nalezy_wskazac_termin_np_7_dni, span: [484, 490], type: text, hint: 'Należy wskazać termin, np. 7 dni.'}
+  - {id: nalezy_wskazac_okres_np_2_pelne_okresy_platnosci, span: [117, 125], type: text, hint: 'Należy wskazać okres, np. 2 pełne okresy płatności.',
+    label: okres zaległości w czynszu uzasadniający rozwiązanie umowy}
+  - {id: nalezy_wskazac_termin_np_7_dni, span: [484, 490], type: text, hint: 'Należy wskazać termin, np. 7 dni.', label: okres na rozliczenie
+      się i opuszczenie lokalu}
   inline_hints:
   - {span: [126, 179], text: 'Należy wskazać okres, np. 2 pełne okresy płatności.'}
   - {span: [491, 526], text: 'Należy wskazać termin, np. 7 dni.'}
@@ -267,21 +269,24 @@ blocks:
   text: W przypadku opóźnienia Najemcy w uiszczeniu czynszu najmu lub innych opłat określonych w niniejszej umowie, Wynajmujący ma prawo naliczyć
     odsetki ustawowe za opóźnienie oraz karę umowną w wysokości ___% miesięcznego czynszu za każdy rozpoczęty tydzień zwłoki.
   slots:
-  - {id: p56_1, span: [198, 201], type: amount, context: karę umowną w wysokości ▢% miesięcznego czynszu}
+  - {id: p56_1, span: [198, 201], type: amount, label: kara umowna za tydzień zwłoki w procentach, context: karę umowną w wysokości ▢% miesięcznego
+      czynszu}
 - p: 57
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: W razie rozwiązania umowy z przyczyn leżących po stronie Najemcy przed upływem okresu najmu, Najemca zobowiązuje się do zapłaty kary umownej
     w wysokości równowartości ___-krotności miesięcznego czynszu, chyba że wypowiedzenie nastąpiło zgodnie z warunkami określonymi w umowie.
   slots:
-  - {id: p57_1, span: [167, 170], type: text, context: umownej w wysokości równowartości ▢-krotności miesięcznego}
+  - {id: p57_1, span: [167, 170], type: text, label: krotność czynszu jako kara umowna za rozwiązanie umowy, context: umownej w wysokości równowartości
+      ▢-krotności miesięcznego}
 - p: 58
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: W przypadku naruszenia przez Najemcę postanowień dotyczących użytkowania lokalu, w tym jego podnajmu bez zgody Wynajmującego, Najemca
     zapłaci karę umowną w wysokości ___ zł za każde naruszenie.
   slots:
-  - {id: p58_1, span: [166, 169], type: amount, context: karę umowną w wysokości ▢ zł za}
+  - {id: p58_1, span: [166, 169], type: amount, label: kara umowna za naruszenie zasad użytkowania lokalu, context: karę umowną w wysokości ▢
+      zł za}
 - p: 59
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -353,13 +358,13 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: manual, level: 0}}
   text: 2. …………………………………………….
   slots:
-  - {id: p82_1, span: [3, 21], type: text, context: ▢}
+  - {id: p82_1, span: [3, 21], type: text, label: kolejny załącznik do umowy, context: ▢}
 - p: 83
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: manual, level: 0}}
   text: 3. …………………………………………….
   slots:
-  - {id: p83_1, span: [3, 21], type: text, context: ▢}
+  - {id: p83_1, span: [3, 21], type: text, label: kolejny załącznik do umowy, context: ▢}
 - {p: 84, role: spacer}
 - {p: 85, role: spacer}
 - {p: 86, role: spacer}

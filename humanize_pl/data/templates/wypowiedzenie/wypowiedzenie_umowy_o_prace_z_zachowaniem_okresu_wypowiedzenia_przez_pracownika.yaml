@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 9, end: 22, italic: true}, {start: 37, end: 43, italic: true}]}
   text: …………………… (miejscowość), dnia …………….. (data)
   slots:
-  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość}
-  - {id: data, span: [29, 36], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [29, 36], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [9, 22], text: miejscowość}
   - {span: [37, 43], text: data}
@@ -25,8 +25,8 @@ blocks:
     …-… ……………………..'
   slots:
   - {id: dane_pracownika_imie_i_nazwisko_adres, span: [0, 12], type: address, hint: 'dane Pracownika, imię i nazwisko, adres'}
-  - {id: dane_pracownika_imie_i_nazwisko_adres_2, span: [17, 27], type: address, hint: 'dane Pracownika, imię i nazwisko, adres'}
-  - {id: dane_pracownika_imie_i_nazwisko_adres_3, span: [28, 42], type: address, hint: 'dane Pracownika, imię i nazwisko, adres'}
+  - {id: dane_pracownika_imie_i_nazwisko_adres_2, span: [17, 27], type: address, hint: ulica i numer domu Pracownika}
+  - {id: dane_pracownika_imie_i_nazwisko_adres_3, span: [28, 42], type: address, hint: kod pocztowy i miejscowość Pracownika}
 - p: 3
   role: hint
   layout: {size: 10.0, italic: true}
@@ -102,7 +102,7 @@ blocks:
     \t"
   slots:
   - {id: fakultatywne_uzasadnienie_zlozenia_oswiadczenia, span: [0, 165], type: text, hint: fakultatywne uzasadnienie złożenia oświadczenia o
-      rozwiązaniu umowy o pracę z zachowaniem okresu wypowiedzenia}
+      rozwiązaniu umowy o pracę z zachowaniem okresu wypowiedzenia, label: uzasadnienie wypowiedzenia umowy o pracę}
   optional: true
   condition: fakultatywne uzasadnienie złożenia oświadczenia o rozwiązaniu umowy o pracę z zachowaniem okresu wypowiedzenia
 - p: 17

@@ -46,27 +46,27 @@ document:
     layout: {align: center, size: 14.0, bold: true}
     text: UCHWAŁA NR ……….…..
     slots:
-    - {id: p1_1, span: [11, 18], type: text, context: UCHWAŁA NR ▢}
+    - {id: p1_1, span: [11, 18], type: text, label: numer uchwały, context: UCHWAŁA NR ▢}
   - p: 2
     role: body
     layout: {align: center, size: 14.0, bold: true}
     text: z dnia ………………..
     slots:
-    - {id: p2_1, span: [7, 15], type: date, context: z dnia ▢}
+    - {id: p2_1, span: [7, 15], type: date, label: data podjęcia uchwały, context: z dnia ▢}
   - p: 3
     role: body
     layout: {align: center, size: 14.0, bold: true}
     text: Wspólnoty Mieszkaniowej ……………….……… w ………………
     slots:
-    - {id: p3_1, span: [24, 34], type: text, context: Wspólnoty Mieszkaniowej ▢ w}
-    - {id: p3_2, span: [37, 43], type: place, context: Wspólnoty Mieszkaniowej w ▢}
+    - {id: p3_1, span: [24, 34], type: text, label: oznaczenie Wspólnoty Mieszkaniowej, context: Wspólnoty Mieszkaniowej ▢ w}
+    - {id: p3_2, span: [37, 43], type: place, label: miejscowość siedziby Wspólnoty Mieszkaniowej, context: Wspólnoty Mieszkaniowej w ▢}
   - {p: 4, role: spacer}
   - p: 5
     role: body
     layout: {align: center, size: 14.0, bold: true}
     text: w przedmiocie ……………………………………………………………..
     slots:
-    - {id: p5_1, span: [14, 39], type: text, context: w przedmiocie ▢}
+    - {id: p5_1, span: [14, 39], type: text, label: przedmiot uchwały, context: w przedmiocie ▢}
   - {p: 6, role: spacer}
   - p: 7
     role: party_alias
@@ -74,8 +74,8 @@ document:
     text: 'Na podstawie art. 23 ustawy z dnia 24 czerwca 1994 r. o własności lokali (t.j. Dz.U. z 2021 r. poz. 1048) właściciele lokali w nieruchomości
       przy ul. ………….…………….. w ……………………….., zwani w dalszej treści uchwały Wspólnotą Mieszkaniową uchwalają, co następuje:'
     slots:
-    - {id: p7_1, span: [150, 162], type: address, context: w nieruchomości przy ul. ▢ w zwani}
-    - {id: p7_2, span: [165, 176], type: place, context: nieruchomości przy ul. w ▢ zwani w}
+    - {id: p7_1, span: [150, 162], type: address, label: ulica i numer nieruchomości, context: w nieruchomości przy ul. ▢ w zwani}
+    - {id: p7_2, span: [165, 176], type: place, label: miejscowość położenia nieruchomości, context: nieruchomości przy ul. w ▢ zwani w}
     alias: Wspólnotą
   - {p: 8, role: spacer}
   - p: 9
@@ -88,20 +88,20 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: ……………………………………………………………………………………………………………………………………
     slots:
-    - {id: p11_1, span: [0, 50], type: text, context: ▢}
+    - {id: p11_1, span: [0, 50], type: text, label: treść § 1 ust. 1 uchwały, context: ▢}
   - p: 12
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: ……………………………………………………………………………………………………………………………………
     slots:
-    - {id: p12_1, span: [0, 50], type: text, context: ▢}
+    - {id: p12_1, span: [0, 50], type: text, label: treść § 1 ust. 2 uchwały, context: ▢}
   - p: 13
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
     text: ……………………………………………………………………………………………………………………………………
     slots:
     - {id: przedmiot_uchwaly_powinien_w_sposob_jednoznaczny, span: [0, 50], type: text, hint: Przedmiot uchwały powinien w sposób jednoznaczny opisywać
-        decyzję podjętą przez właścicieli lokali}
+        decyzję podjętą przez właścicieli lokali, label: treść § 1 ust. 3 uchwały}
   - p: 14
     role: hint
     layout: {align: justify, size: 10.0}
@@ -130,7 +130,7 @@ document:
     text: Uchwała wchodzi w życie z dniem ……… (np. z dniem podjęcia lub poprzez wskazanie konkretnej daty)
     slots:
     - {id: np_z_dniem_podjecia_lub_poprzez_wskazanie_konkre, span: [32, 35], type: text, hint: np. z dniem podjęcia lub poprzez wskazanie konkretnej
-        daty}
+        daty, label: data wejścia uchwały w życie}
     inline_hints:
     - {span: [36, 96], text: np. z dniem podjęcia lub poprzez wskazanie konkretnej daty}
   - {p: 23, role: spacer}
@@ -145,7 +145,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: …………………………………………..
     slots:
-    - {id: p27_1, span: [0, 18], type: text, context: ▢}
+    - {id: p27_1, span: [0, 18], type: text, label: załącznik do uchwały, context: ▢}
   - {p: 28, role: spacer}
   - p: 29
     role: body

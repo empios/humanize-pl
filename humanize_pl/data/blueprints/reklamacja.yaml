@@ -61,8 +61,8 @@ document:
     layout: {align: right, indent: {first: 708}, size: 10.0}
     text: …………………, dnia ………………… r.
     slots:
-    - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: 'miejscowość, data sporządzenia pisma'}
-    - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 21], type: date, hint: 'miejscowość, data sporządzenia pisma'}
+    - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: miejscowość sporządzenia}
+    - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 21], type: date, hint: data sporządzenia}
   - p: 1
     role: hint
     layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -136,7 +136,7 @@ document:
     - {id: dzien_zakupu_rzeczy, span: [124, 128], type: date, hint: dzień zakupu rzeczy}
     - {id: oznaczenie_przedmiotu_reklamacji, span: [151, 160], type: text, hint: oznaczenie przedmiotu reklamacji}
     - {id: dzien_wykrycia_wady_rzeczy, span: [279, 284], type: date, hint: dzień wykrycia wady rzeczy}
-    - {id: p15_4, span: [329, 333], type: text, context: dnia czyli w ciągu ▢ dni od}
+    - {id: p15_4, span: [329, 333], type: text, label: liczba dni od zakupu lub doręczenia rzeczy, context: dnia czyli w ciągu ▢ dni od}
     inline_hints:
     - {span: [129, 150], text: dzień zakupu rzeczy}
     - {span: [161, 195], text: oznaczenie przedmiotu reklamacji}
@@ -150,9 +150,10 @@ document:
       rzeczy objętej wadami w „terminie rozsądnym” jednak ustawodawca nie precyzuje jak taki termin należy interpretować. Zatem termin naprawy/wymiany
       przez konsumenta może być ustalany dowolnie, począwszy od określonej liczby dni/tygodni/miesięcy)
     slots:
-    - {id: przepisy_przewiduja_dokonanie_naprawy_wymiany_rz, span: [227, 232], type: date, hint: 'przepisy przewidują dokonanie naprawy/wymiany
-        rzeczy objętej wadami w „terminie rozsądnym” jednak ustawodawca nie precyzuje jak taki termin należy interpretować. Zatem termin naprawy/wymiany
-        przez konsumenta może być ustalany dowolnie, począwszy od określonej liczby dni/tygodni/miesięcy'}
+    - {id: przepisy_przewiduja_dokonanie_naprawy_wymiany_rz, span: [227, 232], type: date, hint: 'przepisy przewidują dokonanie naprawy/wymiany rzeczy
+        objętej wadami w „terminie rozsądnym” jednak ustawodawca nie precyzuje jak taki termin należy interpretować. Zatem termin naprawy/wymiany
+        przez konsumenta może być ustalany dowolnie, począwszy od określonej liczby dni/tygodni/miesięcy', label: 'data, do której ma nastąpić naprawa
+        lub wymiana'}
     inline_hints:
     - {span: [233, 522], text: 'przepisy przewidują dokonanie naprawy/wymiany rzeczy objętej wadami w „terminie rozsądnym” jednak ustawodawca nie
         precyzuje jak taki termin należy interpretować. Zatem termin naprawy/wymiany przez konsumenta może być ustalany dowolnie, począwszy od określonej
@@ -204,11 +205,11 @@ document:
     layout: {align: justify, size: 10.0}
     text: …………………………………………………………………………………………………………………………………………………
     slots:
-    - {id: p27_1, span: [0, 55], type: text, hint: 'w tym miejscu należy uzasadnić złożenie reklamacji, w tym wskazanie w jaki sposób zakupiona
-        rzecz jest niezgodna z umową np.: - nie ma właściwości, które rzecz tego rodzaju powinna mieć ze względu na cel w umowie oznaczony albo
-        wynikający z jej przeznaczenia; - nie ma właściwości, o których istnieniu sprzedawca zapewnił kupującego, w tym przedstawiając próbkę lub
-        wzór; - nie nadaje się do celu, o którym kupujący poinformował sprzedawcę przy zawieraniu umowy, a sprzedawca nie zgłosił zastrzeżenia co
-        do takiego jej przeznaczenia; - została kupującemu wydana w stanie niezupełnym.', context: ▢}
+    - {id: p27_1, span: [0, 55], type: text, hint: 'w tym miejscu należy uzasadnić złożenie reklamacji, w tym wskazanie w jaki sposób zakupiona rzecz
+        jest niezgodna z umową np.: - nie ma właściwości, które rzecz tego rodzaju powinna mieć ze względu na cel w umowie oznaczony albo wynikający
+        z jej przeznaczenia; - nie ma właściwości, o których istnieniu sprzedawca zapewnił kupującego, w tym przedstawiając próbkę lub wzór; - nie
+        nadaje się do celu, o którym kupujący poinformował sprzedawcę przy zawieraniu umowy, a sprzedawca nie zgłosił zastrzeżenia co do takiego jej
+        przeznaczenia; - została kupującemu wydana w stanie niezupełnym.', label: uzasadnienie, context: ▢}
   - p: 28
     role: hint
     layout: {align: justify, size: 10.0, italic: true}
@@ -265,17 +266,17 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: ……………………
     slots:
-    - {id: p39_1, span: [0, 8], type: text, context: ▢}
+    - {id: p39_1, span: [0, 8], type: text, label: załącznik do reklamacji, context: ▢}
   - p: 40
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: ……………………
     slots:
-    - {id: p40_1, span: [0, 8], type: text, context: ▢}
+    - {id: p40_1, span: [0, 8], type: text, label: załącznik do reklamacji, context: ▢}
   - p: 41
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
     text: ……………………
     slots:
-    - {id: p41_1, span: [0, 8], type: text, context: ▢}
+    - {id: p41_1, span: [0, 8], type: text, label: załącznik do reklamacji, context: ▢}
   - {p: 42, role: spacer}

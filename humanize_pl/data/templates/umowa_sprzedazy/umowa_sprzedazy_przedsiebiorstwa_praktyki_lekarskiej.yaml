@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 19, end: 38, italic: true}, {start: 53, end: 66, italic: true}]}
   text: W dniu …………………………… (dzień/miesiąc/rok) w …..…………………… (miejscowość)
   slots:
-  - {id: dzien_miesiac_rok, span: [7, 18], type: date, hint: dzień/miesiąc/rok}
-  - {id: miejscowosc, span: [41, 52], type: place, hint: miejscowość}
+  - {id: dzien_miesiac_rok, span: [7, 18], type: date, hint: data zawarcia umowy}
+  - {id: miejscowosc, span: [41, 52], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [19, 38], text: dzień/miesiąc/rok}
   - {span: [53, 66], text: miejscowość}
@@ -32,15 +32,17 @@ blocks:
     \ pod firmą ………………., pod adresem ………………………….., na podstawie wpisu do Centralnej Ewidencji i Informacji o Działalności Gospodarczej oraz wpisu\
     \ do Rejestru Praktyk Zawodowych prowadzonego przez ………………. nr księgi rejestrowej ……………….., posiadającą numer PESEL …………………………., NIP ……………."
   slots:
-  - {id: p6_1, span: [0, 11], type: text, context: ▢ zamieszkałą w}
-  - {id: p6_2, span: [26, 36], type: place, context: zamieszkałą w ▢ legitymującą się}
-  - {id: p6_3, span: [85, 95], type: text, context: osobistym seria i nr ▢ prowadzącą działalność}
-  - {id: p6_4, span: [142, 149], type: company, context: działalność gospodarczą pod firmą ▢ pod adresem}
-  - {id: p6_5, span: [163, 175], type: address, context: pod firmą pod adresem ▢ na podstawie}
-  - {id: p6_6, span: [322, 329], type: person, context: Praktyk Zawodowych prowadzonego przez ▢ nr księgi}
-  - {id: p6_7, span: [352, 360], type: text, context: przez nr księgi rejestrowej ▢ posiadającą numer}
-  - {id: p6_8, span: [386, 397], type: pesel, context: rejestrowej posiadającą numer PESEL ▢ NIP}
-  - {id: p6_9, span: [403, 409], type: id_number, context: posiadającą numer PESEL NIP ▢}
+  - {id: p6_1, span: [0, 11], type: text, label: imię i nazwisko Sprzedawcy, context: ▢ zamieszkałą w}
+  - {id: p6_2, span: [26, 36], type: place, label: miejscowość zamieszkania Sprzedawcy, context: zamieszkałą w ▢ legitymującą się}
+  - {id: p6_3, span: [85, 95], type: text, label: seria i numer dowodu osobistego Sprzedawcy, context: osobistym seria i nr ▢ prowadzącą działalność}
+  - {id: p6_4, span: [142, 149], type: company, label: nazwa firmy Sprzedawcy, context: działalność gospodarczą pod firmą ▢ pod adresem}
+  - {id: p6_5, span: [163, 175], type: address, label: adres działalności gospodarczej Sprzedawcy, context: pod firmą pod adresem ▢ na podstawie}
+  - {id: p6_6, span: [322, 329], type: person, label: organ prowadzący rejestr praktyk zawodowych Sprzedawcy, context: Praktyk Zawodowych prowadzonego
+      przez ▢ nr księgi}
+  - {id: p6_7, span: [352, 360], type: text, label: numer księgi rejestrowej praktyki Sprzedawcy, context: przez nr księgi rejestrowej ▢ posiadającą
+      numer}
+  - {id: p6_8, span: [386, 397], type: pesel, label: PESEL Sprzedawcy, context: rejestrowej posiadającą numer PESEL ▢ NIP}
+  - {id: p6_9, span: [403, 409], type: id_number, label: NIP Sprzedawcy, context: posiadającą numer PESEL NIP ▢}
 - {p: 7, role: spacer}
 - p: 8
   role: party_alias
@@ -60,15 +62,17 @@ blocks:
     \ pod firmą ………………., pod adresem ………………………….., na podstawie wpisu do Centralnej Ewidencji i Informacji o Działalności Gospodarczej oraz wpisu\
     \ do Rejestru Praktyk Zawodowych prowadzonego przez ………………. nr księgi rejestrowej ………………., posiadającym numer PESEL …………………………., NIP ……………."
   slots:
-  - {id: p12_1, span: [0, 11], type: text, context: ▢ zamieszkałym w}
-  - {id: p12_2, span: [27, 37], type: place, context: zamieszkałym w ▢ legitymującym się}
-  - {id: p12_3, span: [87, 97], type: text, context: osobistym seria i nr ▢ prowadzącym działalność}
-  - {id: p12_4, span: [145, 152], type: company, context: działalność gospodarczą pod firmą ▢ pod adresem}
-  - {id: p12_5, span: [166, 178], type: address, context: pod firmą pod adresem ▢ na podstawie}
-  - {id: p12_6, span: [325, 332], type: person, context: Praktyk Zawodowych prowadzonego przez ▢ nr księgi}
-  - {id: p12_7, span: [355, 362], type: text, context: przez nr księgi rejestrowej ▢ posiadającym numer}
-  - {id: p12_8, span: [389, 400], type: pesel, context: rejestrowej posiadającym numer PESEL ▢ NIP}
-  - {id: p12_9, span: [406, 412], type: id_number, context: posiadającym numer PESEL NIP ▢}
+  - {id: p12_1, span: [0, 11], type: text, label: imię i nazwisko Kupującego, context: ▢ zamieszkałym w}
+  - {id: p12_2, span: [27, 37], type: place, label: miejscowość zamieszkania Kupującego, context: zamieszkałym w ▢ legitymującym się}
+  - {id: p12_3, span: [87, 97], type: text, label: seria i numer dowodu osobistego Kupującego, context: osobistym seria i nr ▢ prowadzącym działalność}
+  - {id: p12_4, span: [145, 152], type: company, label: nazwa firmy Kupującego, context: działalność gospodarczą pod firmą ▢ pod adresem}
+  - {id: p12_5, span: [166, 178], type: address, label: adres działalności gospodarczej Kupującego, context: pod firmą pod adresem ▢ na podstawie}
+  - {id: p12_6, span: [325, 332], type: person, label: organ prowadzący rejestr praktyk zawodowych Kupującego, context: Praktyk Zawodowych prowadzonego
+      przez ▢ nr księgi}
+  - {id: p12_7, span: [355, 362], type: text, label: numer księgi rejestrowej praktyki Kupującego, context: przez nr księgi rejestrowej ▢ posiadającym
+      numer}
+  - {id: p12_8, span: [389, 400], type: pesel, label: PESEL Kupującego, context: rejestrowej posiadającym numer PESEL ▢ NIP}
+  - {id: p12_9, span: [406, 412], type: id_number, label: NIP Kupującego, context: posiadającym numer PESEL NIP ▢}
 - p: 13
   role: party_alias
   layout: {align: justify, size: 10.0, spans: [{start: 22, end: 32, bold: true}]}
@@ -97,7 +101,8 @@ blocks:
   text: 'Przedmiotem Umowy jest sprzedaż przedsiębiorstwa prowadzonego w ramach jednoosobowej działalności gospodarczej (indywidualnej praktyki
     lekarskiej) pod firmą ………………………. (dalej jako Przedsiębiorstwo).  '
   slots:
-  - {id: p21_1, span: [157, 167], type: company, context: działalności gospodarczej pod firmą ▢}
+  - {id: p21_1, span: [157, 167], type: company, label: nazwa firmy sprzedawanej praktyki lekarskiej, context: działalności gospodarczej pod firmą
+      ▢}
 - p: 22
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -126,19 +131,19 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………….
   slots:
-  - {id: p28_1, span: [0, 19], type: text, context: ▢}
+  - {id: p28_1, span: [0, 19], type: text, label: składnik sprzedawanego Przedsiębiorstwa, context: ▢}
 - p: 29
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………….
   slots:
-  - {id: p29_1, span: [0, 19], type: text, context: ▢}
+  - {id: p29_1, span: [0, 19], type: text, label: składnik sprzedawanego Przedsiębiorstwa, context: ▢}
 - p: 30
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………….
   slots:
-  - {id: p30_1, span: [0, 19], type: text, context: ▢}
+  - {id: p30_1, span: [0, 19], type: text, label: składnik sprzedawanego Przedsiębiorstwa, context: ▢}
 - p: 31
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -151,9 +156,10 @@ blocks:
     umowy najmu. Wynajmujący został poinformowany o zmianie podmiotu prowadzącego dotychczasową działalność i wyraził zgodę na zmianę po stronie
     podmiotu najmującego lokal.
   slots:
-  - {id: p32_1, span: [39, 46], type: text, context: się do zawarcia z ▢ umowy najmu}
-  - {id: p32_2, span: [194, 209], type: place, context: Sprzedawcy znajdującego się w ▢ od dnia}
-  - {id: p32_3, span: [218, 223], type: date, context: się w od dnia ▢ oraz zobowiązuje}
+  - {id: p32_1, span: [39, 46], type: text, label: dane Wynajmującego lokal przedsiębiorstwa, context: się do zawarcia z ▢ umowy najmu}
+  - {id: p32_2, span: [194, 209], type: place, label: miejscowość położenia wynajmowanego lokalu, context: Sprzedawcy znajdującego się w ▢ od
+      dnia}
+  - {id: p32_3, span: [218, 223], type: date, label: data początku najmu lokalu, context: się w od dnia ▢ oraz zobowiązuje}
 - p: 33
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -187,7 +193,7 @@ blocks:
   text: 'Sprzedawca sprzedaje, a Kupujący nabywa przedsiębiorstwo opisane w § 1 Umowy za cenę ......................... zł (słownie: ………………………………….
     zł). '
   slots:
-  - {id: p42_1, span: [85, 110], type: text, context: 1 Umowy za cenę ▢ zł}
+  - {id: p42_1, span: [85, 110], type: text, label: cena sprzedaży Przedsiębiorstwa, context: 1 Umowy za cenę ▢ zł}
   - {id: p42_2, span: [124, 138], type: amount, context: za cenę zł słownie ▢ zł}
 - p: 43
   role: item
@@ -195,8 +201,9 @@ blocks:
   text: Zapłata ceny nastąpi w dniu podpisania niniejszej Umowy na rachunek bankowy Sprzedawcy prowadzony w banku ………………………… o numerze ………………………………….
     .
   slots:
-  - {id: p43_1, span: [106, 116], type: text, context: Sprzedawcy prowadzony w banku ▢ o numerze}
-  - {id: p43_2, span: [127, 142], type: text, context: w banku o numerze ▢}
+  - {id: p43_1, span: [106, 116], type: text, label: nazwa banku prowadzącego rachunek Sprzedawcy, context: Sprzedawcy prowadzony w banku ▢ o
+      numerze}
+  - {id: p43_2, span: [127, 142], type: text, label: numer rachunku bankowego Sprzedawcy, context: w banku o numerze ▢}
 - p: 44
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -222,7 +229,7 @@ blocks:
   text: Wydanie Przedsiębiorstwa nastąpi w dniu .........................., pod warunkiem otrzymania przez Sprzedawcę całości ceny określonej
     w § 4 ust. 1 Umowy.
   slots:
-  - {id: p50_1, span: [40, 66], type: date, context: Przedsiębiorstwa nastąpi w dniu ▢ pod warunkiem}
+  - {id: p50_1, span: [40, 66], type: date, label: data wydania Przedsiębiorstwa, context: Przedsiębiorstwa nastąpi w dniu ▢ pod warunkiem}
 - p: 51
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -320,7 +327,7 @@ blocks:
   text: 'W przypadku naruszenia przez którąkolwiek ze Stron obowiązku zachowania poufności określonego w niniejszej umowie, drugiej Stronie należy
     się kara umowna w wysokości ……………………. zł (słownie: ……………… złotych) za każde naruszenie. '
   slots:
-  - {id: p75_1, span: [166, 175], type: amount, context: kara umowna w wysokości ▢ zł za}
+  - {id: p75_1, span: [166, 175], type: amount, label: kara umowna za naruszenie obowiązku poufności, context: kara umowna w wysokości ▢ zł za}
   - {id: p75_2, span: [189, 195], type: amount, context: w wysokości zł słownie ▢ złotych za}
 - p: 76
   role: item

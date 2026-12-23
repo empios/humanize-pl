@@ -60,8 +60,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 27, end: 46, italic: true}, {start: 61, end: 74, italic: true}]}
     text: Zawarta w dniu …………………………… (dzień/miesiąc/rok) w …..…………………… (miejscowość)
     slots:
-    - {id: dzien_miesiac_rok, span: [15, 26], type: date, hint: dzień/miesiąc/rok}
-    - {id: miejscowosc, span: [49, 60], type: place, hint: miejscowość}
+    - {id: dzien_miesiac_rok, span: [15, 26], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [49, 60], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [27, 46], text: dzień/miesiąc/rok}
     - {span: [61, 74], text: miejscowość}
@@ -241,7 +241,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 9, end: 19, bold: true}]}
     text: Prowizja Pośrednika za wykonanie przedmiotu umowy, określonego w § 1 i § 2 niniejszej umowy, wynosi ..... ceny sprzedaży nieruchomości.
     slots:
-    - {id: p45_1, span: [100, 105], type: text, context: 2 niniejszej umowy wynosi ▢ ceny sprzedaży}
+    - {id: p45_1, span: [100, 105], type: text, label: prowizja Pośrednika od ceny sprzedaży nieruchomości w procentach, context: 2 niniejszej umowy
+        wynosi ▢ ceny sprzedaży}
   - p: 46
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -272,7 +273,8 @@ document:
       przez Pośrednika podczas obowiązywania umowy, Zamawiający zapłaci Pośrednikowi wynagrodzenie odpowiadające prowizji wskazanej w § 6 ust. 1
       i 2 umowy.
     slots:
-    - {id: p51_1, span: [85, 87], type: text, context: przedmiotowej nieruchomości przed upływem ▢ od rozwiązania}
+    - {id: p51_1, span: [85, 87], type: text, label: okres po rozwiązaniu umowy objęty prowizją Pośrednika, context: przedmiotowej nieruchomości przed
+        upływem ▢ od rozwiązania}
   - p: 52
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -377,7 +379,8 @@ document:
     text: Niedotrzymanie zobowiązania określonego w ust. 1 i 2 powyżej spowoduje obowiązek zapłaty przez Zamawiającego kary umownej w wysokości
       ……. .
     slots:
-    - {id: p76_1, span: [134, 138], type: amount, context: kary umownej w wysokości ▢}
+    - {id: p76_1, span: [134, 138], type: amount, label: kara umowna za niedotrzymanie zobowiązania Zamawiającego, context: kary umownej w wysokości
+        ▢}
   - {p: 77, role: spacer}
   - p: 78
     role: clause_heading
@@ -388,9 +391,10 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: Umowa zostaje zawarta na czas określony …………….., począwszy od dnia ………………. / nieokreślony od dnia ……………….. r.
     slots:
-    - {id: p79_1, span: [40, 47], type: text, context: zawarta na czas określony ▢ począwszy od}
-    - {id: p79_2, span: [67, 74], type: date, context: określony począwszy od dnia ▢ nieokreślony od}
-    - {id: p79_3, span: [98, 106], type: date, context: dnia nieokreślony od dnia ▢ r.}
+    - {id: p79_1, span: [40, 47], type: text, label: 'okres, na który zawarto umowę na czas określony', context: zawarta na czas określony ▢ począwszy
+        od}
+    - {id: p79_2, span: [67, 74], type: date, label: data początku umowy na czas określony, context: określony począwszy od dnia ▢ nieokreślony od}
+    - {id: p79_3, span: [98, 106], type: date, label: data początku umowy na czas nieokreślony, context: dnia nieokreślony od dnia ▢ r.}
   - p: 80
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 7, bold: true}]}

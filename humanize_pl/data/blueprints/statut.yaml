@@ -49,7 +49,7 @@ document:
     layout: {align: center, size: 14.0, bold: true, spans: [{start: 26, end: 42, italic: true}]}
     text: Statut Fundacji ……………………… (nazwa fundacji)
     slots:
-    - {id: nazwa_fundacji, span: [16, 25], type: text, hint: nazwa fundacji}
+    - {id: nazwa_fundacji, span: [16, 25], type: text, hint: nazwa Fundacji w tytule statutu}
     inline_hints:
     - {span: [26, 42], text: nazwa fundacji}
   - {p: 1, role: spacer}
@@ -74,9 +74,9 @@ document:
       notariusza …………….. w kancelarii notarialnej w ………………………, w dniu …………...
     slots:
     - {id: imie_i_nazwisko_fundatora, span: [35, 43], type: person, hint: imię i nazwisko fundatora}
-    - {id: p5_2, span: [147, 154], type: text, context: notarialnym sporządzonym przez notariusza ▢ w kancelarii}
-    - {id: p5_3, span: [182, 191], type: place, context: w kancelarii notarialnej w ▢ w dniu}
-    - {id: p5_4, span: [200, 207], type: date, context: notarialnej w w dniu ▢}
+    - {id: p5_2, span: [147, 154], type: text, label: imię i nazwisko notariusza, context: notarialnym sporządzonym przez notariusza ▢ w kancelarii}
+    - {id: p5_3, span: [182, 191], type: place, label: miejscowość siedziby kancelarii notarialnej, context: w kancelarii notarialnej w ▢ w dniu}
+    - {id: p5_4, span: [200, 207], type: date, label: data aktu notarialnego o ustanowieniu Fundacji, context: notarialnej w w dniu ▢}
     inline_hints:
     - {span: [44, 71], text: imię i nazwisko fundatora}
   - {p: 6, role: spacer}
@@ -90,7 +90,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: Siedzibą Fundacji jest ………………………..
     slots:
-    - {id: p9_1, span: [23, 34], type: text, context: Siedzibą Fundacji jest ▢}
+    - {id: p9_1, span: [23, 34], type: text, label: miejscowość siedziby Fundacji, context: Siedzibą Fundacji jest ▢}
   - p: 10
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -102,7 +102,7 @@ document:
       niezbędnym dla właściwego realizowania celów, Fundacja może prowadzić działalność także poza granicami Rzeczpospolitej Polskiej.
     slots:
     - {id: np_konkretne_wojewodztwo_obszar_calej_rzeczyposp, span: [32, 44], type: text, hint: 'np. konkretne województwo, obszar całej Rzeczypospolitej
-        Polskiej'}
+        Polskiej', label: teren działania Fundacji}
     inline_hints:
     - {span: [45, 112], text: 'np. konkretne województwo, obszar całej Rzeczypospolitej Polskiej'}
   - {p: 12, role: spacer}
@@ -120,7 +120,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: Nadzór nad Fundacją sprawuje minister właściwy ds. ………………………..
     slots:
-    - {id: p16_1, span: [51, 62], type: text, context: sprawuje minister właściwy ds. ▢}
+    - {id: p16_1, span: [51, 62], type: text, label: dział administracji ministra nadzorującego Fundację, context: sprawuje minister właściwy ds. ▢}
   - {p: 17, role: spacer}
   - p: 18
     role: clause_heading
@@ -161,19 +161,19 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
     text: ………………………………………………………….
     slots:
-    - {id: p29_1, span: [0, 23], type: content, context: ▢}
+    - {id: p29_1, span: [0, 23], type: content, label: sposób realizacji celów Fundacji, context: ▢}
   - p: 30
     role: item
     layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
     text: ………………………………………………………….
     slots:
-    - {id: p30_1, span: [0, 23], type: content, context: ▢}
+    - {id: p30_1, span: [0, 23], type: content, label: sposób realizacji celów Fundacji, context: ▢}
   - p: 31
     role: item
     layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
     text: ………………………………………………………….
     slots:
-    - {id: p31_1, span: [0, 23], type: content, context: ▢}
+    - {id: p31_1, span: [0, 23], type: content, label: sposób realizacji celów Fundacji, context: ▢}
   - {p: 32, role: spacer}
   - p: 33
     role: clause_heading
@@ -186,7 +186,7 @@ document:
     text: 'Majątek Fundacji stanowi fundusz założycielski w kwocie …………………….. (słownie: ………………….. złotych) oraz inne mienie nabyte przez Fundację
       w toku działania środki.'
     slots:
-    - {id: p35_1, span: [56, 66], type: text, context: fundusz założycielski w kwocie ▢ oraz inne}
+    - {id: p35_1, span: [56, 66], type: text, label: kwota funduszu założycielskiego, context: fundusz założycielski w kwocie ▢ oraz inne}
     - {id: p35_2, span: [77, 86], type: amount, context: założycielski w kwocie słownie ▢ złotych oraz}
   - {p: 36, role: spacer}
   - p: 37
@@ -204,15 +204,15 @@ document:
     layout: {align: justify, indent: {left: 1134}, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}}
     text: ……… - PKD ……..
     slots:
-    - {id: p40_1, span: [0, 3], type: text, context: ▢ PKD}
-    - {id: p40_2, span: [10, 14], type: text, context: PKD ▢}
+    - {id: p40_1, span: [0, 3], type: text, label: rodzaj działalności gospodarczej Fundacji, context: ▢ PKD}
+    - {id: p40_2, span: [10, 14], type: text, label: numer PKD działalności gospodarczej Fundacji, context: PKD ▢}
   - p: 41
     role: item
     layout: {align: justify, indent: {left: 1134}, size: 10.0, marker: {text: e), kind: lowerLetter, src: auto, level: 0}}
     text: ……… - PKD ……..
     slots:
-    - {id: p41_1, span: [0, 3], type: text, context: ▢ PKD}
-    - {id: p41_2, span: [10, 14], type: text, context: PKD ▢}
+    - {id: p41_1, span: [0, 3], type: text, label: rodzaj działalności gospodarczej Fundacji, context: ▢ PKD}
+    - {id: p41_2, span: [10, 14], type: text, label: numer PKD działalności gospodarczej Fundacji, context: PKD ▢}
   - p: 42
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -257,7 +257,7 @@ document:
     layout: {align: justify, indent: {left: 1416}, size: 10.0, marker: {text: g), kind: lowerLetter, src: auto, level: 0}}
     text: ………………………………………
     slots:
-    - {id: p53_1, span: [0, 15], type: text, context: ▢}
+    - {id: p53_1, span: [0, 15], type: text, label: inne źródło dochodów Fundacji, context: ▢}
   - p: 54
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -298,8 +298,8 @@ document:
     text: Rada składa się z …….. członków i jest wybierana na kadencję trwającą …….. lat. Rada wybiera ze swego grona Przewodniczącego Rady, który
       kieruje jej pracami.
     slots:
-    - {id: p65_1, span: [18, 22], type: text, context: Rada składa się z ▢ członków i}
-    - {id: p65_2, span: [70, 74], type: text, context: wybierana na kadencję trwającą ▢ lat. Rada}
+    - {id: p65_1, span: [18, 22], type: text, label: liczba członków Rady, context: Rada składa się z ▢ członków i}
+    - {id: p65_2, span: [70, 74], type: text, label: liczba lat kadencji Rady, context: wybierana na kadencję trwającą ▢ lat. Rada}
   - p: 66
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -383,7 +383,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: Rada zbiera się co najmniej …….. raz/y w roku.
     slots:
-    - {id: p88_1, span: [28, 32], type: text, context: zbiera się co najmniej ▢ raz y}
+    - {id: p88_1, span: [28, 32], type: text, label: minimalna liczba posiedzeń Rady w roku, context: zbiera się co najmniej ▢ raz y}
   - p: 89
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -425,8 +425,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: Zarząd składa się z …….. członków, w tym Prezesa, powoływanych przez Radę na kadencję trwającą …….. lat.
     slots:
-    - {id: p98_1, span: [20, 24], type: text, context: Zarząd składa się z ▢ członków w}
-    - {id: p98_2, span: [95, 99], type: text, context: Radę na kadencję trwającą ▢ lat.}
+    - {id: p98_1, span: [20, 24], type: text, label: liczba członków Zarządu, context: Zarząd składa się z ▢ członków w}
+    - {id: p98_2, span: [95, 99], type: text, label: liczba lat kadencji Zarządu, context: Radę na kadencję trwającą ▢ lat.}
   - p: 99
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -521,14 +521,15 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: Posiedzenia Zarządu odbywają się w miarę potrzeb, nie rzadziej jednak niż raz na ………………..
     slots:
-    - {id: p124_1, span: [81, 89], type: text, context: jednak niż raz na ▢}
+    - {id: p124_1, span: [81, 89], type: text, label: 'okres, w którym musi odbyć się posiedzenie Zarządu', context: jednak niż raz na ▢}
   - p: 125
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: Posiedzenia Zarządu zwołuje Prezes, przesyłając informację o terminie pocztą elektroniczną, a w przypadku braku takiej możliwości listem
       poleconym, na co najmniej …….. dni przed planowanym spotkaniem posiedzenia muszą zostać poinformowani wszyscy członkowie Zarządu.
     slots:
-    - {id: p125_1, span: [163, 167], type: text, context: poleconym na co najmniej ▢ dni przed}
+    - {id: p125_1, span: [163, 167], type: text, label: liczba dni wyprzedzenia zawiadomienia o posiedzeniu Zarządu, context: poleconym na co najmniej
+        ▢ dni przed}
   - p: 126
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

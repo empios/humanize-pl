@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: …………………, dnia …………………………
   slots:
-  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: 'miejscowość, data sporządzenia pisma'}
-  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: 'miejscowość, data sporządzenia pisma'}
+  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: miejscowość sporządzenia}
+  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: data sporządzenia}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -88,10 +88,10 @@ blocks:
     dniu …………………… (data) / w dniach od ……………………… (data) do ……………………… (data) (należy wybrać odpowiednie) w celu sprawowania opieki nad dzieckiem
     ……………………………… (imię i nazwisko) urodzonym ………………………… (data urodzenia). '
   slots:
-  - {id: data, span: [138, 146], type: date, hint: data}
-  - {id: data_2, span: [168, 177], type: date, hint: data}
-  - {id: data_3, span: [188, 197], type: date, hint: data}
-  - {id: imie_i_nazwisko, span: [273, 285], type: person, hint: imię i nazwisko}
+  - {id: data, span: [138, 146], type: date, hint: data jednodniowego zwolnienia na opiekę nad dzieckiem}
+  - {id: data_2, span: [168, 177], type: date, hint: data początku zwolnienia na opiekę nad dzieckiem}
+  - {id: data_3, span: [188, 197], type: date, hint: data końca zwolnienia na opiekę nad dzieckiem}
+  - {id: imie_i_nazwisko, span: [273, 285], type: person, hint: imię i nazwisko dziecka}
   - {id: data_urodzenia, span: [314, 324], type: date, hint: data urodzenia}
   inline_hints:
   - {span: [147, 153], text: data}

@@ -10,8 +10,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 8, end: 21, italic: true}, {start: 35, end: 41, italic: true}]}
   text: ………………… (miejscowość), dnia ……………… (data)
   slots:
-  - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość}
-  - {id: data, span: [28, 34], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [28, 34], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [8, 21], text: miejscowość}
   - {span: [35, 41], text: data}
@@ -23,13 +23,13 @@ blocks:
   layout: {indent: {left: 4820}, size: 10.0}
   text: Sąd …………………………
   slots:
-  - {id: p5_1, span: [4, 14], type: text, context: Sąd ▢}
+  - {id: p5_1, span: [4, 14], type: text, label: rodzaj sądu, context: Sąd ▢}
 - p: 6
   role: body
   layout: {indent: {left: 4820}, size: 10.0, spans: [{start: 13, end: 26, italic: true}]}
   text: w ………………………… (miejscowość)
   slots:
-  - {id: miejscowosc_2, span: [2, 12], type: place, hint: miejscowość}
+  - {id: miejscowosc_2, span: [2, 12], type: place, hint: miejscowość siedziby sądu}
   inline_hints:
   - {span: [13, 26], text: miejscowość}
 - p: 7
@@ -37,7 +37,7 @@ blocks:
   layout: {indent: {left: 4820}, size: 10.0}
   text: Wydział ………………………….
   slots:
-  - {id: p7_1, span: [8, 19], type: text, context: Wydział ▢}
+  - {id: p7_1, span: [8, 19], type: text, label: numer i nazwa wydziału sądu, context: Wydział ▢}
 - {p: 8, role: spacer}
 - p: 9
   role: field_header
@@ -122,7 +122,7 @@ blocks:
     na dzień _________ r., celem przesłuchania mojej osoby w charakterze świadka, zwracam się z uprzejmym wnioskiem o zmianę wskazanego terminu
     przesłuchania. '
   slots:
-  - {id: p28_1, span: [148, 157], type: date, context: została wyznaczona na dzień ▢ r. celem}
+  - {id: p28_1, span: [148, 157], type: date, label: data wyznaczonej rozprawy, context: została wyznaczona na dzień ▢ r. celem}
 - {p: 29, role: spacer}
 - p: 30
   role: body
@@ -130,7 +130,7 @@ blocks:
   text: 'Powyższy wniosek motywuję faktem, iż we wskazanym dniu będę przebywać _______________. '
   slots:
   - {id: p30_1, span: [70, 85], type: text, hint: dalej należy szczegółowo opisać powód przez który Klient nie może się stawić w terminie na przesłuchanie.,
-    context: wskazanym dniu będę przebywać ▢}
+    label: powód niemożności stawienia się na przesłuchanie, context: wskazanym dniu będę przebywać ▢}
 - p: 31
   role: hint
   layout: {align: justify, size: 10.0, italic: true}

@@ -9,7 +9,7 @@ blocks:
   layout: {align: center, size: 14.0, bold: true, spans: [{start: 33, end: 55, italic: true}]}
   text: Statut Stowarzyszenia ………………………. (nazwa stowarzyszenia)
   slots:
-  - {id: nazwa_stowarzyszenia, span: [22, 32], type: text, hint: nazwa stowarzyszenia}
+  - {id: nazwa_stowarzyszenia, span: [22, 32], type: text, hint: nazwa Stowarzyszenia w tytule statutu}
   inline_hints:
   - {span: [33, 55], text: nazwa stowarzyszenia}
 - {p: 1, role: spacer}
@@ -56,7 +56,7 @@ blocks:
   text: Terenem działania Stowarzyszenia jest ……………………………. (np. konkretne województwo, obszar całej Rzeczypospolitej Polskiej).
   slots:
   - {id: np_konkretne_wojewodztwo_obszar_calej_rzeczyposp, span: [38, 50], type: text, hint: 'np. konkretne województwo, obszar całej Rzeczypospolitej
-      Polskiej'}
+      Polskiej', label: teren działania Stowarzyszenia}
   inline_hints:
   - {span: [51, 118], text: 'np. konkretne województwo, obszar całej Rzeczypospolitej Polskiej'}
 - p: 12
@@ -118,13 +118,14 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Celem/celami Stowarzyszenia jest prowadzenie działalności ………………………………………………………….. …………………………………………………………………..…………………………………………………………………………….
   slots:
-  - {id: p29_1, span: [58, 140], type: content, context: Stowarzyszenia jest prowadzenie działalności ▢}
+  - {id: p29_1, span: [58, 140], type: content, label: cel działalności Stowarzyszenia, context: Stowarzyszenia jest prowadzenie działalności
+      ▢}
 - p: 30
   role: blank_line
   layout: {align: justify, size: 10.0}
   text: …………………………………………………………………………………………………………………………………………………..…………………………………………………………………………………………………………………………………………………...………………………………………………………………………………………………………………………………………………..…..…………………………………………………………………………………………………………………………………….………
   slots:
-  - {id: p30_1, span: [0, 228], type: content, context: ▢}
+  - {id: p30_1, span: [0, 228], type: content, label: dalsze cele działalności Stowarzyszenia, context: ▢}
 - {p: 31, role: spacer}
 - p: 32
   role: clause_heading
@@ -139,31 +140,31 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
   text: …
   slots:
-  - {id: p34_1, span: [0, 1], type: content, context: ▢}
+  - {id: p34_1, span: [0, 1], type: content, label: sposób realizacji celów Stowarzyszenia, context: ▢}
 - p: 35
   role: item
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
   text: …
   slots:
-  - {id: p35_1, span: [0, 1], type: content, context: ▢}
+  - {id: p35_1, span: [0, 1], type: content, label: sposób realizacji celów Stowarzyszenia, context: ▢}
 - p: 36
   role: item
   layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
   text: …
   slots:
-  - {id: p36_1, span: [0, 1], type: content, context: ▢}
+  - {id: p36_1, span: [0, 1], type: content, label: sposób realizacji celów Stowarzyszenia, context: ▢}
 - p: 37
   role: item
   layout: {align: justify, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}}
   text: …
   slots:
-  - {id: p37_1, span: [0, 1], type: content, context: ▢}
+  - {id: p37_1, span: [0, 1], type: content, label: sposób realizacji celów Stowarzyszenia, context: ▢}
 - p: 38
   role: item
   layout: {align: justify, size: 10.0, marker: {text: e), kind: lowerLetter, src: auto, level: 0}}
   text: …
   slots:
-  - {id: p38_1, span: [0, 1], type: content, context: ▢}
+  - {id: p38_1, span: [0, 1], type: content, label: sposób realizacji celów Stowarzyszenia, context: ▢}
 - p: 39
   role: body
   layout: {align: center, size: 12.0, bold: true}
@@ -272,7 +273,8 @@ blocks:
     dni od daty doręczenia stosownej uchwały. Odwołanie jest rozpatrywane na najbliższym Walnym Zebraniu Członków. Uchwała Walnego Zebrania jest
     ostateczna.
   slots:
-  - {id: p67_1, span: [132, 137], type: text, context: Zebrania Członków w terminie ▢ dni od}
+  - {id: p67_1, span: [132, 137], type: text, label: liczba dni na odwołanie od pozbawienia członkostwa, context: Zebrania Członków w terminie
+      ▢ dni od}
 - {p: 68, role: spacer}
 - p: 69
   role: body
@@ -304,7 +306,8 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Kadencja wszystkich wybieralnych władz Stowarzyszenia trwa ……. lat.
   slots:
-  - {id: p76_1, span: [59, 62], type: text, context: wybieralnych władz Stowarzyszenia trwa ▢ lat.}
+  - {id: p76_1, span: [59, 62], type: text, label: liczba lat kadencji władz Stowarzyszenia, context: wybieralnych władz Stowarzyszenia trwa ▢
+      lat.}
 - {p: 77, role: spacer}
 - p: 78
   role: clause_heading
@@ -356,7 +359,8 @@ blocks:
     miejscu i proponowanym porządku obrad co najmniej na …… dni przed terminem. Jeśli na Walnym Zebraniu nie ma wymaganego kworum, zwołuje się
     zebranie w drugim terminie nie później niż w ciągu miesiąca od dnia zwołania Walnego Zebrania.
   slots:
-  - {id: p89_1, span: [196, 198], type: text, context: obrad co najmniej na ▢ dni przed}
+  - {id: p89_1, span: [196, 198], type: text, label: liczba dni wyprzedzenia zawiadomienia o Walnym Zebraniu, context: obrad co najmniej na ▢
+      dni przed}
 - p: 90
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -374,7 +378,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 35, end: 44, italic: true}]}
   text: na pisemny wniosek co najmniej ……… (np. 1/3) ogólnej liczby członków zwyczajnych Stowarzyszenia.
   slots:
-  - {id: np_1_3, span: [31, 34], type: text, hint: np. 1/3}
+  - {id: np_1_3, span: [31, 34], type: text, hint: np. 1/3, label: część członków zwyczajnych mogąca żądać zebrania}
   inline_hints:
   - {span: [35, 44], text: np. 1/3}
 - p: 94
@@ -383,7 +387,8 @@ blocks:
   text: Nadzwyczajne Walne Zebranie powinno zostać zwołane przed upływem …… dni od daty zgłoszenia wniosku lub żądania i obradować nad sprawami,
     dla których zostało zwołane.
   slots:
-  - {id: p94_1, span: [65, 67], type: text, context: zostać zwołane przed upływem ▢ dni od}
+  - {id: p94_1, span: [65, 67], type: text, label: liczba dni na zwołanie Nadzwyczajnego Walnego Zebrania, context: zostać zwołane przed upływem
+      ▢ dni od}
 - {p: 95, role: spacer}
 - p: 96
   role: clause_heading
@@ -506,7 +511,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Komisja składa się z ………… członków, w tym z przewodniczącego wybieranego na pierwszym posiedzeniu.
   slots:
-  - {id: p126_1, span: [21, 25], type: text, context: Komisja składa się z ▢ członków w}
+  - {id: p126_1, span: [21, 25], type: text, label: liczba członków Komisji Rewizyjnej, context: Komisja składa się z ▢ członków w}
 - p: 127
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -608,7 +613,7 @@ blocks:
     ona być mniejsza lub równa liczbie członków zarządu wskazanej w  § 18 ust. 2 statutu) członków zarządu działających łącznie.
   slots:
   - {id: liczba_czlonkow_powinna_ona_byc_mniejsza_lub_row, span: [103, 107], type: text, hint: liczba członków – powinna ona być mniejsza lub
-      równa liczbie członków zarządu wskazanej w  § 18 ust. 2 statutu}
+      równa liczbie członków zarządu wskazanej w  § 18 ust. 2 statutu, label: liczba członków zarządu składających łącznie oświadczenia woli}
   inline_hints:
   - {span: [108, 220], text: liczba członków – powinna ona być mniejsza lub równa liczbie członków zarządu wskazanej w  § 18 ust. 2 statutu}
 - {p: 155, role: spacer}
@@ -652,7 +657,7 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Statut przyjęto uchwałą w dniu ………………………
   slots:
-  - {id: p168_1, span: [31, 40], type: date, context: przyjęto uchwałą w dniu ▢}
+  - {id: p168_1, span: [31, 40], type: date, label: data przyjęcia statutu uchwałą, context: przyjęto uchwałą w dniu ▢}
 - {p: 169, role: spacer}
 - p: 170
   role: field_header

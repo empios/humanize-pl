@@ -51,8 +51,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 49, end: 62, italic: true}]}
     text: 'Zawarta w dniu …………………………… 2025 r. w …………………………… (miejscowość), '
     slots:
-    - {id: p2_1, span: [15, 26], type: date, context: Zawarta w dniu ▢ 2025 r.}
-    - {id: miejscowosc, span: [37, 48], type: place, hint: miejscowość}
+    - {id: p2_1, span: [15, 26], type: date, label: data zawarcia umowy, context: Zawarta w dniu ▢ 2025 r.}
+    - {id: miejscowosc, span: [37, 48], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [49, 62], text: miejscowość}
   - {p: 3, role: spacer}
@@ -128,8 +128,8 @@ document:
     text: Przedmiotem niniejszego porozumienia jest uregulowanie wzajemnych stosunków między Stronami, dotyczących …………………………………………………………………………………………………………………………….
       .
     slots:
-    - {id: nalezy_opisac_czy_ugoda_zostala_sporzadzona_w_na, span: [105, 154], type: text, hint: 'należy opisać czy ugoda została sporządzona w
-        następstwie podpisania umowy, powstania roszczenia lub innej okoliczności'}
+    - {id: nalezy_opisac_czy_ugoda_zostala_sporzadzona_w_na, span: [105, 154], type: text, hint: 'należy opisać czy ugoda została sporządzona w następstwie
+        podpisania umowy, powstania roszczenia lub innej okoliczności', label: 'okoliczność, z której wynikają stosunki między Stronami'}
   - p: 22
     role: hint
     layout: {align: justify, size: 10.0, italic: true}
@@ -149,9 +149,9 @@ document:
     text: Strona 1 zobowiązuje się do zapłaty na rzecz Strony 2 kwoty …………… złotych tytułem ………………………………………………………………… (np. zwrotu kosztów z tytułu
       poniesionej szkody, tytułem odszkodowania/zadośćuczynienia).
     slots:
-    - {id: p26_1, span: [60, 65], type: amount, context: rzecz Strony 2 kwoty ▢ złotych tytułem}
-    - {id: np_zwrotu_kosztow_z_tytulu_poniesionej_szkody_ty, span: [82, 107], type: text, hint: 'np. zwrotu kosztów z tytułu poniesionej szkody,
-        tytułem odszkodowania/zadośćuczynienia'}
+    - {id: p26_1, span: [60, 65], type: amount, label: kwota do zapłaty na rzecz Strony 2, context: rzecz Strony 2 kwoty ▢ złotych tytułem}
+    - {id: np_zwrotu_kosztow_z_tytulu_poniesionej_szkody_ty, span: [82, 107], type: text, hint: 'np. zwrotu kosztów z tytułu poniesionej szkody, tytułem
+        odszkodowania/zadośćuczynienia', label: tytuł zapłaty na rzecz Strony 2}
     inline_hints:
     - {span: [108, 196], text: 'np. zwrotu kosztów z tytułu poniesionej szkody, tytułem odszkodowania/zadośćuczynienia'}
   - p: 27
@@ -160,8 +160,8 @@ document:
     text: "Kwota pieniężna określona w ust. 1 zostanie zapłacona przez zobowiązanego w całości \nw terminie do ………………………. na rachunek bankowy Strony\
       \ 2 o numerze ……………………….."
     slots:
-    - {id: p27_1, span: [99, 109], type: date, context: całości w terminie do ▢ na rachunek}
-    - {id: p27_2, span: [149, 160], type: text, context: Strony 2 o numerze ▢}
+    - {id: p27_1, span: [99, 109], type: date, label: termin płatności kwoty na rzecz Strony 2, context: całości w terminie do ▢ na rachunek}
+    - {id: p27_2, span: [149, 160], type: text, label: numer rachunku bankowego Strony 2, context: Strony 2 o numerze ▢}
   - p: 28
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 58, end: 66, bold: true}]}

@@ -8,8 +8,8 @@ blocks:
   layout: {align: right, size: 11.0}
   text: ………………… (miejscowość), dnia ………………… (data)
   slots:
-  - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość}
-  - {id: data, span: [28, 35], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [28, 35], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [8, 21], text: miejscowość}
   - {span: [36, 42], text: data}

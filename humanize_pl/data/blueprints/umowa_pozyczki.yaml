@@ -54,7 +54,7 @@ document:
     text: 'zawarta dnia ......................... w ………………… (miejscowość) pomiędzy:'
     slots:
     - {id: p2_1, span: [13, 38], type: date, label: data zawarcia, context: zawarta dnia ▢ w pomiędzy}
-    - {id: miejscowosc, span: [41, 48], type: place, hint: miejscowość}
+    - {id: miejscowosc, span: [41, 48], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [49, 62], text: miejscowość}
   - {p: 3, role: spacer}

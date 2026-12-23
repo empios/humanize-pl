@@ -14,8 +14,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 49, end: 62, italic: true}]}
   text: 'Zawarta w dniu …………………………… 2025 r. w …………………………… (miejscowość), '
   slots:
-  - {id: p2_1, span: [15, 26], type: date, context: Zawarta w dniu ▢ 2025 r.}
-  - {id: miejscowosc, span: [37, 48], type: place, hint: miejscowość}
+  - {id: p2_1, span: [15, 26], type: date, label: data zawarcia umowy, context: Zawarta w dniu ▢ 2025 r.}
+  - {id: miejscowosc, span: [37, 48], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [49, 62], text: miejscowość}
 - {p: 3, role: spacer}
@@ -94,20 +94,21 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
   text: ………………………………………………………………………………………………………………………………..;
   slots:
-  - {id: p23_1, span: [0, 50], type: content, context: ▢}
+  - {id: p23_1, span: [0, 50], type: content, label: działalność uznawana za konkurencyjną, context: ▢}
 - p: 24
   role: item
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
   text: ………………………………………………………………………………………………………………………………..;
   slots:
-  - {id: p24_1, span: [0, 50], type: content, context: ▢}
+  - {id: p24_1, span: [0, 50], type: content, label: działalność uznawana za konkurencyjną, context: ▢}
 - p: 25
   role: item
   layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………………………………….. .
   slots:
   - {id: opisanie_dzialalnosci_konkurencyjnej_moze_polega, span: [0, 51], type: content, hint: opisanie działalności konkurencyjnej może polegać
-      w szczególności na wskazaniu prac jakich Pracownik nie może wykonywać w związku z zawartą umową o pracę}
+      w szczególności na wskazaniu prac jakich Pracownik nie może wykonywać w związku z zawartą umową o pracę, label: działalność uznawana za
+      konkurencyjną}
 - p: 26
   role: hint
   layout: {align: justify, indent: {left: 360}, size: 10.0, italic: true}
@@ -127,7 +128,7 @@ blocks:
   text: 'W okresie trwania stosunku prawnego między Stronami  zawartego na podstawie umowy o pracę z dnia …………………………… Pracownik powstrzyma się
     od działań konkurencyjnych, a w szczególności nie będzie:'
   slots:
-  - {id: p30_1, span: [97, 108], type: date, context: o pracę z dnia ▢ Pracownik powstrzyma}
+  - {id: p30_1, span: [97, 108], type: date, label: data zawarcia umowy o pracę, context: o pracę z dnia ▢ Pracownik powstrzyma}
 - p: 31
   role: item
   layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 143, end: 153, bold: true}]}
@@ -161,7 +162,8 @@ blocks:
   text: Pracownik zobowiązuje się powstrzymać od działań konkurencyjnych opisanych w § 2 umowy również przez okres ……………… (należy wskazać ilość
     miesięcy/lat) po ustaniu stosunku pracy.
   slots:
-  - {id: nalezy_wskazac_ilosc_miesiecy_lat, span: [107, 113], type: text, hint: należy wskazać ilość miesięcy/lat}
+  - {id: nalezy_wskazac_ilosc_miesiecy_lat, span: [107, 113], type: text, hint: należy wskazać ilość miesięcy/lat, label: okres zakazu konkurencji
+      po ustaniu stosunku pracy}
   inline_hints:
   - {span: [114, 149], text: należy wskazać ilość miesięcy/lat}
 - p: 39
@@ -178,7 +180,8 @@ blocks:
   - {id: przepisy_prawa_pracy_umozliwiaja_ustanowienie_za, span: [118, 124], type: amount, hint: 'przepisy prawa pracy umożliwiają ustanowienie
       zakazu konkurencji również na okres po ustaniu stosunku pracy, Pracodawca powinien jednak określić wysokość odszkodowania dla pracownika
       za powstrzymywanie się od działalności konkurencyjnej, może nastąpić to przykładowo w formie kwoty wypłacanej za cały okres trwania okresu
-      zakazu konkurencji, odszkodowanie nie może być jednak niższe niż 25% kwoty wynagrodzenia pomnożonego przez ilość miesięcy trwającego zakazu'}
+      zakazu konkurencji, odszkodowanie nie może być jednak niższe niż 25% kwoty wynagrodzenia pomnożonego przez ilość miesięcy trwającego zakazu',
+    label: kwota odszkodowania za powstrzymanie się od konkurencji}
   inline_hints:
   - {span: [128, 591], text: 'przepisy prawa pracy umożliwiają ustanowienie zakazu konkurencji również na okres po ustaniu stosunku pracy, Pracodawca
       powinien jednak określić wysokość odszkodowania dla pracownika za powstrzymywanie się od działalności konkurencyjnej, może nastąpić to przykładowo

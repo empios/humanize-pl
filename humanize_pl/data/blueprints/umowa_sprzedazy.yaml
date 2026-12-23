@@ -55,8 +55,8 @@ document:
     layout: {align: justify, size: 11.0}
     text: 'zawarta w dniu ………………… (data) w ………………… (miejscowość) pomiędzy:'
     slots:
-    - {id: data, span: [15, 22], type: date, hint: data}
-    - {id: miejscowosc, span: [32, 39], type: place, hint: miejscowość}
+    - {id: data, span: [15, 22], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [32, 39], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [23, 29], text: data}
     - {span: [40, 53], text: miejscowość}
@@ -162,8 +162,7 @@ document:
     layout: {align: justify, size: 11.0, marker: {text: '2.', kind: decimal, src: manual, level: 0}}
     text: '2. Sprzedający oświadcza, że znane mu wady Przedmiotu sprzedaży to: ……………………………………………… (opis wad albo informacja o ich braku).'
     slots:
-    - {id: opis_wad_albo_informacja_o_ich_braku, span: [68, 86], type: text, hint: opis wad albo informacja o ich braku, label: 'Sprzedający oświadcza,
-        że znane mu wady Przedmiotu sprzedaży to'}
+    - {id: opis_wad_albo_informacja_o_ich_braku, span: [68, 86], type: text, hint: wady Przedmiotu sprzedaży znane Sprzedającemu lub ich brak}
     inline_hints:
     - {span: [87, 125], text: opis wad albo informacja o ich braku}
   - {p: 23, role: spacer}

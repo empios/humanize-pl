@@ -49,8 +49,8 @@ document:
     layout: {align: justify, size: 10.0}
     text: Zawarta w dniu ………………….………. w …………………………………………………
     slots:
-    - {id: p2_1, span: [15, 27], type: date, context: Zawarta w dniu ▢ w}
-    - {id: p2_2, span: [30, 49], type: place, context: Zawarta w dniu w ▢}
+    - {id: p2_1, span: [15, 27], type: date, label: data zawarcia umowy, context: Zawarta w dniu ▢ w}
+    - {id: p2_2, span: [30, 49], type: place, label: miejscowość zawarcia umowy, context: Zawarta w dniu w ▢}
   - {p: 3, role: spacer}
   - p: 4
     role: field_header
@@ -61,10 +61,10 @@ document:
     layout: {align: justify, size: 10.0}
     text: '…………………………………………….., zamieszkałym w …………………., przy ulicy ………………..............................., legitymującym się dowodem osobistym ……………………………………………,    '
     slots:
-    - {id: p5_1, span: [0, 19], type: text, context: ▢ zamieszkałym w}
-    - {id: p5_2, span: [36, 44], type: place, context: zamieszkałym w ▢ przy ulicy}
-    - {id: p5_3, span: [57, 94], type: text, context: zamieszkałym w przy ulicy ▢ legitymującym się}
-    - {id: p5_4, span: [132, 149], type: text, context: legitymującym się dowodem osobistym ▢}
+    - {id: p5_1, span: [0, 19], type: text, label: imię i nazwisko Darczyńcy, context: ▢ zamieszkałym w}
+    - {id: p5_2, span: [36, 44], type: place, label: miejscowość zamieszkania Darczyńcy, context: zamieszkałym w ▢ przy ulicy}
+    - {id: p5_3, span: [57, 94], type: text, label: 'adres Darczyńcy, ulica i numer', context: zamieszkałym w przy ulicy ▢ legitymującym się}
+    - {id: p5_4, span: [132, 149], type: text, label: seria i numer dowodu osobistego Darczyńcy, context: legitymującym się dowodem osobistym ▢}
   - {p: 6, role: spacer}
   - p: 7
     role: party_alias
@@ -82,10 +82,10 @@ document:
     layout: {align: justify, size: 10.0}
     text: '………………………………………………., zamieszkałym w ………………………, przy ulicy ………………………................, legitymującym się dowodem osobistym …………………………………………, '
     slots:
-    - {id: p11_1, span: [0, 19], type: text, context: ▢ zamieszkałym w}
-    - {id: p11_2, span: [36, 45], type: place, context: zamieszkałym w ▢ przy ulicy}
-    - {id: p11_3, span: [58, 83], type: text, context: zamieszkałym w przy ulicy ▢ legitymującym się}
-    - {id: p11_4, span: [121, 137], type: text, context: legitymującym się dowodem osobistym ▢}
+    - {id: p11_1, span: [0, 19], type: text, label: imię i nazwisko Obdarowanego, context: ▢ zamieszkałym w}
+    - {id: p11_2, span: [36, 45], type: place, label: miejscowość zamieszkania Obdarowanego, context: zamieszkałym w ▢ przy ulicy}
+    - {id: p11_3, span: [58, 83], type: text, label: 'adres Obdarowanego, ulica i numer', context: zamieszkałym w przy ulicy ▢ legitymującym się}
+    - {id: p11_4, span: [121, 137], type: text, label: seria i numer dowodu osobistego Obdarowanego, context: legitymującym się dowodem osobistym ▢}
   - {p: 12, role: spacer}
   - p: 13
     role: party_alias
@@ -104,7 +104,7 @@ document:
     text: Darczyńca oświadcza, iż jest właścicielem (należy wskazać szczegółowo informację o rzeczy będącej przedmiotem darowizny) o wartości
       ……………….……… zł (słownie ……………………………………).
     slots:
-    - {id: p17_1, span: [132, 142], type: text, context: jest właścicielem o wartości ▢ zł}
+    - {id: p17_1, span: [132, 142], type: text, label: kwota odpowiadająca wartości przedmiotu darowizny, context: jest właścicielem o wartości ▢ zł}
     - {id: p17_2, span: [155, 169], type: amount, context: o wartości zł słownie ▢}
   - p: 18
     role: item
@@ -128,8 +128,8 @@ document:
     text: Wydanie przedmiotu darowizny następuje w momencie podpisania niniejszej umowy/już nastąpiło/nastąpi w dniu ..............................................
       (wskazać dzień wydania rzeczy będącej przedmiotem umowy).
     slots:
-    - {id: wskazac_dzien_wydania_rzeczy_bedacej_przedmiotem, span: [107, 153], type: date, hint: wskazać dzień wydania rzeczy będącej przedmiotem
-        umowy}
+    - {id: wskazac_dzien_wydania_rzeczy_bedacej_przedmiotem, span: [107, 153], type: date, hint: wskazać dzień wydania rzeczy będącej przedmiotem umowy,
+        label: data wydania przedmiotu darowizny}
     inline_hints:
     - {span: [154, 210], text: wskazać dzień wydania rzeczy będącej przedmiotem umowy}
   - {p: 24, role: spacer}
@@ -183,8 +183,9 @@ document:
     layout: {align: justify, size: 10.0}
     text: 'Umowa została sporządzona w …… jednobrzmiących egzemplarzach, po …….. dla każdej ze stron. '
     slots:
-    - {id: p40_1, span: [28, 30], type: place, context: Umowa została sporządzona w ▢ jednobrzmiących egzemplarzach}
-    - {id: p40_2, span: [65, 69], type: text, context: w jednobrzmiących egzemplarzach po ▢ dla każdej}
+    - {id: p40_1, span: [28, 30], type: place, label: liczba egzemplarzy umowy, context: Umowa została sporządzona w ▢ jednobrzmiących egzemplarzach}
+    - {id: p40_2, span: [65, 69], type: text, label: liczba egzemplarzy umowy dla każdej ze stron, context: w jednobrzmiących egzemplarzach po ▢ dla
+        każdej}
   - {p: 41, role: spacer}
   - p: 42
     role: clause_heading
@@ -210,7 +211,7 @@ document:
       stron umowy)
     slots:
     - {id: mozna_wskazac_zarowno_sad_wlasciwy_dla_miejsca_z, span: [163, 172], type: address, hint: 'można wskazać zarówno sąd właściwy dla miejsca
-        zamieszkania darczyńcy jak i obdarowanego, według ustaleń stron umowy'}
+        zamieszkania darczyńcy jak i obdarowanego, według ustaleń stron umowy', label: 'strona, której miejsce zamieszkania wyznacza właściwy sąd'}
     inline_hints:
     - {span: [173, 291], text: 'można wskazać zarówno sąd właściwy dla miejsca zamieszkania darczyńcy jak i obdarowanego, według ustaleń stron umowy'}
   - {p: 49, role: spacer}

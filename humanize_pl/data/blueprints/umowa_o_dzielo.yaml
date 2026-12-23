@@ -59,8 +59,8 @@ document:
     layout: {align: justify, size: 10.0}
     text: 'Zawarta dnia ………………………………… w ……………………………. pomiędzy:'
     slots:
-    - {id: p2_1, span: [13, 26], type: date, context: Zawarta dnia ▢ w pomiędzy}
-    - {id: p2_2, span: [29, 41], type: place, context: Zawarta dnia w ▢ pomiędzy}
+    - {id: p2_1, span: [13, 26], type: date, label: data zawarcia umowy, context: Zawarta dnia ▢ w pomiędzy}
+    - {id: p2_2, span: [29, 41], type: place, label: miejscowość zawarcia umowy, context: Zawarta dnia w ▢ pomiędzy}
   - {p: 3, role: spacer}
   - p: 4
     role: party_alias
@@ -71,10 +71,10 @@ document:
       ........................................................... (nazwa organu, który wydał dowód osobisty), zwanym dalej Wykonawcą,
     slots:
     - {id: imie_i_nazwisko_wykonawcy, span: [0, 13], type: person, hint: imię i nazwisko Wykonawcy}
-    - {id: p4_2, span: [49, 68], type: pesel, context: PESEL ▢ zamieszkałym w}
-    - {id: p4_3, span: [85, 104], type: place, context: PESEL zamieszkałym w ▢ przy ul.}
+    - {id: p4_2, span: [49, 68], type: pesel, label: PESEL Wykonawcy, context: PESEL ▢ zamieszkałym w}
+    - {id: p4_3, span: [85, 104], type: place, label: miejscowość zamieszkania Wykonawcy, context: PESEL zamieszkałym w ▢ przy ul.}
     - {id: adres_miejsca_zamieszkania, span: [115, 134], type: address, hint: adres miejsca zamieszkania}
-    - {id: p4_5, span: [215, 262], type: text, context: osobistym seria i numer ▢ wydanym przez}
+    - {id: p4_5, span: [215, 262], type: text, label: seria i numer dowodu osobistego Wykonawcy, context: osobistym seria i numer ▢ wydanym przez}
     - {id: nazwa_organu_ktory_wydal_dowod_osobisty, span: [277, 336], type: person, hint: 'nazwa organu, który wydał dowód osobisty'}
     inline_hints:
     - {span: [14, 41], text: imię i nazwisko Wykonawcy}
@@ -96,10 +96,10 @@ document:
       ........................................................... (nazwa organu, który wydał dowód osobisty), zwanym dalej Zamawiającym, '
     slots:
     - {id: imie_i_nazwisko_zamawiajacego, span: [0, 13], type: person, hint: imię i nazwisko Zamawiającego}
-    - {id: p8_2, span: [53, 72], type: pesel, context: PESEL ▢ zamieszkałym w}
-    - {id: p8_3, span: [89, 108], type: place, context: PESEL zamieszkałym w ▢ przy ul.}
+    - {id: p8_2, span: [53, 72], type: pesel, label: PESEL Zamawiającego, context: PESEL ▢ zamieszkałym w}
+    - {id: p8_3, span: [89, 108], type: place, label: miejscowość zamieszkania Zamawiającego, context: PESEL zamieszkałym w ▢ przy ul.}
     - {id: adres_miejsca_zamieszkania_2, span: [119, 138], type: address, hint: adres miejsca zamieszkania}
-    - {id: p8_5, span: [219, 266], type: text, context: osobistym seria i numer ▢ wydanym przez}
+    - {id: p8_5, span: [219, 266], type: text, label: seria i numer dowodu osobistego Zamawiającego, context: osobistym seria i numer ▢ wydanym przez}
     - {id: nazwa_organu_ktory_wydal_dowod_osobisty_2, span: [281, 340], type: person, hint: 'nazwa organu, który wydał dowód osobisty'}
     inline_hints:
     - {span: [14, 45], text: imię i nazwisko Zamawiającego}
@@ -145,7 +145,8 @@ document:
     layout: {align: center, size: 10.0}
     text: …………………………………………………………………………………………………………………………………………………
     slots:
-    - {id: nalezy_dokladnie_opisac_jakie_dzielo_ma_wykonac, span: [0, 55], type: content, hint: 'należy dokładnie opisać, jakie dzieło ma wykonać Wykonawca'}
+    - {id: nalezy_dokladnie_opisac_jakie_dzielo_ma_wykonac, span: [0, 55], type: content, hint: 'należy dokładnie opisać, jakie dzieło ma wykonać Wykonawca',
+        label: opis dzieła}
   - p: 19
     role: hint
     layout: {align: center, size: 10.0, italic: true}
@@ -173,7 +174,7 @@ document:
       dzieła do siedziby Zamawiającego).
     slots:
     - {id: nalezy_okreslic_sposob_odbioru_dziela_np_przesla, span: [30, 42], type: person, hint: 'należy określić sposób odbioru dzieła, np. przesłanie
-        go na adres e-mail Zamawiającego, dostarczenie dzieła do siedziby Zamawiającego'}
+        go na adres e-mail Zamawiającego, dostarczenie dzieła do siedziby Zamawiającego', label: sposób odbioru dzieła}
     inline_hints:
     - {span: [43, 178], text: 'należy określić sposób odbioru dzieła, np. przesłanie go na adres e-mail Zamawiającego, dostarczenie dzieła do siedziby
         Zamawiającego'}
@@ -221,7 +222,7 @@ document:
     text: Rachunek/Faktura VAT (należy wybrać odpowiednią opcję) zostanie dostarczony na adres e-mail Zamawiającego ………………… (adres e-mail) w ciągu
       … dni (ilość dni) roboczych od dnia otrzymania przez Wykonawcę całkowitej zapłaty wynagrodzenia, o którym mowa w ust. 1 powyżej.
     slots:
-    - {id: adres_e_mail, span: [106, 113], type: address, hint: adres e-mail}
+    - {id: adres_e_mail, span: [106, 113], type: address, hint: adres e-mail Zamawiającego}
     - {id: ilosc_dni, span: [137, 138], type: text, hint: ilość dni}
     inline_hints:
     - {span: [114, 128], text: adres e-mail}

@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: 'zawarta dnia ……………. roku w …………………., pomiędzy:'
   slots:
-  - {id: p3_1, span: [13, 19], type: date, context: zawarta dnia ▢ roku w}
-  - {id: p3_2, span: [27, 35], type: place, context: zawarta dnia roku w ▢ pomiędzy}
+  - {id: p3_1, span: [13, 19], type: date, label: data zawarcia umowy, context: zawarta dnia ▢ roku w}
+  - {id: p3_2, span: [27, 35], type: place, label: miejscowość zawarcia umowy, context: zawarta dnia roku w ▢ pomiędzy}
 - {p: 4, role: spacer}
 - {p: 5, role: spacer}
 - p: 6
@@ -91,7 +91,8 @@ blocks:
   text: Przedmiotem niniejszej umowy jest reprezentacja Zleceniodawcy przez Kancelarię w sprawie ………………………………………………………………………………………………………………………………………………
     .
   slots:
-  - {id: p22_1, span: [89, 144], type: text, context: przez Kancelarię w sprawie ▢}
+  - {id: p22_1, span: [89, 144], type: text, label: 'przedmiot sprawy, w której Kancelaria reprezentuje Zleceniodawcę', context: przez Kancelarię
+      w sprawie ▢}
 - {p: 23, role: spacer}
 - p: 24
   role: clause_heading
@@ -123,14 +124,15 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Wysokość wynagrodzenia określa się w kwocie ………... zł, płatnego w terminie ….. dni od wykonania czynności stanowiących przedmiot umowy.
   slots:
-  - {id: p31_1, span: [44, 50], type: text, context: określa się w kwocie ▢ zł płatnego}
-  - {id: p31_2, span: [75, 78], type: text, context: zł płatnego w terminie ▢ dni od}
+  - {id: p31_1, span: [44, 50], type: text, label: wynagrodzenie Kancelarii, context: określa się w kwocie ▢ zł płatnego}
+  - {id: p31_2, span: [75, 78], type: text, label: liczba dni na płatność wynagrodzenia od wykonania czynności, context: zł płatnego w terminie
+      ▢ dni od}
 - p: 32
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Wynagrodzenie będzie płatne przelewem bankowym na rachunek bankowy Kancelarii - …………………………………………………………………..
   slots:
-  - {id: p32_1, span: [80, 107], type: text, context: na rachunek bankowy Kancelarii ▢}
+  - {id: p32_1, span: [80, 107], type: text, label: numer rachunku bankowego Kancelarii, context: na rachunek bankowy Kancelarii ▢}
 - p: 33
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

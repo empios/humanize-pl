@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: 'Zawarta w dniu ………………… w …………………, '
   slots:
-  - {id: p3_1, span: [15, 22], type: date, context: Zawarta w dniu ▢ w}
-  - {id: p3_2, span: [25, 32], type: place, context: Zawarta w dniu w ▢}
+  - {id: p3_1, span: [15, 22], type: date, label: data zawarcia umowy, context: Zawarta w dniu ▢ w}
+  - {id: p3_2, span: [25, 32], type: place, label: miejscowość zawarcia umowy, context: Zawarta w dniu w ▢}
 - {p: 4, role: spacer}
 - p: 5
   role: party_connector
@@ -29,7 +29,7 @@ blocks:
   text: "……………………………………………… zwanym dalej Zleceniodawcą, \n[imię i nazwisko/firma; miejsce zamieszkania/siedziba i adres; nr i seria dokumentu\
     \ tożsamości; PESEL, NIP]"
   slots:
-  - {id: p7_1, span: [0, 18], type: text, context: ▢ zwanym dalej}
+  - {id: p7_1, span: [0, 18], type: text, label: dane Zleceniodawcy, context: ▢ zwanym dalej}
 - {p: 8, role: spacer}
 - p: 9
   role: party_connector
@@ -43,7 +43,7 @@ blocks:
   text: "……………………………………………… zwanym dalej Zleceniobiorcą, \n[imię i nazwisko/firma; miejsce zamieszkania/siedziba i adres; nr i seria dokumentu\
     \ tożsamości; PESEL, NIP]"
   slots:
-  - {id: p10_1, span: [0, 18], type: text, context: ▢ zwanym dalej}
+  - {id: p10_1, span: [0, 18], type: text, label: dane Zleceniobiorcy, context: ▢ zwanym dalej}
 - {p: 11, role: spacer}
 - p: 12
   role: body
@@ -68,73 +68,73 @@ blocks:
   layout: {align: justify, indent: {left: 1416}, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
   text: ……………………………
   slots:
-  - {id: p18_1, span: [0, 11], type: text, context: ▢}
+  - {id: p18_1, span: [0, 11], type: text, label: serwis społecznościowy Zleceniodawcy, context: ▢}
 - p: 19
   role: item
   layout: {align: justify, indent: {left: 1788}, size: 10.0, marker: {text: ●, kind: bullet, src: auto, level: 0}}
   text: ……………………………..
   slots:
-  - {id: p19_1, span: [0, 13], type: text, context: ▢}
+  - {id: p19_1, span: [0, 13], type: text, label: strona prowadzona w serwisie społecznościowym, context: ▢}
 - p: 20
   role: item
   layout: {align: justify, indent: {left: 1788}, size: 10.0, marker: {text: ●, kind: bullet, src: auto, level: 0}}
   text: ……………………………..
   slots:
-  - {id: p20_1, span: [0, 13], type: text, context: ▢}
+  - {id: p20_1, span: [0, 13], type: text, label: strona prowadzona w serwisie społecznościowym, context: ▢}
 - p: 21
   role: item
   layout: {align: justify, indent: {left: 1788}, size: 10.0, marker: {text: ●, kind: bullet, src: auto, level: 0}}
   text: ……………………………..
   slots:
-  - {id: p21_1, span: [0, 13], type: text, context: ▢}
+  - {id: p21_1, span: [0, 13], type: text, label: strona prowadzona w serwisie społecznościowym, context: ▢}
 - p: 22
   role: item
   layout: {align: justify, indent: {left: 1416}, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
   text: ……………………………
   slots:
-  - {id: p22_1, span: [0, 11], type: text, context: ▢}
+  - {id: p22_1, span: [0, 11], type: text, label: serwis społecznościowy Zleceniodawcy, context: ▢}
 - p: 23
   role: item
   layout: {align: justify, indent: {left: 1788}, size: 10.0, marker: {text: ●, kind: bullet, src: auto, level: 0}}
   text: ……………………………..
   slots:
-  - {id: p23_1, span: [0, 13], type: text, context: ▢}
+  - {id: p23_1, span: [0, 13], type: text, label: strona prowadzona w serwisie społecznościowym, context: ▢}
 - p: 24
   role: item
   layout: {align: justify, indent: {left: 1788}, size: 10.0, marker: {text: ●, kind: bullet, src: auto, level: 0}}
   text: ……………………………..
   slots:
-  - {id: p24_1, span: [0, 13], type: text, context: ▢}
+  - {id: p24_1, span: [0, 13], type: text, label: strona prowadzona w serwisie społecznościowym, context: ▢}
 - p: 25
   role: item
   layout: {align: justify, indent: {left: 1788}, size: 10.0, marker: {text: ●, kind: bullet, src: auto, level: 0}}
   text: ……………………………..
   slots:
-  - {id: p25_1, span: [0, 13], type: text, context: ▢}
+  - {id: p25_1, span: [0, 13], type: text, label: strona prowadzona w serwisie społecznościowym, context: ▢}
 - p: 26
   role: item
   layout: {align: justify, indent: {left: 1416}, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
   text: ……………………………
   slots:
-  - {id: p26_1, span: [0, 11], type: text, context: ▢}
+  - {id: p26_1, span: [0, 11], type: text, label: serwis społecznościowy Zleceniodawcy, context: ▢}
 - p: 27
   role: item
   layout: {align: justify, indent: {left: 1788}, size: 10.0, marker: {text: ●, kind: bullet, src: auto, level: 0}}
   text: ……………………………..
   slots:
-  - {id: p27_1, span: [0, 13], type: text, context: ▢}
+  - {id: p27_1, span: [0, 13], type: text, label: strona prowadzona w serwisie społecznościowym, context: ▢}
 - p: 28
   role: item
   layout: {align: justify, indent: {left: 1788}, size: 10.0, marker: {text: ●, kind: bullet, src: auto, level: 0}}
   text: ……………………………..
   slots:
-  - {id: p28_1, span: [0, 13], type: text, context: ▢}
+  - {id: p28_1, span: [0, 13], type: text, label: strona prowadzona w serwisie społecznościowym, context: ▢}
 - p: 29
   role: item
   layout: {align: justify, indent: {left: 1788}, size: 10.0, marker: {text: ●, kind: bullet, src: auto, level: 0}}
   text: ……………………………..
   slots:
-  - {id: p29_1, span: [0, 13], type: text, context: ▢}
+  - {id: p29_1, span: [0, 13], type: text, label: strona prowadzona w serwisie społecznościowym, context: ▢}
 - p: 30
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -144,19 +144,19 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
   text: …………………………..
   slots:
-  - {id: p31_1, span: [0, 12], type: content, context: ▢}
+  - {id: p31_1, span: [0, 12], type: content, label: obowiązek Zleceniobiorcy przy prowadzeniu stron, context: ▢}
 - p: 32
   role: item
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
   text: …………………………..
   slots:
-  - {id: p32_1, span: [0, 12], type: content, context: ▢}
+  - {id: p32_1, span: [0, 12], type: content, label: obowiązek Zleceniobiorcy przy prowadzeniu stron, context: ▢}
 - p: 33
   role: item
   layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
   text: …………………………..
   slots:
-  - {id: p33_1, span: [0, 12], type: content, context: ▢}
+  - {id: p33_1, span: [0, 12], type: content, label: obowiązek Zleceniobiorcy przy prowadzeniu stron, context: ▢}
 - p: 34
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -201,8 +201,8 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: 'Zlecenie opisane w § 1 wykonywane będzie w okresie od ………………………….. do ………………….. / bezterminowo. '
   slots:
-  - {id: p46_1, span: [54, 66], type: date, context: będzie w okresie od ▢ do bezterminowo.}
-  - {id: p46_2, span: [70, 79], type: date, context: w okresie od do ▢ bezterminowo.}
+  - {id: p46_1, span: [54, 66], type: date, label: data początku wykonywania zlecenia, context: będzie w okresie od ▢ do bezterminowo.}
+  - {id: p46_2, span: [70, 79], type: date, label: data końca wykonywania zlecenia, context: w okresie od do ▢ bezterminowo.}
 - {p: 47, role: spacer}
 - p: 48
   role: clause_heading
@@ -214,7 +214,8 @@ blocks:
   text: 'Zleceniodawca zobowiązuje się za wykonanie/wykonywanie czynności wskazanych w § 1, zapłacić Zleceniobiorcy wynagrodzenie w kwocie ……………...
     (słownie: ……………………………… ………………………..) złotych brutto za każdą przepracowaną godzinę przez Zleceniobiorcę.'
   slots:
-  - {id: p49_1, span: [130, 138], type: text, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ złotych brutto}
+  - {id: p49_1, span: [130, 138], type: text, label: wynagrodzenie brutto za godzinę pracy Zleceniobiorcy, context: Zleceniobiorcy wynagrodzenie
+      w kwocie ▢ złotych brutto}
   - {id: p49_2, span: [149, 173], type: amount, context: wynagrodzenie w kwocie słownie ▢ złotych brutto}
 - p: 50
   role: item
@@ -222,16 +223,15 @@ blocks:
   text: 'Wynagrodzenie, o którym mowa w § 3 pkt 1 płatne będzie: w terminie …… dni od wykonania umowy na podstawie prawidłowo wystawionej faktury,
     w terminie …… dni po otrzymaniu przez Zleceniodawcę prawidłowo wystawionej faktury za miesiąc poprzedni. '
   slots:
-  - {id: wynagrodzenie_o_ktorym_mowa_w_3_pkt_1_platne_bed, span: [67, 69], type: amount, label: 'Wynagrodzenie, o którym mowa w § 3 pkt 1 płatne
-      będzie'}
-  - {id: wynagrodzenie_o_ktorym_mowa_w_3_pkt_1_platne_bed_2, span: [149, 151], type: amount, label: 'Wynagrodzenie, o którym mowa w § 3 pkt 1
-      płatne będzie'}
+  - {id: wynagrodzenie_o_ktorym_mowa_w_3_pkt_1_platne_bed, span: [67, 69], type: amount, label: liczba dni na płatność po wykonaniu umowy}
+  - {id: wynagrodzenie_o_ktorym_mowa_w_3_pkt_1_platne_bed_2, span: [149, 151], type: amount, label: liczba dni na płatność faktury za poprzedni
+      miesiąc}
 - p: 51
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Płatność wynagrodzenia, o którym mowa w § 3 pkt 2 nastąpi przelewem na konto bankowe Zleceniobiorcy o nr …………………………………………………………….. .
   slots:
-  - {id: p51_1, span: [105, 131], type: text, context: bankowe Zleceniobiorcy o nr ▢}
+  - {id: p51_1, span: [105, 131], type: text, label: numer rachunku bankowego Zleceniobiorcy, context: bankowe Zleceniobiorcy o nr ▢}
 - p: 52
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -251,9 +251,11 @@ blocks:
   text: 'Naruszenie obowiązku z § 4 pkt 1 powoduje obowiązek zapłaty przez Zleceniobiorcę kary umownej na rzecz Zleceniodawcy w wysokości ……………..
     (słownie: …………………………… ………………………………) złotych przelewem na konto bankowe Zleceniodawcy o nr ………………………………………… …………………………….. . '
   slots:
-  - {id: p56_1, span: [129, 136], type: amount, context: rzecz Zleceniodawcy w wysokości ▢ złotych przelewem}
+  - {id: p56_1, span: [129, 136], type: amount, label: kara umowna za naruszenie § 4 pkt 1, context: rzecz Zleceniodawcy w wysokości ▢ złotych
+      przelewem}
   - {id: p56_2, span: [147, 171], type: amount, context: Zleceniodawcy w wysokości słownie ▢ złotych przelewem}
-  - {id: p56_3, span: [227, 258], type: text, context: bankowe Zleceniodawcy o nr ▢}
+  - {id: p56_3, span: [227, 258], type: text, label: 'numer rachunku bankowego Zleceniodawcy, kara pierwsza', context: bankowe Zleceniodawcy o
+      nr ▢}
 - p: 57
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -265,9 +267,11 @@ blocks:
   text: 'Naruszenie obowiązku z § 4 pkt 3 powoduje obowiązek zapłaty przez Zleceniobiorcę kary umownej na rzecz Zleceniodawcy w wysokości ……………..
     (słownie: …………………………… ………………………………) złotych przelewem na konto bankowe Zleceniodawcy o nr ……..………………………………… …………………………………….. . '
   slots:
-  - {id: p58_1, span: [129, 136], type: amount, context: rzecz Zleceniodawcy w wysokości ▢ złotych przelewem}
+  - {id: p58_1, span: [129, 136], type: amount, label: kara umowna za naruszenie § 4 pkt 3, context: rzecz Zleceniodawcy w wysokości ▢ złotych
+      przelewem}
   - {id: p58_2, span: [147, 171], type: amount, context: Zleceniodawcy w wysokości słownie ▢ złotych przelewem}
-  - {id: p58_3, span: [227, 262], type: text, context: bankowe Zleceniodawcy o nr ▢}
+  - {id: p58_3, span: [227, 262], type: text, label: 'numer rachunku bankowego Zleceniodawcy, kara druga', context: bankowe Zleceniodawcy o nr
+      ▢}
 - {p: 59, role: spacer}
 - p: 60
   role: clause_heading

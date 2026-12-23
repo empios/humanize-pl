@@ -9,7 +9,7 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: ……………..……………… (miejscowość), ……………………….. (data udzielenia pełnomocnictwa)
   slots:
-  - {id: miejscowosc, span: [0, 13], type: place, hint: miejscowość}
+  - {id: miejscowosc, span: [0, 13], type: place, hint: miejscowość sporządzenia}
   - {id: data_udzielenia_pelnomocnictwa, span: [29, 40], type: date, hint: data udzielenia pełnomocnictwa}
   inline_hints:
   - {span: [14, 27], text: miejscowość}
@@ -28,12 +28,12 @@ blocks:
     Pełnomocnika) (PESEL: ……………………………) pełnomocnictwa do dokonania czynności ………………………………………………………….. (należy określić do podejmowania jakiej
     czynności uprawniony jest Pełnomocnik).'
   slots:
-  - {id: imie_i_nazwisko, span: [34, 49], type: person, hint: imię i nazwisko}
-  - {id: p4_2, span: [76, 87], type: pesel, context: imieniu własnym ja PESEL ▢ udzielam pełnomocnictwa}
+  - {id: imie_i_nazwisko, span: [34, 49], type: person, hint: imię i nazwisko osoby udzielającej pełnomocnictwa}
+  - {id: p4_2, span: [76, 87], type: pesel, label: PESEL osoby udzielającej pełnomocnictwa, context: imieniu własnym ja PESEL ▢ udzielam pełnomocnictwa}
   - {id: imie_i_nazwisko_pelnomocnika, span: [99, 116], type: person, hint: imię i nazwisko Pełnomocnika}
-  - {id: p4_4, span: [156, 167], type: pesel, context: własnym ja udzielam PESEL ▢ pełnomocnictwa do}
+  - {id: p4_4, span: [156, 167], type: pesel, label: PESEL Pełnomocnika, context: własnym ja udzielam PESEL ▢ pełnomocnictwa do}
   - {id: nalezy_okreslic_do_podejmowania_jakiej_czynnosci, span: [207, 231], type: text, hint: należy określić do podejmowania jakiej czynności
-      uprawniony jest Pełnomocnik}
+      uprawniony jest Pełnomocnik, label: 'czynność, do której upoważniony jest Pełnomocnik'}
   inline_hints:
   - {span: [50, 67], text: imię i nazwisko}
   - {span: [117, 147], text: imię i nazwisko Pełnomocnika}

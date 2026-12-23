@@ -56,8 +56,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 23, end: 29, italic: true}, {start: 42, end: 55, italic: true}]}
     text: 'zawarta w dniu …………….. (data) w ……………………… (miejscowość) pomiędzy:'
     slots:
-    - {id: data, span: [15, 22], type: date, hint: data}
-    - {id: miejscowosc, span: [32, 41], type: place, hint: miejscowość}
+    - {id: data, span: [15, 22], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [32, 41], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [23, 29], text: data}
     - {span: [42, 55], text: miejscowość}
@@ -80,8 +80,8 @@ document:
     text: ………………………………………………………………………………………………………
     slots:
     - {id: oznaczenie_strony_zobowiazujacej_do_zachowania_p, span: [0, 39], type: text, hint: 'oznaczenie strony zobowiązującej do zachowania poufności,
-        imię, nazwisko, adres lub firma działalności, adres siedziby, NIP lub oznaczenie spółki, adres siedziby, NIP, KRS, imię i nazwisko osoby
-        reprezentującej'}
+        imię, nazwisko, adres lub firma działalności, adres siedziby, NIP lub oznaczenie spółki, adres siedziby, NIP, KRS, imię i nazwisko osoby reprezentującej',
+        label: dane Strony A}
   - p: 7
     role: hint
     layout: {align: justify, size: 10.0, italic: true}
@@ -174,8 +174,8 @@ document:
     text: Na mocy niniejszej umowy Strona B zobowiązuje zachować w tajemnicy wszelkie informacje poufne, o których dowiedział się w związku …………………………………………………….
       (należy sprecyzować czynności wykonywane przez Stronę B, w związku z którymi powzięte zostały informację poufne)
     slots:
-    - {id: nalezy_sprecyzowac_czynnosci_wykonywane_przez_st, span: [130, 151], type: content, hint: 'należy sprecyzować czynności wykonywane przez
-        Stronę B, w związku z którymi powzięte zostały informację poufne'}
+    - {id: nalezy_sprecyzowac_czynnosci_wykonywane_przez_st, span: [130, 151], type: content, hint: 'należy sprecyzować czynności wykonywane przez Stronę
+        B, w związku z którymi powzięte zostały informację poufne', label: czynności Strony B dające dostęp do informacji poufnych}
     inline_hints:
     - {span: [152, 264], text: 'należy sprecyzować czynności wykonywane przez Stronę B, w związku z którymi powzięte zostały informację poufne'}
   - p: 31
@@ -188,7 +188,7 @@ document:
     text: ……………………………………………………………………………………… (należy wymienić informację, które będą uznawane za poufne)
     slots:
     - {id: nalezy_wymienic_informacje_ktore_beda_uznawane_z, span: [0, 33], type: content, hint: 'należy wymienić informację, które będą uznawane za
-        poufne'}
+        poufne', label: informacje uznawane za poufne}
     inline_hints:
     - {span: [34, 93], text: 'należy wymienić informację, które będą uznawane za poufne'}
   - p: 33
@@ -229,7 +229,8 @@ document:
           end: 112, italic: true}]}
     text: Obowiązek zachowania poufności obowiązuje Stronę B w okresie ………………………………….. (wskazać okres obowiązywania umowy)
     slots:
-    - {id: wskazac_okres_obowiazywania_umowy, span: [61, 76], type: text, hint: wskazać okres obowiązywania umowy}
+    - {id: wskazac_okres_obowiazywania_umowy, span: [61, 76], type: text, hint: wskazać okres obowiązywania umowy, label: okres obowiązku zachowania
+        poufności przez Stronę B}
     inline_hints:
     - {span: [77, 112], text: wskazać okres obowiązywania umowy}
   - p: 39
@@ -239,7 +240,8 @@ document:
     text: "W przypadku naruszenia przez Stronę B obowiązku zachowania tajemnicy określonego \nw niniejszej umowie, Stronie A należy się kara umowna\
       \ w wysokości ……………………. zł (słownie: ………………. złotych) (wskazać kwotę kary umownej) za każde naruszenie. "
     slots:
-    - {id: p39_1, span: [148, 157], type: amount, context: kara umowna w wysokości ▢ zł za}
+    - {id: p39_1, span: [148, 157], type: amount, label: kara umowna za naruszenie obowiązku zachowania tajemnicy, context: kara umowna w wysokości
+        ▢ zł za}
     - {id: p39_2, span: [171, 178], type: amount, hint: wskazać kwotę kary umownej, context: w wysokości zł słownie ▢ złotych za}
     inline_hints:
     - {span: [188, 216], text: wskazać kwotę kary umownej}

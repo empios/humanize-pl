@@ -54,8 +54,8 @@ document:
     layout: {align: right, indent: {first: 708}, size: 10.0}
     text: ………………., dnia …………………
     slots:
-    - {id: miejscowosc_data, span: [0, 7], type: date, hint: 'miejscowość, data'}
-    - {id: miejscowosc_data_2, span: [14, 21], type: date, hint: 'miejscowość, data'}
+    - {id: miejscowosc_data, span: [0, 7], type: date, hint: miejscowość sporządzenia}
+    - {id: miejscowosc_data_2, span: [14, 21], type: date, hint: data sporządzenia}
   - p: 2
     role: hint
     layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -84,8 +84,8 @@ document:
       wyrażam zgodę na przetwarzanie następujących kategorii moich danych osobowych (imię, nazwisko, telefon, mail, adres, dane dotyczące zdrowia)
       przez Administratora, którym jest …………………………………………………………… z siedzibą w ………………………………………………………, '
     slots:
-    - {id: p10_1, span: [600, 623], type: text, context: przez Administratora którym jest ▢ z siedzibą}
-    - {id: p10_2, span: [637, 658], type: place, context: jest z siedzibą w ▢}
+    - {id: p10_1, span: [600, 623], type: text, label: nazwa Administratora, context: przez Administratora którym jest ▢ z siedzibą}
+    - {id: p10_2, span: [637, 658], type: place, label: miejscowość siedziby Administratora, context: jest z siedzibą w ▢}
     alias: RODO
   - p: 11
     role: body

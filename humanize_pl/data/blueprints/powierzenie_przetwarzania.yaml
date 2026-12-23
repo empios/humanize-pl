@@ -55,8 +55,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 26, end: 32, italic: true}, {start: 42, end: 55, italic: true}]}
     text: 'zawarta w dniu ……………….... (data) w ……………. (miejscowość) pomiędzy:'
     slots:
-    - {id: data, span: [15, 25], type: date, hint: data}
-    - {id: miejscowosc, span: [35, 41], type: place, hint: miejscowość}
+    - {id: data, span: [15, 25], type: date, hint: data zawarcia umowy}
+    - {id: miejscowosc, span: [35, 41], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
     - {span: [26, 32], text: data}
     - {span: [42, 55], text: miejscowość}
@@ -152,8 +152,9 @@ document:
           end: 180, italic: true}]}
     text: Podmiot przetwarzający będzie przetwarzał, powierzone na podstawie umowy ............................, dane osobowe w postaci ………..……..……...........................................
     slots:
-    - {id: p24_1, span: [73, 101], type: text, context: powierzone na podstawie umowy ▢ dane osobowe}
-    - {id: p24_2, span: [126, 180], type: text, context: dane osobowe w postaci ▢}
+    - {id: p24_1, span: [73, 101], type: text, label: 'oznaczenie umowy, na podstawie której powierzono dane', context: powierzone na podstawie umowy
+        ▢ dane osobowe}
+    - {id: p24_2, span: [126, 180], type: text, label: rodzaj powierzonych danych osobowych, context: dane osobowe w postaci ▢}
   - p: 25
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 17, end: 38, bold: true}, {start: 76,
@@ -164,7 +165,7 @@ document:
       cel przetwarzania danych przez podmiot przetwarzający, np. realizacji umowy z dnia ………… nr …………… w zakresie ………………..).
     slots:
     - {id: nalezy_podac_cel_przetwarzania_danych_przez_podm, span: [116, 121], type: content, hint: 'należy podać cel przetwarzania danych przez podmiot
-        przetwarzający, np. realizacji umowy z dnia ………… nr …………… w zakresie ………………..'}
+        przetwarzający, np. realizacji umowy z dnia ………… nr …………… w zakresie ………………..', label: cel przetwarzania powierzonych danych osobowych}
     - {id: p25_2, span: [219, 223], type: date, context: realizacji umowy z dnia ▢ nr w}
     - {id: p25_3, span: [227, 232], type: text, context: umowy z dnia nr ▢ w zakresie}
     - {id: p25_4, span: [244, 252], type: text, context: dnia nr w zakresie ▢}
@@ -220,7 +221,8 @@ document:
     text: Podmiot przetwarzający po stwierdzeniu naruszenia ochrony danych osobowych bez zbędnej zwłoki zgłasza je administratorowi w ciągu ……………
       (można wskazać np. w ciągu 24 godzin).
     slots:
-    - {id: mozna_wskazac_np_w_ciagu_24_godzin, span: [130, 135], type: text, hint: można wskazać np. w ciągu 24 godzin}
+    - {id: mozna_wskazac_np_w_ciagu_24_godzin, span: [130, 135], type: text, hint: można wskazać np. w ciągu 24 godzin, label: okres na zgłoszenie naruszenia
+        ochrony danych}
     inline_hints:
     - {span: [136, 173], text: można wskazać np. w ciągu 24 godzin}
   - {p: 36, role: spacer}
@@ -249,7 +251,7 @@ document:
     text: 'Podmiot przetwarzający zobowiązuje się do usunięcia uchybień stwierdzonych podczas kontroli w terminie wskazanym przez Administratora
       danych nie dłuższym niż ……… dni. '
     slots:
-    - {id: p41_1, span: [158, 161], type: text, context: danych nie dłuższym niż ▢ dni.}
+    - {id: p41_1, span: [158, 161], type: text, label: liczba dni na usunięcie uchybień po kontroli, context: danych nie dłuższym niż ▢ dni.}
   - p: 42
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 22, bold: true}, {start: 34,
@@ -293,8 +295,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 102, end: 103, italic: true}]}
     text: Niniejsza umowa obowiązuje od dnia jej zawarcia przez czas nieokreślony/określony od …………. do ………………. .
     slots:
-    - {id: p51_1, span: [85, 90], type: date, context: czas nieokreślony określony od ▢ do}
-    - {id: p51_2, span: [94, 102], type: date, context: nieokreślony określony od do ▢}
+    - {id: p51_1, span: [85, 90], type: date, label: data początku obowiązywania umowy, context: czas nieokreślony określony od ▢ do}
+    - {id: p51_2, span: [94, 102], type: date, label: data końca obowiązywania umowy, context: nieokreślony określony od do ▢}
   - p: 52
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 67, end: 130, italic: true}]}
@@ -302,7 +304,7 @@ document:
       wypowiedzenia.
     slots:
     - {id: nalezy_wskazac_termin_trwania_wypowiedzenia_np_j, span: [63, 66], type: text, hint: należy wskazać termin trwania wypowiedzenia np. jeden
-        miesiąc}
+        miesiąc, label: okres wypowiedzenia umowy}
     inline_hints:
     - {span: [67, 130], text: należy wskazać termin trwania wypowiedzenia np. jeden miesiąc}
   - p: 53

@@ -14,8 +14,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 19, end: 38, italic: true}, {start: 53, end: 66, italic: true}]}
   text: W dniu …………………………… (dzień/miesiąc/rok) w …..…………………… (miejscowość)
   slots:
-  - {id: dzien_miesiac_rok, span: [7, 18], type: date, hint: dzień/miesiąc/rok}
-  - {id: miejscowosc, span: [41, 52], type: place, hint: miejscowość}
+  - {id: dzien_miesiac_rok, span: [7, 18], type: date, hint: data zawarcia umowy}
+  - {id: miejscowosc, span: [41, 52], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [19, 38], text: dzień/miesiąc/rok}
   - {span: [53, 66], text: miejscowość}
@@ -100,7 +100,7 @@ blocks:
   text: Przedmiotem Umowy jest sprzedaż przedsiębiorstwa prowadzonego w ramach jednoosobowej działalności gospodarczej Sprzedawcy o nazwie …………….
     (dalej jako Przedsiębiorstwo).
   slots:
-  - {id: p22_1, span: [131, 137], type: text, context: gospodarczej Sprzedawcy o nazwie ▢}
+  - {id: p22_1, span: [131, 137], type: text, label: nazwa sprzedawanego Przedsiębiorstwa, context: gospodarczej Sprzedawcy o nazwie ▢}
 - p: 23
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -125,19 +125,19 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………….
   slots:
-  - {id: p27_1, span: [0, 19], type: text, context: ▢}
+  - {id: p27_1, span: [0, 19], type: text, label: składnik sprzedawanego Przedsiębiorstwa, context: ▢}
 - p: 28
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………….
   slots:
-  - {id: p28_1, span: [0, 19], type: text, context: ▢}
+  - {id: p28_1, span: [0, 19], type: text, label: składnik sprzedawanego Przedsiębiorstwa, context: ▢}
 - p: 29
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………….
   slots:
-  - {id: p29_1, span: [0, 19], type: text, context: ▢}
+  - {id: p29_1, span: [0, 19], type: text, label: składnik sprzedawanego Przedsiębiorstwa, context: ▢}
 - p: 30
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
@@ -166,21 +166,22 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Sprzedawca sprzedaje, a Kupujący nabywa Przedsiębiorstwo za cenę ......................... zł.
   slots:
-  - {id: p36_1, span: [65, 90], type: text, context: nabywa Przedsiębiorstwo za cenę ▢ zł.}
+  - {id: p36_1, span: [65, 90], type: text, label: cena sprzedaży Przedsiębiorstwa, context: nabywa Przedsiębiorstwo za cenę ▢ zł.}
 - p: 37
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: 'Płatność ceny określonej w § 4 ust. umowy nastąpi w ………….. równych ratach płatnych do 10 dnia każdego miesiąca zaczynając od …………………… '
   slots:
-  - {id: p37_1, span: [52, 58], type: place, context: ust. umowy nastąpi w ▢ równych ratach}
-  - {id: p37_2, span: [125, 133], type: date, context: każdego miesiąca zaczynając od ▢}
+  - {id: p37_1, span: [52, 58], type: place, label: 'liczba rat, w których płatna jest cena', context: ust. umowy nastąpi w ▢ równych ratach}
+  - {id: p37_2, span: [125, 133], type: date, label: data początku płatności rat, context: każdego miesiąca zaczynając od ▢}
 - p: 38
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Raty będą wpłacane w częściach równych na rachunki bankowe ………………………………………… oraz …………………………………………………………………….
   slots:
-  - {id: p38_1, span: [59, 75], type: text, context: równych na rachunki bankowe ▢ oraz}
-  - {id: p38_2, span: [81, 108], type: text, context: na rachunki bankowe oraz ▢}
+  - {id: p38_1, span: [59, 75], type: text, label: numer rachunku bankowego dla pierwszej części raty, context: równych na rachunki bankowe ▢
+      oraz}
+  - {id: p38_2, span: [81, 108], type: text, label: numer rachunku bankowego dla drugiej części raty, context: na rachunki bankowe oraz ▢}
 - p: 39
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -204,7 +205,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Wydanie Przedsiębiorstwa nastąpi w dniu ..........................
   slots:
-  - {id: p44_1, span: [40, 66], type: date, context: Przedsiębiorstwa nastąpi w dniu ▢}
+  - {id: p44_1, span: [40, 66], type: date, label: data wydania Przedsiębiorstwa, context: Przedsiębiorstwa nastąpi w dniu ▢}
 - p: 45
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}

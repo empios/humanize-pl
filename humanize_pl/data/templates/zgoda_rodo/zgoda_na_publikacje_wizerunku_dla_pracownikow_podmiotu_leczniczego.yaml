@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: ………………………….., …………………………..
   slots:
-  - {id: miejscowosc_data, span: [0, 12], type: date, hint: 'miejscowość, data'}
-  - {id: miejscowosc_data_2, span: [14, 26], type: date, hint: 'miejscowość, data'}
+  - {id: miejscowosc_data, span: [0, 12], type: date, hint: miejscowość sporządzenia}
+  - {id: miejscowosc_data_2, span: [14, 26], type: date, hint: data sporządzenia}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -41,8 +41,10 @@ blocks:
   slots:
   - {id: dane_osoby_skladajacej_oswiadczenie_tj_imie_i_na, span: [31, 66], type: text, hint: 'dane osoby składającej oświadczenie tj. imię i nazwisko,
       nr PESEL, adres zamieszkania'}
-  - {id: p8_2, span: [297, 300], type: date, context: na nieodpłatne czasowe od ▢ do nieograniczone}
-  - {id: p8_3, span: [304, 307], type: date, context: nieodpłatne czasowe od do ▢ nieograniczone czasowo}
+  - {id: p8_2, span: [297, 300], type: date, label: data początku zgody na rozpowszechnianie wizerunku, context: na nieodpłatne czasowe od ▢ do
+      nieograniczone}
+  - {id: p8_3, span: [304, 307], type: date, label: data końca zgody na rozpowszechnianie wizerunku, context: nieodpłatne czasowe od do ▢ nieograniczone
+      czasowo}
   - {id: nazwa_podmiotu, span: [439, 450], type: text, hint: nazwa podmiotu}
   inline_hints:
   - {span: [67, 154], text: 'dane osoby składającej oświadczenie tj. imię i nazwisko, nr PESEL, adres zamieszkania'}

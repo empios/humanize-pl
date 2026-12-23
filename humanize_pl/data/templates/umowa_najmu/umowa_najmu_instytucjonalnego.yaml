@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 13, end: 32, bold: true}, {start: 50, end: 63, bold: true}]}
   text: W dniu …………… [dzień/miesiąc/rok] w …………………………………… [miejscowość]
   slots:
-  - {id: dzien_miesiac_rok, span: [7, 12], type: date, hint: dzień/miesiąc/rok}
-  - {id: miejscowosc, span: [35, 49], type: place, hint: miejscowość}
+  - {id: dzien_miesiac_rok, span: [7, 12], type: date, hint: data zawarcia umowy}
+  - {id: miejscowosc, span: [35, 49], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [13, 32], text: dzień/miesiąc/rok}
   - {span: [50, 63], text: miejscowość}
@@ -37,7 +37,7 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: …………………………………………………………………………………………………...
   slots:
-  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz, span: [0, 40], type: text, hint: imię i nazwisko/firma; miejsce zamieszkania/siedziba
+  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz, span: [0, 40], type: text, hint: imię i nazwisko/firma Wynajmującego; miejsce zamieszkania/siedziba
       i adres; nr i seria dokumentu tożsamości; PESEL/NIP}
 - p: 9
   role: hint
@@ -66,7 +66,7 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: …………………………………………………………………………………………………...
   slots:
-  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz_2, span: [0, 40], type: text, hint: imię i nazwisko/firma; miejsce zamieszkania/siedziba
+  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz_2, span: [0, 40], type: text, hint: imię i nazwisko/firma Najemcy; miejsce zamieszkania/siedziba
       i adres; nr i seria dokumentu tożsamości; PESEL/NIP}
 - p: 16
   role: hint
@@ -106,10 +106,11 @@ blocks:
     \ ............................................ [ulica, numer domu, mieszkania, kod pocztowy] o łącznej powierzchni ....... m2, składającego\
     \ się \nz ................. [należy wymienić pomieszczenia w lokalu], zwanego w treści umowy lokalem."
   slots:
-  - {id: miejscowosc_2, span: [92, 112], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [136, 180], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
-  - {id: p27_3, span: [249, 256], type: text, context: ul. o łącznej powierzchni ▢ m2 składającego}
-  - {id: nalezy_wymienic_pomieszczenia_w_lokalu, span: [281, 298], type: text, hint: należy wymienić pomieszczenia w lokalu}
+  - {id: miejscowosc_2, span: [92, 112], type: place, hint: miejscowość położenia lokalu}
+  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [136, 180], type: address, hint: 'ulica, numer i kod pocztowy lokalu'}
+  - {id: p27_3, span: [249, 256], type: text, label: powierzchnia lokalu w m2, context: ul. o łącznej powierzchni ▢ m2 składającego}
+  - {id: nalezy_wymienic_pomieszczenia_w_lokalu, span: [281, 298], type: text, hint: należy wymienić pomieszczenia w lokalu, label: pomieszczenia
+      wchodzące w skład lokalu}
   inline_hints:
   - {span: [113, 126], text: miejscowość}
   - {span: [181, 226], text: 'ulica, numer domu, mieszkania, kod pocztowy'}
@@ -120,9 +121,9 @@ blocks:
   text: Wynajmujący oświadcza, że dla lokalu opisanego w ust. 1 Sąd Rejonowy w ............ [miejscowość] Wydział .... Ksiąg Wieczystych prowadzi
     księgę wieczystą nr .............
   slots:
-  - {id: miejscowosc_3, span: [71, 83], type: place, hint: miejscowość}
-  - {id: p28_2, span: [106, 110], type: text, context: Sąd Rejonowy w Wydział ▢ Ksiąg Wieczystych}
-  - {id: p28_3, span: [158, 171], type: text, context: prowadzi księgę wieczystą nr ▢}
+  - {id: miejscowosc_3, span: [71, 83], type: place, hint: miejscowość siedziby Sądu Rejonowego}
+  - {id: p28_2, span: [106, 110], type: text, label: numer Wydziału Ksiąg Wieczystych, context: Sąd Rejonowy w Wydział ▢ Ksiąg Wieczystych}
+  - {id: p28_3, span: [158, 171], type: text, label: numer księgi wieczystej lokalu, context: prowadzi księgę wieczystą nr ▢}
   inline_hints:
   - {span: [84, 97], text: miejscowość}
 - p: 29
@@ -169,14 +170,14 @@ blocks:
   layout: {align: justify, indent: {left: 714, hanging: 357}, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Niniejsza umowa zawarta zostaje na czas określony od dnia .................. do dnia ................. .
   slots:
-  - {id: p39_1, span: [58, 76], type: date, context: czas określony od dnia ▢ do dnia}
-  - {id: p39_2, span: [85, 103], type: date, context: od dnia do dnia ▢}
+  - {id: p39_1, span: [58, 76], type: date, label: data początku najmu na czas określony, context: czas określony od dnia ▢ do dnia}
+  - {id: p39_2, span: [85, 103], type: date, label: data końca najmu na czas określony, context: od dnia do dnia ▢}
 - p: 40
   role: item
   layout: {align: justify, indent: {left: 714, hanging: 357}, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Wydanie lokalu Najemcy nastąpi w dniu ......................
   slots:
-  - {id: p40_1, span: [38, 60], type: date, context: Najemcy nastąpi w dniu ▢}
+  - {id: p40_1, span: [38, 60], type: date, label: data wydania lokalu Najemcy, context: Najemcy nastąpi w dniu ▢}
 - {p: 41, role: spacer}
 - p: 42
   role: clause_heading
@@ -187,14 +188,14 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: 'Wysokość miesięcznego czynszu za wynajem lokalu wynosi ..................... zł (słownie: ...................................... złotych).'
   slots:
-  - {id: p43_1, span: [55, 76], type: text, context: za wynajem lokalu wynosi ▢ zł}
+  - {id: p43_1, span: [55, 76], type: text, label: czynsz miesięczny za wynajem lokalu, context: za wynajem lokalu wynosi ▢ zł}
   - {id: p43_2, span: [90, 128], type: amount, context: lokalu wynosi zł słownie ▢ złotych}
 - p: 44
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Najemca zobowiązany jest uiszczać kwotę określoną w § 4 ust. 1 z góry do dnia ..... -ego każdego miesiąca.
   slots:
-  - {id: p44_1, span: [78, 83], type: date, context: z góry do dnia ▢ ego każdego}
+  - {id: p44_1, span: [78, 83], type: date, label: 'dzień miesiąca, do którego czynsz jest płatny', context: z góry do dnia ▢ ego każdego}
 - p: 45
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 108, end: 121, size: 9.0, bold: true},
@@ -244,19 +245,20 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 7), kind: decimal, src: auto, level: 0}}
   text: zaliczkę na poczet wykorzystania zimnej wody w wysokości ............/miesiąc;
   slots:
-  - {id: p54_1, span: [57, 69], type: amount, context: zimnej wody w wysokości ▢ miesiąc}
+  - {id: p54_1, span: [57, 69], type: amount, label: zaliczka miesięczna na zimną wodę, context: zimnej wody w wysokości ▢ miesiąc}
 - p: 55
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 8), kind: decimal, src: auto, level: 0}}
   text: zaliczkę na poczet wykorzystania ciepłej wody w wysokości ............/miesiąc;
   slots:
-  - {id: p55_1, span: [58, 70], type: amount, context: ciepłej wody w wysokości ▢ miesiąc}
+  - {id: p55_1, span: [58, 70], type: amount, label: zaliczka miesięczna na ciepłą wodę, context: ciepłej wody w wysokości ▢ miesiąc}
 - p: 56
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 9), kind: decimal, src: auto, level: 0}}
   text: zaliczkę na poczet centralnego ogrzewania w wysokości ........ GJ/miesiąc;
   slots:
-  - {id: p56_1, span: [54, 62], type: amount, context: centralnego ogrzewania w wysokości ▢ GJ miesiąc}
+  - {id: p56_1, span: [54, 62], type: amount, label: zaliczka miesięczna na centralne ogrzewanie w GJ, context: centralnego ogrzewania w wysokości
+      ▢ GJ miesiąc}
 - p: 57
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
@@ -267,7 +269,8 @@ blocks:
   text: W przypadku przekroczenia przez Najemcę limitów określonych w § 4 ust. 5 pkt 7-9, Najemca wpłaci brakującą kwotę na konto Wynajmującego
     w ciągu .................. dni od przekazania mu rozliczenia przez Wynajmującego.
   slots:
-  - {id: p58_1, span: [144, 162], type: text, context: konto Wynajmującego w ciągu ▢ dni od}
+  - {id: p58_1, span: [144, 162], type: text, label: liczba dni na dopłatę za przekroczone limity, context: konto Wynajmującego w ciągu ▢ dni
+      od}
 - p: 59
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}
@@ -276,7 +279,7 @@ blocks:
     \ zawarcia aneksu w formie pisemnej. Pierwsza waloryzacja nastąpi \nw …………… r., kolejne waloryzacje będą następowały w lutym każdego kolejnego\
     \ roku."
   slots:
-  - {id: p59_1, span: [343, 348], type: place, context: Pierwsza waloryzacja nastąpi w ▢ r. kolejne}
+  - {id: p59_1, span: [343, 348], type: place, label: rok pierwszej waloryzacji czynszu, context: Pierwsza waloryzacja nastąpi w ▢ r. kolejne}
 - {p: 60, role: spacer}
 - p: 61
   role: clause_heading
@@ -304,7 +307,7 @@ blocks:
   layout: {align: justify, indent: {left: 720}, size: 10.0}
   text: 'Najemca wpłaci Wynajmującemu kaucję w wysokości ........... zł (słownie: ............... złotych).'
   slots:
-  - {id: p66_1, span: [48, 59], type: amount, context: Wynajmującemu kaucję w wysokości ▢ zł}
+  - {id: p66_1, span: [48, 59], type: amount, label: kwota kaucji, context: Wynajmującemu kaucję w wysokości ▢ zł}
   - {id: p66_2, span: [73, 88], type: amount, context: w wysokości zł słownie ▢ złotych}
 - p: 67
   role: item
@@ -338,13 +341,13 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: wydania Najemcy lokalu w dniu ...............;
   slots:
-  - {id: p73_1, span: [30, 45], type: date, context: Najemcy lokalu w dniu ▢}
+  - {id: p73_1, span: [30, 45], type: date, label: 'data, w której Wynajmujący wyda lokal', context: Najemcy lokalu w dniu ▢}
 - p: 74
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: sporządzenia, przy udziale Najemcy, protokołu zdawczo-odbiorczego w dniu ...................;
   slots:
-  - {id: p74_1, span: [73, 92], type: date, context: zdawczo odbiorczego w dniu ▢}
+  - {id: p74_1, span: [73, 92], type: date, label: data protokołu zdawczo-odbiorczego lokalu, context: zdawczo odbiorczego w dniu ▢}
 - p: 75
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
@@ -397,7 +400,8 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 7), kind: decimal, src: auto, level: 0}}
   text: przestrzegania zasad współżycia społecznego oraz obowiązującego Regulaminu Spółdzielni/Wspólnoty Mieszkaniowej „..............”;
   slots:
-  - {id: p87_1, span: [112, 126], type: text, context: Regulaminu Spółdzielni Wspólnoty Mieszkaniowej ▢}
+  - {id: p87_1, span: [112, 126], type: text, label: nazwa Spółdzielni lub Wspólnoty Mieszkaniowej, context: Regulaminu Spółdzielni Wspólnoty
+      Mieszkaniowej ▢}
 - p: 88
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 8), kind: decimal, src: auto, level: 0}}
@@ -408,7 +412,7 @@ blocks:
   text: udostępniania Wynajmującemu lokalu do wglądu, przy czym Wynajmujący może dokonać wglądu jedynie w obecności Najemcy. Strony zgodnie postanawiają,
     że przeglądy będą się odbywać okresowo, nie częściej niż .............. .
   slots:
-  - {id: p89_1, span: [203, 218], type: text, context: okresowo nie częściej niż ▢}
+  - {id: p89_1, span: [203, 218], type: text, label: maksymalna częstotliwość przeglądów lokalu, context: okresowo nie częściej niż ▢}
 - p: 90
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 10), kind: decimal, src: auto, level: 0}}
@@ -448,8 +452,8 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
   text: "Pokazywanie lokalu potencjalnym najemcom odbywać się może maksymalnie jednego dnia \nw tygodniu, w godzinach od …. do …."
   slots:
-  - {id: p98_1, span: [111, 113], type: date, context: tygodniu w godzinach od ▢ do}
-  - {id: p98_2, span: [117, 119], type: date, context: w godzinach od do ▢}
+  - {id: p98_1, span: [111, 113], type: date, label: godzina rozpoczęcia pokazywania lokalu, context: tygodniu w godzinach od ▢ do}
+  - {id: p98_2, span: [117, 119], type: date, label: godzina zakończenia pokazywania lokalu, context: w godzinach od do ▢}
 - {p: 99, role: spacer}
 - p: 100
   role: clause_heading
@@ -505,7 +509,7 @@ blocks:
     odpowiednie źródło komunikacji, np. telefonicznie, poprzez SMS, mailowo itp.).'
   slots:
   - {id: nalezy_wskazac_odpowiednie_zrodlo_komunikacji_np, span: [220, 264], type: text, hint: 'należy wskazać odpowiednie źródło komunikacji,
-      np. telefonicznie, poprzez SMS, mailowo itp.'}
+      np. telefonicznie, poprzez SMS, mailowo itp.', label: sposób informowania Wynajmującego o korespondencji}
   inline_hints:
   - {span: [265, 358], text: 'należy wskazać odpowiednie źródło komunikacji, np. telefonicznie, poprzez SMS, mailowo itp.'}
 - {p: 112, role: spacer}
@@ -565,5 +569,6 @@ blocks:
   text: Oświadczenie Najemcy o poddaniu się egzekucji i zobowiązaniu do opróżnienia i wydania lokalu. Akt notarialny Rep. ..................-
     Załącznik nr 2.
   slots:
-  - {id: p132_1, span: [114, 132], type: text, context: lokalu. Akt notarialny Rep. ▢ Załącznik nr}
+  - {id: p132_1, span: [114, 132], type: text, label: numer repertorium aktu notarialnego z oświadczeniem Najemcy, context: lokalu. Akt notarialny
+      Rep. ▢ Załącznik nr}
 - {p: 133, role: spacer}

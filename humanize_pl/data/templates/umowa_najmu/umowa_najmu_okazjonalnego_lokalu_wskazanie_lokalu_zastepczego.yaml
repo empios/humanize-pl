@@ -9,8 +9,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 0, end: 14, bold: true}, {start: 14, end: 95, italic: true}]}
   text: Załącznik nr … (należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu)
   slots:
-  - {id: p0_1, span: [13, 14], type: text, hint: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu', context: Załącznik
-      nr ▢}
+  - {id: p0_1, span: [13, 14], type: text, hint: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu', label: numer
+      załącznika do umowy najmu, context: Załącznik nr ▢}
   inline_hints:
   - {span: [15, 95], text: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu'}
   optional: true
@@ -29,8 +29,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 17, end: 31, bold: true}, {start: 48, end: 54, bold: true}]}
   text: '................ [miejscowość], dnia .......... [data]'
   slots:
-  - {id: miejscowosc, span: [0, 16], type: place, hint: miejscowość}
-  - {id: data, span: [37, 47], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 16], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [37, 47], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [17, 30], text: miejscowość}
   - {span: [48, 54], text: data}
@@ -104,10 +104,10 @@ blocks:
     \ do lokalu położonego w ............ [miejscowość] przy ul. .................. [ulica, numer domu/mieszkania \ni kod pocztowy], należącego\
     \ do ............... [imię i nazwisko właściciela lokalu]."
   slots:
-  - {id: miejscowosc_2, span: [45, 54], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_i_kod_pocztowy, span: [78, 96], type: address, hint: 'ulica, numer domu/mieszkania i kod pocztowy'}
-  - {id: miejscowosc_3, span: [295, 307], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_i_kod_pocztowy_2, span: [331, 349], type: address, hint: "ulica, numer domu/mieszkania \ni kod pocztowy"}
+  - {id: miejscowosc_2, span: [45, 54], type: place, hint: miejscowość położenia wynajmowanego lokalu}
+  - {id: ulica_numer_domu_mieszkania_i_kod_pocztowy, span: [78, 96], type: address, hint: 'ulica, numer i kod pocztowy wynajmowanego lokalu'}
+  - {id: miejscowosc_3, span: [295, 307], type: place, hint: miejscowość położenia lokalu zastępczego}
+  - {id: ulica_numer_domu_mieszkania_i_kod_pocztowy_2, span: [331, 349], type: address, hint: 'ulica, numer i kod pocztowy lokalu zastępczego'}
   - {id: imie_i_nazwisko_wlasciciela_lokalu, span: [412, 427], type: date, hint: imię i nazwisko właściciela lokalu}
   inline_hints:
   - {span: [55, 68], text: miejscowość}
@@ -123,8 +123,8 @@ blocks:
     \ adresem, zobowiązuję się w terminie ..... dni od dnia powzięcia wiadomości o tym zdarzeniu, wskazać inny lokal, w którym mógłbym zamieszkać\
     \ \nw przypadku wykonania egzekucji obowiązku opróżnienia lokalu, stanowiącego przedmiot Umowy najmu."
   slots:
-  - {id: p23_1, span: [65, 69], type: date, context: Umową najmu z dnia ▢ w przypadku}
-  - {id: p23_2, span: [172, 177], type: text, context: zobowiązuję się w terminie ▢ dni od}
+  - {id: p23_1, span: [65, 69], type: date, label: data zawarcia umowy najmu, context: Umową najmu z dnia ▢ w przypadku}
+  - {id: p23_2, span: [172, 177], type: text, label: liczba dni na wskazanie innego lokalu, context: zobowiązuję się w terminie ▢ dni od}
 - {p: 24, role: spacer}
 - p: 25
   role: blank_line

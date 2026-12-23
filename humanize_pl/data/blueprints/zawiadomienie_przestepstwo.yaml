@@ -53,8 +53,8 @@ document:
     layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 17, end: 30, italic: true}, {start: 52, end: 58, italic: true}]}
     text: '................ (miejscowość), dnia .............. (data)'
     slots:
-    - {id: miejscowosc, span: [0, 16], type: place, hint: miejscowość}
-    - {id: data, span: [37, 51], type: date, hint: data}
+    - {id: miejscowosc, span: [0, 16], type: place, hint: miejscowość sporządzenia}
+    - {id: data, span: [37, 51], type: date, hint: data sporządzenia}
     inline_hints:
     - {span: [17, 30], text: miejscowość}
     - {span: [52, 58], text: data}
@@ -120,7 +120,8 @@ document:
       (dane osoby, która popełniła przestępstwo), polegającego na ………………………………………………………………………………………………………………………… …………………………………………………………………………………………………………………………………………………
     slots:
     - {id: dane_osoby_ktora_popelnila_przestepstwo, span: [112, 155], type: person, hint: 'dane osoby, która popełniła przestępstwo'}
-    - {id: p13_2, span: [216, 318], type: text, context: przestępstwa przez polegającego na ▢}
+    - {id: p13_2, span: [216, 318], type: text, label: 'opis czynu, o którego popełnieniu się zawiadamia', context: przestępstwa przez polegającego
+        na ▢}
     inline_hints:
     - {span: [156, 198], text: 'dane osoby, która popełniła przestępstwo'}
   - {p: 14, role: spacer}
@@ -133,7 +134,7 @@ document:
     layout: {align: justify, size: 10.0}
     text: '.....................................................................................................................................................'
     slots:
-    - {id: p16_1, span: [0, 149], type: text, context: ▢}
+    - {id: p16_1, span: [0, 149], type: text, label: uzasadnienie zawiadomienia o przestępstwie, context: ▢}
   - p: 17
     role: blank_line
     layout: {align: justify, size: 10.0}
@@ -170,7 +171,7 @@ document:
     text: '.....................................................................................................................................................
       . (należy szczegółowo opisać całe zdarzenie)'
     slots:
-    - {id: p22_1, span: [0, 150], type: text, hint: należy szczegółowo opisać całe zdarzenie, context: ▢}
+    - {id: p22_1, span: [0, 150], type: text, hint: należy szczegółowo opisać całe zdarzenie, label: uzasadnienie, context: ▢}
     inline_hints:
     - {span: [152, 194], text: należy szczegółowo opisać całe zdarzenie}
   - {p: 23, role: spacer}

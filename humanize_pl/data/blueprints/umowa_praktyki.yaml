@@ -53,8 +53,8 @@ document:
     layout: {align: justify, size: 10.0, spans: [{start: 17, end: 30, italic: true}, {start: 46, end: 52, italic: true}]}
     text: Zawarta w ……………… (miejscowość) dnia ……..…………. (data)
     slots:
-    - {id: miejscowosc, span: [10, 16], type: place, hint: miejscowość}
-    - {id: data, span: [36, 45], type: date, hint: data}
+    - {id: miejscowosc, span: [10, 16], type: place, hint: miejscowość zawarcia umowy}
+    - {id: data, span: [36, 45], type: date, hint: data zawarcia umowy}
     inline_hints:
     - {span: [17, 30], text: miejscowość}
     - {span: [46, 52], text: data}
@@ -100,12 +100,12 @@ document:
     text: '………………………………………………………………………………………………, zamieszkałym/ą w …………………., urodzonym/ą w dniu ………………… w …………………………, posiadającym/ą numer PESEL:
       …………….., legitymującym/ą się dowodem osobistym seria i numer: ………………………….………………'
     slots:
-    - {id: p13_1, span: [0, 36], type: text, context: ▢ zamieszkałym ą}
-    - {id: p13_2, span: [55, 63], type: place, context: zamieszkałym ą w ▢ urodzonym ą}
-    - {id: p13_3, span: [84, 91], type: date, context: urodzonym ą w dniu ▢ w posiadającym}
-    - {id: p13_4, span: [94, 104], type: place, context: ą w dniu w ▢ posiadającym ą}
-    - {id: p13_5, span: [134, 141], type: pesel, context: posiadającym ą numer PESEL ▢ legitymującym ą}
-    - {id: p13_6, span: [196, 213], type: text, context: osobistym seria i numer ▢}
+    - {id: p13_1, span: [0, 36], type: text, label: imię i nazwisko Praktykanta, context: ▢ zamieszkałym ą}
+    - {id: p13_2, span: [55, 63], type: place, label: miejscowość zamieszkania Praktykanta, context: zamieszkałym ą w ▢ urodzonym ą}
+    - {id: p13_3, span: [84, 91], type: date, label: data urodzenia Praktykanta, context: urodzonym ą w dniu ▢ w posiadającym}
+    - {id: p13_4, span: [94, 104], type: place, label: miejscowość urodzenia Praktykanta, context: ą w dniu w ▢ posiadającym ą}
+    - {id: p13_5, span: [134, 141], type: pesel, label: PESEL Praktykanta, context: posiadającym ą numer PESEL ▢ legitymującym ą}
+    - {id: p13_6, span: [196, 213], type: text, label: seria i numer dowodu osobistego Praktykanta, context: osobistym seria i numer ▢}
     alternatives: 5
   - {p: 14, role: spacer}
   - p: 15
@@ -150,7 +150,8 @@ document:
     text: Przyjmujący na praktykę przyjmuje Praktykanta na praktykę celem ułatwienia uzyskania doświadczenia i nabycia umiejętności niezbędnych
       do wykonywania pracy w charakterze …………….…………….. .
     slots:
-    - {id: p24_1, span: [169, 183], type: content, context: wykonywania pracy w charakterze ▢}
+    - {id: p24_1, span: [169, 183], type: content, label: 'charakter pracy, do której przygotowuje praktyka', context: wykonywania pracy w charakterze
+        ▢}
   - {p: 25, role: spacer}
   - p: 26
     role: clause_heading
@@ -165,19 +166,19 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: rodzaj pracy .…………………………………………………………………………………
     slots:
-    - {id: p28_1, span: [13, 45], type: content, context: rodzaj pracy ▢}
+    - {id: p28_1, span: [13, 45], type: content, label: rodzaj pracy Praktykanta, context: rodzaj pracy ▢}
   - p: 29
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: miejsce odbywania praktyki …………………………………………………………………
     slots:
-    - {id: p29_1, span: [27, 52], type: text, context: miejsce odbywania praktyki ▢}
+    - {id: p29_1, span: [27, 52], type: text, label: miejsce odbywania praktyki, context: miejsce odbywania praktyki ▢}
   - p: 30
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
     text: tygodniowy wymiar czasu pracy …………………………………………………………….
     slots:
-    - {id: p30_1, span: [30, 54], type: text, context: tygodniowy wymiar czasu pracy ▢}
+    - {id: p30_1, span: [30, 54], type: text, label: tygodniowy wymiar czasu pracy Praktykanta, context: tygodniowy wymiar czasu pracy ▢}
   - p: 31
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
@@ -187,13 +188,13 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
     text: data rozpoczęcia praktyki ……………………………………………………………………
     slots:
-    - {id: p32_1, span: [26, 52], type: text, context: data rozpoczęcia praktyki ▢}
+    - {id: p32_1, span: [26, 52], type: text, label: data rozpoczęcia praktyki, context: data rozpoczęcia praktyki ▢}
   - p: 33
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 6), kind: decimal, src: auto, level: 0}}
     text: czas trwania praktyki .………………………………………………………………………..
     slots:
-    - {id: p33_1, span: [22, 52], type: text, context: czas trwania praktyki ▢}
+    - {id: p33_1, span: [22, 52], type: text, label: okres trwania praktyki, context: czas trwania praktyki ▢}
   - {p: 34, role: spacer}
   - p: 35
     role: clause_heading

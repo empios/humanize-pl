@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: …………………, dnia …………………………
   slots:
-  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: 'miejscowość, data sporządzenia pisma'}
-  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: 'miejscowość, data sporządzenia pisma'}
+  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: miejscowość sporządzenia}
+  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: data sporządzenia}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -90,9 +90,10 @@ blocks:
   slots:
   - {id: imie_i_nazwisko_dziecka, span: [31, 47], type: person, hint: imię i nazwisko dziecka}
   - {id: data_urodzin, span: [81, 92], type: date, hint: data urodzin}
-  - {id: p18_3, span: [264, 290], type: text, context: urlopu macierzyńskiego w wymiarze ▢ tygodni począwszy}
-  - {id: p18_4, span: [318, 344], type: date, context: tygodni począwszy od dnia ▢ do dnia}
-  - {id: p18_5, span: [353, 383], type: date, context: od dnia do dnia ▢}
+  - {id: p18_3, span: [264, 290], type: text, label: liczba tygodni wnioskowanego urlopu macierzyńskiego, context: urlopu macierzyńskiego w wymiarze
+      ▢ tygodni począwszy}
+  - {id: p18_4, span: [318, 344], type: date, label: data początku urlopu macierzyńskiego, context: tygodni począwszy od dnia ▢ do dnia}
+  - {id: p18_5, span: [353, 383], type: date, label: data końca urlopu macierzyńskiego, context: od dnia do dnia ▢}
   inline_hints:
   - {span: [48, 73], text: imię i nazwisko dziecka}
   - {span: [93, 107], text: data urodzin}
@@ -102,7 +103,8 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Oświadczam, że do tej pory wykorzystałam z tego tytułu .............................. tygodni urlopu macierzyńskiego.
   slots:
-  - {id: p20_1, span: [55, 85], type: text, context: wykorzystałam z tego tytułu ▢ tygodni urlopu}
+  - {id: p20_1, span: [55, 85], type: text, label: liczba tygodni wykorzystanego już urlopu macierzyńskiego, context: wykorzystałam z tego tytułu
+      ▢ tygodni urlopu}
 - {p: 21, role: spacer}
 - {p: 22, role: spacer}
 - {p: 23, role: spacer}

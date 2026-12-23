@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: …………………, dnia …………………………
   slots:
-  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: 'miejscowość, data sporządzenia pisma'}
-  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: 'miejscowość, data sporządzenia pisma'}
+  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: miejscowość sporządzenia}
+  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: data sporządzenia}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -108,7 +108,8 @@ blocks:
   text: Jednocześnie informuję, że dotychczas nie korzystałam / korzystałam z urlopu wychowawczego na wymienione dziecko przez okres ………………………….,
     wykorzystując część urlopu wychowawczego (należy wybrać odpowiednie).
   slots:
-  - {id: p20_1, span: [125, 136], type: text, context: wymienione dziecko przez okres ▢ wykorzystując część}
+  - {id: p20_1, span: [125, 136], type: text, label: okres wykorzystanego już urlopu wychowawczego na to dziecko, context: wymienione dziecko
+      przez okres ▢ wykorzystując część}
 - {p: 21, role: spacer}
 - {p: 22, role: spacer}
 - {p: 23, role: spacer}

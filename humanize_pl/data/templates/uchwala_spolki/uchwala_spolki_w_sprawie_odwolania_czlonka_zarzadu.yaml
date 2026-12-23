@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: ……………………………, dnia …………………… r.
   slots:
-  - {id: miejscowosc_i_data, span: [0, 11], type: place_date, hint: miejscowość i data}
-  - {id: miejscowosc_i_data_2, span: [18, 26], type: place_date, hint: miejscowość i data}
+  - {id: miejscowosc_i_data, span: [0, 11], type: place_date, hint: miejscowość sporządzenia}
+  - {id: miejscowosc_i_data_2, span: [18, 26], type: place_date, hint: data sporządzenia}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -23,20 +23,20 @@ blocks:
   layout: {align: center, size: 12.0, bold: true}
   text: UCHWAŁA nr …………………
   slots:
-  - {id: p3_1, span: [11, 18], type: text, context: UCHWAŁA nr ▢}
+  - {id: p3_1, span: [11, 18], type: text, label: numer uchwały, context: UCHWAŁA nr ▢}
 - p: 4
   role: body
   layout: {align: center, size: 12.0, bold: true}
   text: z dnia ………………………
   slots:
-  - {id: p4_1, span: [7, 16], type: date, context: z dnia ▢}
+  - {id: p4_1, span: [7, 16], type: date, label: data podjęcia uchwały, context: z dnia ▢}
 - p: 5
   role: body
   layout: {align: center, size: 12.0, bold: true}
   text: 'Wspólników Spółki ……………………………… '
   slots:
-  - {id: p5_1, span: [18, 30], type: text, hint: należy wskazać nazwę spółki oraz jej formę prawną np. z ograniczoną odpowiedzialnością, context: Wspólników
-      Spółki ▢}
+  - {id: p5_1, span: [18, 30], type: text, hint: należy wskazać nazwę spółki oraz jej formę prawną np. z ograniczoną odpowiedzialnością, label: nazwa
+      Spółki wraz z formą prawną, context: Wspólników Spółki ▢}
 - p: 6
   role: body
   layout: {align: center, size: 12.0, bold: true}
@@ -58,9 +58,9 @@ blocks:
   text: Zgromadzenie wspólników odwołuje ze skutkiem natychmiastowym/ z dniem ………………. r. ……………………………….. (wskazać imię i nazwisko członka zarządu
     wraz z jego adresem), z funkcji Członka Zarządu.
   slots:
-  - {id: p10_1, span: [70, 77], type: text, context: skutkiem natychmiastowym z dniem ▢ r. z}
+  - {id: p10_1, span: [70, 77], type: text, label: data odwołania Członka Zarządu, context: skutkiem natychmiastowym z dniem ▢ r. z}
   - {id: wskazac_imie_i_nazwisko_czlonka_zarzadu_wraz_z_j, span: [81, 95], type: date, hint: wskazać imię i nazwisko członka zarządu wraz z jego
-      adresem}
+      adresem, label: 'imię, nazwisko i adres odwoływanego Członka Zarządu'}
   inline_hints:
   - {span: [96, 157], text: wskazać imię i nazwisko członka zarządu wraz z jego adresem}
 - {p: 11, role: spacer}
@@ -83,8 +83,8 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Uchwała została podjęta w głosowaniu tajnym jednogłośnie/za uchwałą oddano ……… głosów za, ……… głosów przeciw.
   slots:
-  - {id: p16_1, span: [75, 78], type: text, context: jednogłośnie za uchwałą oddano ▢ głosów za}
-  - {id: p16_2, span: [90, 93], type: text, context: uchwałą oddano głosów za ▢ głosów przeciw.}
+  - {id: p16_1, span: [75, 78], type: text, label: liczba głosów za uchwałą, context: jednogłośnie za uchwałą oddano ▢ głosów za}
+  - {id: p16_2, span: [90, 93], type: text, label: liczba głosów przeciw uchwale, context: uchwałą oddano głosów za ▢ głosów przeciw.}
 - {p: 17, role: spacer}
 - {p: 18, role: spacer}
 - p: 19

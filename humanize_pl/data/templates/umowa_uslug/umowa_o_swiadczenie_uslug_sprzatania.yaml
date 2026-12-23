@@ -14,8 +14,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 23, end: 29, italic: true}, {start: 40, end: 53, italic: true}]}
   text: 'Zawarta w dniu ………………… (data) w ………………… (miejscowość), '
   slots:
-  - {id: data, span: [15, 22], type: date, hint: data}
-  - {id: miejscowosc, span: [32, 39], type: place, hint: miejscowość}
+  - {id: data, span: [15, 22], type: date, hint: data zawarcia umowy}
+  - {id: miejscowosc, span: [32, 39], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [23, 29], text: data}
   - {span: [40, 53], text: miejscowość}
@@ -95,7 +95,8 @@ blocks:
   text: Przedmiotem umowy jest świadczenie usług sprzątania nieruchomości położonej przy ul. …………………………… (zwanej dalej Nieruchomością) przez Zleceniobiorcę
     na rzecz Zleceniodawcy.
   slots:
-  - {id: p22_1, span: [85, 96], type: address, context: nieruchomości położonej przy ul. ▢ przez Zleceniobiorcę}
+  - {id: p22_1, span: [85, 96], type: address, label: ulica i numer sprzątanej nieruchomości, context: nieruchomości położonej przy ul. ▢ przez
+      Zleceniobiorcę}
   alias: Nieruchomością
 - {p: 23, role: spacer}
 - p: 24
@@ -113,7 +114,7 @@ blocks:
     ich wymienieniem),
   slots:
   - {id: nalezy_wskazac_czy_sprzatanie_ma_obejmowac_cala, span: [13, 27], type: place, hint: 'należy wskazać, czy sprzątanie ma obejmować całą
-      nieruchomość, czy też poszczególne jej pomieszczenia z konkretnym ich wymienieniem'}
+      nieruchomość, czy też poszczególne jej pomieszczenia z konkretnym ich wymienieniem', label: zakres pomieszczeń nieruchomości objętych sprzątaniem}
   inline_hints:
   - {span: [28, 161], text: 'należy wskazać, czy sprzątanie ma obejmować całą nieruchomość, czy też poszczególne jej pomieszczenia z konkretnym
       ich wymienieniem'}
@@ -122,7 +123,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
   text: '………………………………………………………… (miejsce na inne zobowiązania stron). '
   slots:
-  - {id: miejsce_na_inne_zobowiazania_stron, span: [0, 22], type: place, hint: miejsce na inne zobowiązania stron}
+  - {id: miejsce_na_inne_zobowiazania_stron, span: [0, 22], type: place, hint: miejsce na inne zobowiązania stron, label: inne zobowiązania Zleceniobiorcy}
   inline_hints:
   - {span: [23, 59], text: miejsce na inne zobowiązania stron}
 - p: 28
@@ -182,8 +183,9 @@ blocks:
   text: "Wynagrodzenie za usługę Zleceniobiorca będzie otrzymywał przelewem na konto bankowe \no numerze …………………………………….. w terminie do ……… dnia\
     \ miesiąca kolejnego."
   slots:
-  - {id: p39_1, span: [95, 111], type: text, context: konto bankowe o numerze ▢ w terminie}
-  - {id: p39_2, span: [126, 129], type: date, context: numerze w terminie do ▢ dnia miesiąca}
+  - {id: p39_1, span: [95, 111], type: text, label: numer rachunku bankowego Zleceniobiorcy, context: konto bankowe o numerze ▢ w terminie}
+  - {id: p39_2, span: [126, 129], type: date, label: 'dzień miesiąca, do którego płatne jest wynagrodzenie', context: numerze w terminie do ▢
+      dnia miesiąca}
 - p: 40
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

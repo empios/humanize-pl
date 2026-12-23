@@ -59,8 +59,8 @@ document:
     layout: {align: justify, size: 10.0}
     text: 'zawarta w ………………. w dniu ……………………….. roku, pomiędzy:'
     slots:
-    - {id: p3_1, span: [10, 17], type: place, context: zawarta w ▢ w dniu}
-    - {id: p3_2, span: [25, 36], type: date, context: zawarta w w dniu ▢ roku pomiędzy}
+    - {id: p3_1, span: [10, 17], type: place, label: miejscowość zawarcia umowy, context: zawarta w ▢ w dniu}
+    - {id: p3_2, span: [25, 36], type: date, label: data zawarcia umowy, context: zawarta w w dniu ▢ roku pomiędzy}
   - {p: 4, role: spacer}
   - p: 5
     role: blank_line
@@ -140,8 +140,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: 'Miejscem przechowywania dokumentacji medycznej będzie budynek przy ul. ………………………… w ………………………. '
     slots:
-    - {id: p26_1, span: [71, 81], type: address, context: będzie budynek przy ul. ▢ w}
-    - {id: p26_2, span: [84, 94], type: place, context: budynek przy ul. w ▢}
+    - {id: p26_1, span: [71, 81], type: address, label: ulica i numer budynku przechowywania dokumentacji, context: będzie budynek przy ul. ▢ w}
+    - {id: p26_2, span: [84, 94], type: place, label: miejscowość przechowywania dokumentacji medycznej, context: budynek przy ul. w ▢}
   - p: 27
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 63, end: 74, bold: true}]}
@@ -151,7 +151,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
     text: Strony ustalają termin przejęcia dokumentów na dzień ……………………………..
     slots:
-    - {id: p28_1, span: [53, 66], type: date, context: przejęcia dokumentów na dzień ▢}
+    - {id: p28_1, span: [53, 66], type: date, label: data przejęcia dokumentów, context: przejęcia dokumentów na dzień ▢}
   - p: 29
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 12, bold: true}, {start: 259,
@@ -169,7 +169,7 @@ document:
           end: 79, bold: true}]}
     text: Przechowawca za czynności określone w niniejszej umowie otrzyma od Składającego jednorazowe wynagrodzenie w wysokości ………………………...
     slots:
-    - {id: p32_1, span: [118, 130], type: amount, context: jednorazowe wynagrodzenie w wysokości ▢}
+    - {id: p32_1, span: [118, 130], type: amount, label: wynagrodzenie jednorazowe Przechowawcy, context: jednorazowe wynagrodzenie w wysokości ▢}
   - p: 33
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 12, bold: true}]}

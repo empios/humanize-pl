@@ -14,8 +14,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 42, end: 48, italic: true}, {start: 76, end: 91, italic: true}]}
   text: 'Zawarta dnia ............................ (data) w ………..................... (miejscowość), pomiędzy:'
   slots:
-  - {id: data, span: [13, 41], type: date, hint: data}
-  - {id: miejscowosc, span: [51, 75], type: place, hint: miejscowość}
+  - {id: data, span: [13, 41], type: date, hint: data zawarcia umowy}
+  - {id: miejscowosc, span: [51, 75], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [42, 48], text: data}
   - {span: [76, 89], text: miejscowość}
@@ -79,7 +79,8 @@ blocks:
   text: Wynajmujący oświadcza, że jest właścicielem nieruchomości ………………… (rodzaj nieruchomości, np. gruntowej) położonej …………………………… (adres położenia
     nieruchomości), działka ewidencyjna nr ………………… (nr działki ewidencyjnej), zwanej w treści umowy Nieruchomością.
   slots:
-  - {id: rodzaj_nieruchomosci_np_gruntowej, span: [58, 65], type: text, hint: 'rodzaj nieruchomości, np. gruntowej'}
+  - {id: rodzaj_nieruchomosci_np_gruntowej, span: [58, 65], type: text, hint: 'rodzaj nieruchomości, np. gruntowej', label: rodzaj wynajmowanej
+      nieruchomości}
   - {id: adres_polozenia_nieruchomosci, span: [114, 125], type: address, hint: adres położenia nieruchomości}
   - {id: nr_dzialki_ewidencyjnej, span: [182, 189], type: text, hint: nr działki ewidencyjnej}
   inline_hints:
@@ -133,14 +134,14 @@ blocks:
   text: Wynajmujący zobowiązuje się wydać Najemcy Nieruchomość nie później niż w ciągu ........... dni kalendarzowych od daty zawarcia niniejszej
     umowy.
   slots:
-  - {id: p29_1, span: [79, 90], type: text, context: później niż w ciągu ▢ dni kalendarzowych}
+  - {id: p29_1, span: [79, 90], type: text, label: liczba dni na wydanie Nieruchomości Najemcy, context: później niż w ciągu ▢ dni kalendarzowych}
 - p: 30
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: 'Najemca zobowiązuje się zwrócić Wynajmującemu Nieruchomość nie później niż w ciągu ........... dni kalendarzowych od daty wygaśnięcia
     lub rozwiązania niniejszej umowy z jakiegokolwiek powodu. '
   slots:
-  - {id: p30_1, span: [83, 94], type: text, context: później niż w ciągu ▢ dni kalendarzowych}
+  - {id: p30_1, span: [83, 94], type: text, label: liczba dni na zwrot Nieruchomości Wynajmującemu, context: później niż w ciągu ▢ dni kalendarzowych}
 - p: 31
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 132, end: 141, bold: true}, {
@@ -191,7 +192,7 @@ blocks:
     wymaga zawarcia aneksu w formie pisemnej. Pierwsza waloryzacja nastąpi w …………… r., kolejne waloryzacje będą następowały w lutym każdego kolejnego
     roku.
   slots:
-  - {id: p39_1, span: [347, 352], type: place, context: Pierwsza waloryzacja nastąpi w ▢ r. kolejne}
+  - {id: p39_1, span: [347, 352], type: place, label: rok pierwszej waloryzacji czynszu, context: Pierwsza waloryzacja nastąpi w ▢ r. kolejne}
 - {p: 40, role: spacer}
 - p: 41
   role: clause_heading
@@ -218,7 +219,8 @@ blocks:
   text: Jeżeli umowa nie została zawarta na czas oznaczony, każda ze Stron może wypowiedzieć umowę z zachowaniem ………- miesięcznego okresu wypowiedzenia
     ze skutkiem na koniec miesiąca.
   slots:
-  - {id: p44_1, span: [105, 108], type: text, context: wypowiedzieć umowę z zachowaniem ▢ miesięcznego okresu}
+  - {id: p44_1, span: [105, 108], type: text, label: liczba miesięcy wypowiedzenia umowy na czas nieoznaczony, context: wypowiedzieć umowę z zachowaniem
+      ▢ miesięcznego okresu}
 - p: 45
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -226,7 +228,8 @@ blocks:
     ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie umowy, w szczególności takich
     jak: '
   slots:
-  - {id: p45_1, span: [101, 104], type: text, context: wypowiedzieć umowę z zachowaniem ▢ miesięcznego okresu}
+  - {id: p45_1, span: [101, 104], type: text, label: liczba miesięcy wypowiedzenia umowy na czas oznaczony, context: wypowiedzieć umowę z zachowaniem
+      ▢ miesięcznego okresu}
 - p: 46
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}

@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 9, end: 22, italic: true}, {start: 37, end: 43, italic: true}]}
   text: …………………… (miejscowość), dnia …………….. (data)
   slots:
-  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość}
-  - {id: data, span: [29, 36], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [29, 36], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [9, 22], text: miejscowość}
   - {span: [37, 43], text: data}
@@ -103,7 +103,7 @@ blocks:
   - {id: postanowienie_umowy_dotyczace_wypowiedzenia_umow, span: [48, 53], type: text, hint: postanowienie umowy dotyczące wypowiedzenia umowy}
   - {id: dzien_zawarcia_umowy, span: [119, 130], type: date, hint: dzień zawarcia umowy}
   - {id: okres_wskazany_w_umowie_zlecenie, span: [196, 205], type: text, hint: okres wskazany w umowie zlecenie}
-  - {id: data_2, span: [320, 328], type: date, hint: data}
+  - {id: data_2, span: [320, 328], type: date, hint: data rozwiązania umowy zlecenia}
   inline_hints:
   - {span: [54, 105], text: postanowienie umowy dotyczące wypowiedzenia umowy}
   - {span: [131, 153], text: dzień zawarcia umowy}

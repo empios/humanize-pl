@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 9, end: 22, italic: true}, {start: 37, end: 43, italic: true}]}
   text: …………………… (miejscowość), dnia …………….. (data)
   slots:
-  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość}
-  - {id: data, span: [29, 36], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [29, 36], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [9, 22], text: miejscowość}
   - {span: [37, 43], text: data}
@@ -81,13 +81,13 @@ blocks:
   slots:
   - {id: w_tym_miejscu_nalezy_wskazac_warunki_umowy_o_pra, span: [53, 69], type: text, hint: 'w tym miejscu należy wskazać warunki umowy o pracę
       podlegające wypowiedzeniu, np. stanowisko pracy, miejsce pracy, wynagrodzenie zasadnicze – informacje należy uzupełnić o dane z pierwotnej
-      umowy o pracę'}
+      umowy o pracę', label: oznaczenie pracodawcy}
   - {id: w_tym_miejscu_nalezy_wskazac_warunki_umowy_o_pra_2, span: [145, 156], type: date, hint: 'w tym miejscu należy wskazać warunki umowy o
       pracę podlegające wypowiedzeniu, np. stanowisko pracy, miejsce pracy, wynagrodzenie zasadnicze – informacje należy uzupełnić o dane z pierwotnej
-      umowy o pracę'}
+      umowy o pracę', label: data zawarcia zmienianej umowy o pracę}
   - {id: w_tym_miejscu_nalezy_wskazac_warunki_umowy_o_pra_3, span: [219, 385], type: text, hint: 'w tym miejscu należy wskazać warunki umowy o
       pracę podlegające wypowiedzeniu, np. stanowisko pracy, miejsce pracy, wynagrodzenie zasadnicze – informacje należy uzupełnić o dane z pierwotnej
-      umowy o pracę'}
+      umowy o pracę', label: warunki umowy o pracę podlegające wypowiedzeniu}
   inline_hints:
   - {span: [70, 93], text: oznaczenie pracodawcy}
   - {span: [157, 197], text: data zawarcia zmienianej umowy o pracę}
@@ -107,7 +107,7 @@ blocks:
   slots:
   - {id: dlugosc_okresu_wypowiedzenia_wynikajaca_z_umowy, span: [14, 27], type: text, hint: długość okresu wypowiedzenia wynikająca z umowy/okresu
       zatrudnienia}
-  - {id: data_2, span: [120, 136], type: date, hint: data}
+  - {id: data_2, span: [120, 136], type: date, hint: data upływu okresu wypowiedzenia}
   inline_hints:
   - {span: [28, 97], text: długość okresu wypowiedzenia wynikająca z umowy/okresu zatrudnienia}
   - {span: [137, 143], text: data}
@@ -117,7 +117,7 @@ blocks:
   text: Przyczyną wypowiedzenia dotychczasowych warunków umowy o pracę jest ……………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………….
   slots:
   - {id: w_tym_miejscu_nalezy_wskazac_przyczyny_wypowiedz, span: [68, 234], type: text, hint: w tym miejscu należy wskazać przyczyny wypowiedzenia
-      dotychczasowych warunków umowy o pracę}
+      dotychczasowych warunków umowy o pracę, label: przyczyna wypowiedzenia dotychczasowych warunków umowy o pracę}
 - p: 17
   role: hint
   layout: {align: justify, size: 10.0, italic: true}
@@ -133,10 +133,10 @@ blocks:
   slots:
   - {id: w_tym_miejscu_nalezy_wskazac_proponowane_warunki, span: [45, 55], type: date, hint: 'w tym miejscu należy wskazać proponowane warunki
       umowy o pracę podlegające zmianie, np. stanowisko pracy, miejsce pracy, wynagrodzenie zasadnicze – informacje należy uzupełnić o dane z
-      nowej umowy'}
+      nowej umowy', label: data początku obowiązywania nowych warunków pracy}
   - {id: w_tym_miejscu_nalezy_wskazac_proponowane_warunki_2, span: [159, 325], type: text, hint: 'w tym miejscu należy wskazać proponowane warunki
       umowy o pracę podlegające zmianie, np. stanowisko pracy, miejsce pracy, wynagrodzenie zasadnicze – informacje należy uzupełnić o dane z
-      nowej umowy'}
+      nowej umowy', label: proponowane nowe warunki umowy o pracę}
   inline_hints:
   - {span: [56, 113], text: dzień następujący po ostatnim dniu okresu wypowiedzenia}
 - p: 20
@@ -158,7 +158,7 @@ blocks:
   text: Jeżeli Pani/Pan przed upływem połowy okresu wypowiedzenia, tj. do dnia …………………………………….. (data), nie złoży oświadczenia o odmowie przyjęcia
     nowych warunków umowy o pracę, będzie to równoznaczne z wyrażeniem zgody na proponowaną zmianę warunków umowy.
   slots:
-  - {id: data_3, span: [71, 87], type: date, hint: data}
+  - {id: data_3, span: [71, 87], type: date, hint: data upływu połowy okresu wypowiedzenia}
   inline_hints:
   - {span: [88, 94], text: data}
 - p: 25
@@ -167,7 +167,7 @@ blocks:
   text: W razie odmowy przyjęcia przez Panią/Pana zaproponowanych warunków umowy o pracę, umowa rozwiąże się wraz z upływem okresu wypowiedzenia,
     tj. z dniem ……………………………………………………. (data)
   slots:
-  - {id: data_4, span: [150, 171], type: date, hint: data}
+  - {id: data_4, span: [150, 171], type: date, hint: data rozwiązania umowy w razie odmowy nowych warunków}
   inline_hints:
   - {span: [172, 178], text: data}
 - {p: 26, role: spacer}
@@ -178,7 +178,7 @@ blocks:
   text: 'Jednocześnie informuje, iż w terminie 21 dni od dnia doręczenia niniejszego pisma przysługuje Pani/Panu prawo do wniesienia odwołania
     do Sądu Pracy – Sądu Rejonowego w ……………………… (miejscowość) Wydział ………… (numer wydziału), ul. ………………………………………………… (adres sądu). '
   slots:
-  - {id: miejscowosc_2, span: [168, 177], type: place, hint: miejscowość}
+  - {id: miejscowosc_2, span: [168, 177], type: place, hint: miejscowość siedziby sądu pracy}
   - {id: numer_wydzialu, span: [200, 204], type: text, hint: numer wydziału}
   - {id: adres_sadu, span: [227, 246], type: address, hint: adres sądu}
   inline_hints:

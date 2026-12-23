@@ -9,8 +9,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 0, end: 14, bold: true}, {start: 15, end: 95, italic: true}]}
   text: Załącznik nr … (należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu)
   slots:
-  - {id: p0_1, span: [13, 14], type: text, hint: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu', context: Załącznik
-      nr ▢}
+  - {id: p0_1, span: [13, 14], type: text, hint: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu', label: numer
+      załącznika do umowy najmu, context: Załącznik nr ▢}
   inline_hints:
   - {span: [15, 95], text: 'należy wskazać właściwy nr załącznika, odpowiednio dla postanowień umowy najmu'}
   optional: true
@@ -50,12 +50,12 @@ blocks:
     ………................. [ulica, numer domu, mieszkania, kod pocztowy], wyrażam zgodę na przeniesienie oraz zamieszkanie Najemcy oraz  osób z
     nim zamieszkujących w należącym do mnie lokalu, wskazanym w niniejszym oświadczeniu. '
   slots:
-  - {id: miejscowosc, span: [63, 70], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [93, 106], type: text, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {id: miejscowosc, span: [63, 70], type: place, hint: miejscowość położenia lokalu zastępczego}
+  - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [93, 106], type: text, hint: 'ulica, numer i kod pocztowy lokalu zastępczego'}
   - {id: dane_najemcy, span: [258, 264], type: text, hint: dane najemcy}
   - {id: dane_wynajmujacego, span: [303, 310], type: text, hint: dane wynajmującego}
-  - {id: miejscowosc_2, span: [383, 394], type: place, hint: miejscowość}
-  - {id: ulica_numer_domu_mieszkania_kod_pocztowy_2, span: [418, 438], type: address, hint: 'ulica, numer domu, mieszkania, kod pocztowy'}
+  - {id: miejscowosc_2, span: [383, 394], type: place, hint: miejscowość położenia wynajmowanego lokalu}
+  - {id: ulica_numer_domu_mieszkania_kod_pocztowy_2, span: [418, 438], type: address, hint: 'ulica, numer i kod pocztowy wynajmowanego lokalu'}
   inline_hints:
   - {span: [70, 83], text: miejscowość}
   - {span: [106, 151], text: 'ulica, numer domu, mieszkania, kod pocztowy'}

@@ -48,8 +48,8 @@ document:
     layout: {align: right, size: 11.0}
     text: ………………………… (miejscowość), dnia ………………… (data)
     slots:
-    - {id: miejscowosc, span: [0, 10], type: place, hint: miejscowość}
-    - {id: data, span: [31, 38], type: date, hint: data}
+    - {id: miejscowosc, span: [0, 10], type: place, hint: miejscowość sporządzenia}
+    - {id: data, span: [31, 38], type: date, hint: data sporządzenia}
     inline_hints:
     - {span: [11, 24], text: miejscowość}
     - {span: [39, 45], text: data}

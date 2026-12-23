@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: …………………….., dnia ……………….
   slots:
-  - {id: p0_1, span: [0, 10], type: text, context: ▢ dnia}
-  - {id: p0_2, span: [17, 24], type: date, context: dnia ▢}
+  - {id: p0_1, span: [0, 10], type: text, label: miejscowość sporządzenia, context: ▢ dnia}
+  - {id: p0_2, span: [17, 24], type: date, label: data sporządzenia, context: dnia ▢}
 - {p: 1, role: spacer}
 - {p: 2, role: spacer}
 - p: 3
@@ -24,20 +24,23 @@ blocks:
   text: 'Ja, niżej podpisana …………… ………., prowadząca działalność gospodarczą pod firmą ………………………………. ………., pod adresem ……………………………………, NIP: ……………….,
     niniejszym:'
   slots:
-  - {id: p5_1, span: [20, 30], type: text, context: Ja niżej podpisana ▢ prowadząca działalność}
-  - {id: p5_2, span: [77, 95], type: company, context: działalność gospodarczą pod firmą ▢ pod adresem}
-  - {id: p5_3, span: [109, 123], type: address, context: pod firmą pod adresem ▢ NIP niniejszym}
-  - {id: p5_4, span: [130, 137], type: id_number, context: firmą pod adresem NIP ▢ niniejszym}
+  - {id: p5_1, span: [20, 30], type: text, label: imię i nazwisko osoby odwołującej pełnomocnictwo, context: Ja niżej podpisana ▢ prowadząca działalność}
+  - {id: p5_2, span: [77, 95], type: company, label: nazwa firmy osoby odwołującej pełnomocnictwo, context: działalność gospodarczą pod firmą
+      ▢ pod adresem}
+  - {id: p5_3, span: [109, 123], type: address, label: adres działalności osoby odwołującej pełnomocnictwo, context: pod firmą pod adresem ▢ NIP
+      niniejszym}
+  - {id: p5_4, span: [130, 137], type: id_number, label: NIP osoby odwołującej pełnomocnictwo, context: firmą pod adresem NIP ▢ niniejszym}
 - p: 6
   role: body
   layout: {align: justify, size: 10.0}
   text: 'z dniem ……………………. roku odwołuję udzielone Panu/Pani ……………………………………., posługującemu/ej się numerem PESEL: ………………………………………… pełnomocnictwo
     udzielone dnia ………………………………….. roku. '
   slots:
-  - {id: p6_1, span: [8, 17], type: text, context: z dniem ▢ roku odwołuję}
-  - {id: p6_2, span: [52, 67], type: text, context: odwołuję udzielone Panu Pani ▢ posługującemu ej}
-  - {id: p6_3, span: [105, 121], type: pesel, context: ej się numerem PESEL ▢ pełnomocnictwo udzielone}
-  - {id: p6_4, span: [152, 167], type: date, context: PESEL pełnomocnictwo udzielone dnia ▢ roku.}
+  - {id: p6_1, span: [8, 17], type: text, label: 'data, z którą odwołuje się pełnomocnictwo', context: z dniem ▢ roku odwołuję}
+  - {id: p6_2, span: [52, 67], type: text, label: imię i nazwisko Pełnomocnika, context: odwołuję udzielone Panu Pani ▢ posługującemu ej}
+  - {id: p6_3, span: [105, 121], type: pesel, label: PESEL Pełnomocnika, context: ej się numerem PESEL ▢ pełnomocnictwo udzielone}
+  - {id: p6_4, span: [152, 167], type: date, label: data udzielenia odwoływanego pełnomocnictwa, context: PESEL pełnomocnictwo udzielone dnia
+      ▢ roku.}
   alternatives: 3
 - {p: 7, role: spacer}
 - p: 8

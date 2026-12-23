@@ -117,8 +117,8 @@ document:
     text: 2. Kontakt z Usługodawcą jest możliwy pod adresem poczty elektronicznej ………………………… (adres e-mail) oraz pod numerem telefonu …………………………
       (numer telefonu).
     slots:
-    - {id: adres_e_mail, span: [72, 82], type: address, hint: adres e-mail}
-    - {id: numer_telefonu, span: [124, 134], type: text, hint: numer telefonu}
+    - {id: adres_e_mail, span: [72, 82], type: address, hint: adres e-mail Usługodawcy}
+    - {id: numer_telefonu, span: [124, 134], type: text, hint: numer telefonu Usługodawcy}
     inline_hints:
     - {span: [83, 97], text: adres e-mail}
     - {span: [135, 151], text: numer telefonu}
@@ -158,8 +158,7 @@ document:
     layout: {align: justify, size: 11.0, marker: {text: '1.', kind: decimal, src: manual, level: 0}}
     text: '1. Za pośrednictwem Serwisu Usługodawca świadczy następujące Usługi: ……………………………………………… (rodzaje usług świadczonych w Serwisie).'
     slots:
-    - {id: rodzaje_uslug_swiadczonych_w_serwisie, span: [69, 87], type: content, hint: rodzaje usług świadczonych w Serwisie, label: Za pośrednictwem
-        Serwisu Usługodawca świadczy następujące Usługi}
+    - {id: rodzaje_uslug_swiadczonych_w_serwisie, span: [69, 87], type: content, hint: rodzaje usług świadczonych w Serwisie}
     inline_hints:
     - {span: [88, 127], text: rodzaje usług świadczonych w Serwisie}
   - p: 20
@@ -286,7 +285,7 @@ document:
     text: 2. O zmianie Regulaminu Usługodawca informuje Użytkowników co najmniej ………… (liczba dni) dni przed jej wejściem w życie. Użytkownik, który
       nie akceptuje zmian, może wypowiedzieć Umowę.
     slots:
-    - {id: liczba_dni, span: [71, 75], type: text, hint: liczba dni}
+    - {id: liczba_dni, span: [71, 75], type: text, hint: liczba dni między informacją o zmianie Regulaminu a jej wejściem w życie}
     inline_hints:
     - {span: [76, 88], text: liczba dni}
   - {p: 47, role: spacer}

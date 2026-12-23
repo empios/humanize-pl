@@ -33,7 +33,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: dane dotyczące zdrowia (diagnostyka, leczenie, profilaktyka ...........................).
   slots:
-  - {id: p5_1, span: [60, 87], type: text, context: zdrowia diagnostyka leczenie profilaktyka ▢}
+  - {id: p5_1, span: [60, 87], type: text, label: inne dane dotyczące zdrowia pacjenta, context: zdrowia diagnostyka leczenie profilaktyka ▢}
 - p: 6
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -51,7 +51,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
   text: ………………………………………… .
   slots:
-  - {id: p9_1, span: [0, 17], type: text, context: ▢}
+  - {id: p9_1, span: [0, 17], type: text, label: kategorie odbiorców danych osobowych pacjenta, context: ▢}
 - p: 10
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -152,7 +152,8 @@ blocks:
     będziemy musieli prosić Pana/-ią o osobiste odwiedzenie naszej jednostki w celu potwierdzenia żądania i prawidłowej identyfikacji, dopiero
     wówczas Pana/-i żądanie będzie podlegało realizacji.'
   slots:
-  - {id: p28_1, span: [105, 136], type: text, context: zadzwonić pod numer tel. ▢ Proszę pamiętać}
+  - {id: p28_1, span: [105, 136], type: text, label: numer telefonu do zgłaszania żądań dotyczących danych, context: zadzwonić pod numer tel.
+      ▢ Proszę pamiętać}
 - p: 29
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '10.', kind: decimal, src: auto, level: 0}}

@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: ……………………………, dnia …………………… r.
   slots:
-  - {id: miejscowosc_i_data, span: [0, 11], type: place_date, hint: miejscowość i data}
-  - {id: miejscowosc_i_data_2, span: [18, 26], type: place_date, hint: miejscowość i data}
+  - {id: miejscowosc_i_data, span: [0, 11], type: place_date, hint: miejscowość sporządzenia}
+  - {id: miejscowosc_i_data_2, span: [18, 26], type: place_date, hint: data sporządzenia}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -23,20 +23,20 @@ blocks:
   layout: {align: center, size: 14.0, bold: true}
   text: UCHWAŁA nr …………………
   slots:
-  - {id: p3_1, span: [11, 18], type: text, context: UCHWAŁA nr ▢}
+  - {id: p3_1, span: [11, 18], type: text, label: numer uchwały, context: UCHWAŁA nr ▢}
 - p: 4
   role: body
   layout: {align: center, size: 14.0, bold: true}
   text: z dnia ………………………
   slots:
-  - {id: p4_1, span: [7, 16], type: date, context: z dnia ▢}
+  - {id: p4_1, span: [7, 16], type: date, label: data podjęcia uchwały, context: z dnia ▢}
 - p: 5
   role: body
   layout: {align: center, size: 14.0, bold: true}
   text: 'Wspólników Spółki ……………………………… '
   slots:
   - {id: nalezy_wskazac_nazwe_spolki_oraz_jej_forme_prawn, span: [18, 30], type: text, hint: należy wskazać nazwę spółki oraz jej formę prawną
-      np. z ograniczoną odpowiedzialnością}
+      np. z ograniczoną odpowiedzialnością, label: nazwa Spółki wraz z formą prawną}
 - p: 6
   role: hint
   layout: {align: justify, size: 10.0}
@@ -53,7 +53,7 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 77, end: 97, italic: true}]}
   text: 'Zgromadzenie wspólników postanawia, iż strata spółki za rok obrotowy ………………. (należy wskazać rok) zostanie pokryta w następujący sposób:'
   slots:
-  - {id: nalezy_wskazac_rok, span: [69, 76], type: text, hint: należy wskazać rok}
+  - {id: nalezy_wskazac_rok, span: [69, 76], type: text, hint: należy wskazać rok, label: 'rok obrotowy, za który pokrywana jest strata'}
   inline_hints:
   - {span: [77, 97], text: należy wskazać rok}
 - p: 10
@@ -61,19 +61,20 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………………………………………
   slots:
-  - {id: p10_1, span: [0, 50], type: text, context: ▢}
+  - {id: p10_1, span: [0, 50], type: text, label: sposób pokrycia straty, context: ▢}
 - p: 11
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………………………………………
   slots:
-  - {id: p11_1, span: [0, 50], type: text, context: ▢}
+  - {id: p11_1, span: [0, 50], type: text, label: sposób pokrycia straty, context: ▢}
 - p: 12
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………………………………………
   slots:
-  - {id: nalezy_okreslic_w_jaki_sposob_zostanie_pokryta_s, span: [0, 50], type: text, hint: należy określić w jaki sposób zostanie pokryta strata}
+  - {id: nalezy_okreslic_w_jaki_sposob_zostanie_pokryta_s, span: [0, 50], type: text, hint: należy określić w jaki sposób zostanie pokryta strata,
+    label: sposób pokrycia straty}
 - p: 13
   role: hint
   layout: {align: justify, indent: {first: 708}, size: 10.0, italic: true}
@@ -96,8 +97,8 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Uchwała została podjęta w głosowaniu jawnym/tajnym jednogłośnie/za uchwałą oddano ……… głosów za, ……… głosów przeciw.
   slots:
-  - {id: p19_1, span: [82, 85], type: text, context: jednogłośnie za uchwałą oddano ▢ głosów za}
-  - {id: p19_2, span: [97, 100], type: text, context: uchwałą oddano głosów za ▢ głosów przeciw.}
+  - {id: p19_1, span: [82, 85], type: text, label: liczba głosów za uchwałą, context: jednogłośnie za uchwałą oddano ▢ głosów za}
+  - {id: p19_2, span: [97, 100], type: text, label: liczba głosów przeciw uchwale, context: uchwałą oddano głosów za ▢ głosów przeciw.}
 - {p: 20, role: spacer}
 - {p: 21, role: spacer}
 - p: 22

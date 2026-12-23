@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: 'Zawarta w dniu ………………… w …………………, '
   slots:
-  - {id: p3_1, span: [15, 22], type: date, context: Zawarta w dniu ▢ w}
-  - {id: p3_2, span: [25, 32], type: place, context: Zawarta w dniu w ▢}
+  - {id: p3_1, span: [15, 22], type: date, label: data zawarcia umowy, context: Zawarta w dniu ▢ w}
+  - {id: p3_2, span: [25, 32], type: place, label: miejscowość zawarcia umowy, context: Zawarta w dniu w ▢}
 - {p: 4, role: spacer}
 - p: 5
   role: party_connector
@@ -28,7 +28,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: '……………………………………………… zwanym dalej Zleceniodawcą, '
   slots:
-  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz, span: [0, 18], type: text, hint: 'imię i nazwisko/firma; miejsce zamieszkania/siedziba
+  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz, span: [0, 18], type: text, hint: 'imię i nazwisko/firma Zleceniodawcy; miejsce zamieszkania/siedziba
       i adres; nr i seria dokumentu tożsamości; PESEL, NIP'}
 - p: 8
   role: hint
@@ -47,7 +47,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: '……………………………………………… zwanym dalej Zleceniobiorcą, '
   slots:
-  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz_2, span: [0, 18], type: text, hint: 'imię i nazwisko/firma; miejsce zamieszkania/siedziba
+  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz_2, span: [0, 18], type: text, hint: 'imię i nazwisko/firma Zleceniobiorcy; miejsce zamieszkania/siedziba
       i adres; nr i seria dokumentu tożsamości; PESEL, NIP'}
 - p: 13
   role: hint
@@ -73,7 +73,7 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Przedmiotem umowy jest świadczenie usługi odśnieżania nieruchomości położonej przy ul. ………………… przez Zleceniobiorcę na rzecz Zleceniodawcy.
   slots:
-  - {id: p20_1, span: [87, 94], type: address, context: położonej przy ul. ▢ przez Zleceniobiorcę}
+  - {id: p20_1, span: [87, 94], type: address, label: ulica i numer odśnieżanej nieruchomości, context: położonej przy ul. ▢ przez Zleceniobiorcę}
 - {p: 21, role: spacer}
 - p: 22
   role: clause_heading
@@ -93,7 +93,7 @@ blocks:
     zapewniającą bezpieczne przejście i przejazd przez tą nieruchomość,
   slots:
   - {id: nalezy_podac_czestotliwosc_np_codziennie_co_dwa, span: [26, 51], type: text, hint: 'należy podać częstotliwość, np. codziennie, co dwa
-      dni, raz w tygodniu, na wezwanie'}
+      dni, raz w tygodniu, na wezwanie', label: częstotliwość odśnieżania nieruchomości}
   inline_hints:
   - {span: [52, 137], text: 'należy podać częstotliwość, np. codziennie, co dwa dni, raz w tygodniu, na wezwanie'}
 - p: 26
@@ -101,7 +101,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 82, end: 111, italic: true}]}
   text: usuwanie śniegu z nieruchomości określonej w § 1 ust. 1 nie rzadziej niż …………………… (należy podać częstotliwość),
   slots:
-  - {id: nalezy_podac_czestotliwosc, span: [73, 81], type: text, hint: należy podać częstotliwość}
+  - {id: nalezy_podac_czestotliwosc, span: [73, 81], type: text, hint: należy podać częstotliwość, label: minimalna częstotliwość usuwania śniegu}
   inline_hints:
   - {span: [82, 110], text: należy podać częstotliwość}
 - p: 27
@@ -113,7 +113,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 23, end: 61, italic: true}]}
   text: '………………………………………………………… (miejsce na inne zobowiązania stron). '
   slots:
-  - {id: miejsce_na_inne_zobowiazania_stron, span: [0, 22], type: place, hint: miejsce na inne zobowiązania stron}
+  - {id: miejsce_na_inne_zobowiazania_stron, span: [0, 22], type: place, hint: miejsce na inne zobowiązania stron, label: inne zobowiązania Zleceniobiorcy}
   inline_hints:
   - {span: [23, 59], text: miejsce na inne zobowiązania stron}
 - p: 29
@@ -167,7 +167,8 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Za wykonanie przedmiotu umowy Zleceniodawca zapłaci Zleceniobiorcy wynagrodzenie w kwocie ……………………. zł brutto miesięcznie.
   slots:
-  - {id: p42_1, span: [90, 99], type: text, context: Zleceniobiorcy wynagrodzenie w kwocie ▢ zł brutto}
+  - {id: p42_1, span: [90, 99], type: text, label: wynagrodzenie miesięczne brutto Zleceniobiorcy, context: Zleceniobiorcy wynagrodzenie w kwocie
+      ▢ zł brutto}
 - p: 43
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -178,7 +179,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Wynagrodzenie za usługę Zleceniobiorca będzie otrzymywał przelewem na konto bankowe w terminie ……… dni od wystawienia faktury VAT.
   slots:
-  - {id: p44_1, span: [95, 98], type: text, context: konto bankowe w terminie ▢ dni od}
+  - {id: p44_1, span: [95, 98], type: text, label: liczba dni na zapłatę od wystawienia faktury VAT, context: konto bankowe w terminie ▢ dni od}
 - p: 45
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -194,8 +195,8 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Wykonanie niniejszej umowy nastąpi w okresie od ………………………….. do …………………..
   slots:
-  - {id: p49_1, span: [48, 60], type: date, context: nastąpi w okresie od ▢ do}
-  - {id: p49_2, span: [64, 73], type: date, context: w okresie od do ▢}
+  - {id: p49_1, span: [48, 60], type: date, label: data początku wykonywania umowy, context: nastąpi w okresie od ▢ do}
+  - {id: p49_2, span: [64, 73], type: date, label: data końca wykonywania umowy, context: w okresie od do ▢}
 - {p: 50, role: spacer}
 - p: 51
   role: clause_heading

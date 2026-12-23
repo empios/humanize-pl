@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: ………………….. (miejscowość), dnia ………… r.
   slots:
-  - {id: miejscowosc, span: [0, 9], type: place, hint: miejscowość}
-  - {id: p0_2, span: [30, 34], type: date, context: dnia ▢ r.}
+  - {id: miejscowosc, span: [0, 9], type: place, hint: miejscowość sporządzenia}
+  - {id: p0_2, span: [30, 34], type: date, label: data sporządzenia, context: dnia ▢ r.}
   inline_hints:
   - {span: [10, 23], text: miejscowość}
 - {p: 1, role: spacer}
@@ -78,7 +78,7 @@ blocks:
     publicznej) poprzez odpowiedzi na następujące pytanie: '
   slots:
   - {id: nalezy_wskazac_czego_dotyczy_wniosek_o_udzieleni, span: [203, 215], type: text, hint: należy wskazać czego dotyczy wniosek o udzielenie
-      informacji publicznej}
+      informacji publicznej, label: zakres wnioskowanej informacji publicznej}
   inline_hints:
   - {span: [216, 289], text: należy wskazać czego dotyczy wniosek o udzielenie informacji publicznej}
   optional: true
@@ -89,7 +89,7 @@ blocks:
   text: "………………………………… ……………………………………………………………………………………… (miejsce na wskazanie pytania na które organ ma udzielić odpowiedzi)\t"
   slots:
   - {id: miejsce_na_wskazanie_pytania_na_ktore_organ_ma_u, span: [0, 47], type: text, hint: miejsce na wskazanie pytania na które organ ma udzielić
-      odpowiedzi}
+      odpowiedzi, label: pytanie do organu}
   inline_hints:
   - {span: [48, 116], text: miejsce na wskazanie pytania na które organ ma udzielić odpowiedzi}
 - {p: 17, role: spacer}
@@ -102,14 +102,14 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………
   slots:
-  - {id: p19_1, span: [0, 38], type: text, context: ▢}
+  - {id: p19_1, span: [0, 38], type: text, label: informacja żądana w razie odpowiedzi twierdzącej, context: ▢}
 - p: 20
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………
   slots:
   - {id: miejsce_na_wskazanie_zakresu_informacji_publiczn, span: [0, 38], type: text, hint: miejsce na wskazanie zakresu informacji publicznej
-      jaką organ ma udzielić w związku z wniesionym wnioskiem}
+      jaką organ ma udzielić w związku z wniesionym wnioskiem, label: informacja żądana w razie odpowiedzi twierdzącej}
 - p: 21
   role: hint
   layout: {align: justify, indent: {left: 720}, size: 10.0, italic: true}

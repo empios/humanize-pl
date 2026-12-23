@@ -53,8 +53,8 @@ document:
     layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 12, end: 23, italic: true}]}
     text: …………………………… miejscowość, dnia …………………… r.
     slots:
-    - {id: p0_1, span: [0, 11], type: text, context: ▢ miejscowość dnia}
-    - {id: p0_2, span: [30, 38], type: date, context: miejscowość dnia ▢ r.}
+    - {id: p0_1, span: [0, 11], type: text, label: miejscowość sporządzenia, context: ▢ miejscowość dnia}
+    - {id: p0_2, span: [30, 38], type: date, label: data sporządzenia, context: miejscowość dnia ▢ r.}
   - {p: 1, role: spacer}
   - p: 2
     role: blank_line
@@ -90,7 +90,7 @@ document:
     layout: {indent: {left: 4820}, size: 10.0}
     text: w …………………………………………………
     slots:
-    - {id: p8_1, span: [2, 21], type: place, context: w ▢}
+    - {id: p8_1, span: [2, 21], type: place, label: miejscowość siedziby organu, context: w ▢}
   - p: 9
     role: blank_line
     layout: {indent: {left: 4820}, size: 10.0}
@@ -125,7 +125,7 @@ document:
       zawiadomienia). '
     slots:
     - {id: nalezy_wskazac_czyn_zabroniony_bedacy_przedmiote, span: [329, 376], type: text, hint: 'należy wskazać czyn zabroniony, będący przedmiotem
-        zawiadomienia'}
+        zawiadomienia', label: opis czynu zabronionego objętego zawiadomieniem}
     inline_hints:
     - {span: [377, 443], text: 'należy wskazać czyn zabroniony, będący przedmiotem zawiadomienia'}
   - {p: 17, role: spacer}
@@ -143,8 +143,8 @@ document:
     slots:
     - {id: nalezy_przytoczyc_szczegolowo_stan_faktyczny_spr, span: [0, 1036], type: text, hint: 'należy przytoczyć szczegółowo stan faktyczny sprawy,
         w szczególności powód z tytułu jakiego składający zawiadomienie nie dopełnił obowiązku uregulowania należności podatkowej, a także czy składający
-        zawiadomienie współdziałał z innymi osobami. Ponadto należy wskazać, iż należność podatkowa została stosownie uregulowana w późniejszym
-        terminie - wskazać termin uiszczenia podatku'}
+        zawiadomienie współdziałał z innymi osobami. Ponadto należy wskazać, iż należność podatkowa została stosownie uregulowana w późniejszym terminie
+        - wskazać termin uiszczenia podatku', label: uzasadnienie}
     inline_hints:
     - {span: [1036, 1417], text: 'należy przytoczyć szczegółowo stan faktyczny sprawy, w szczególności powód z tytułu jakiego składający zawiadomienie
         nie dopełnił obowiązku uregulowania należności podatkowej, a także czy składający zawiadomienie współdziałał z innymi osobami. Ponadto należy
@@ -178,8 +178,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: '............................ (należy wymienić wszystkie dokumenty będące dowodem w sprawie – wskazane w uzasadnieniu);'
     slots:
-    - {id: nalezy_wymienic_wszystkie_dokumenty_bedace_dowod, span: [0, 28], type: text, hint: należy wymienić wszystkie dokumenty będące dowodem
-        w sprawie – wskazane w uzasadnieniu}
+    - {id: nalezy_wymienic_wszystkie_dokumenty_bedace_dowod, span: [0, 28], type: text, hint: należy wymienić wszystkie dokumenty będące dowodem w sprawie
+        – wskazane w uzasadnieniu, label: załączniki}
     inline_hints:
     - {span: [29, 117], text: należy wymienić wszystkie dokumenty będące dowodem w sprawie – wskazane w uzasadnieniu}
   - p: 29
@@ -187,5 +187,5 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: '............................'
     slots:
-    - {id: p29_1, span: [0, 28], type: text, context: ▢}
+    - {id: p29_1, span: [0, 28], type: text, label: załącznik do zawiadomienia, context: ▢}
   - {p: 30, role: spacer}

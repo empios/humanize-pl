@@ -61,8 +61,8 @@ document:
     layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 9, end: 22, italic: true}, {start: 37, end: 43, italic: true}]}
     text: …………………… (miejscowość), dnia …………….. (data)
     slots:
-    - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość}
-    - {id: data, span: [29, 36], type: date, hint: data}
+    - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość sporządzenia}
+    - {id: data, span: [29, 36], type: date, hint: data sporządzenia}
     inline_hints:
     - {span: [9, 22], text: miejscowość}
     - {span: [37, 43], text: data}
@@ -134,8 +134,8 @@ document:
       (data), w związku z nieprzestrzeganiem przez Pana/Panią (wybrać właściwe) ustalonej organizacji i porządku w procesie pracy, polegającym na
       ……………………………. (wskazać przewinienie pracownika), nakładam na Pana/Panią (wybrać właściwe) karę porządkową upomnienia/nagany (wybrać właściwe). '
     slots:
-    - {id: data_2, span: [132, 141], type: date, hint: data}
-    - {id: wskazac_przewinienie_pracownika, span: [282, 294], type: text, hint: wskazać przewinienie pracownika}
+    - {id: data_2, span: [132, 141], type: date, hint: data wysłuchania pracownika}
+    - {id: wskazac_przewinienie_pracownika, span: [282, 294], type: text, hint: wskazać przewinienie pracownika, label: przewinienie pracownika}
     inline_hints:
     - {span: [142, 148], text: data}
     - {span: [295, 328], text: wskazać przewinienie pracownika}
@@ -149,7 +149,8 @@ document:
       naruszenia obowiązków pracowniczych.)'
     slots:
     - {id: nalezy_wskazac_dlaczego_zachowanie_pracownika_st, span: [0, 110], type: text, hint: 'Należy wskazać, dlaczego zachowanie pracownika stanowiło
-        nieprzestrzeganie ustalonej organizacji pracy i porządku w procesie pracy, np. wskazać naruszenia obowiązków pracowniczych.'}
+        nieprzestrzeganie ustalonej organizacji pracy i porządku w procesie pracy, np. wskazać naruszenia obowiązków pracowniczych.', label: naruszone
+        obowiązki pracownicze}
     inline_hints:
     - {span: [111, 293], text: 'Należy wskazać, dlaczego zachowanie pracownika stanowiło nieprzestrzeganie ustalonej organizacji pracy i porządku
         w procesie pracy, np. wskazać naruszenia obowiązków pracowniczych.'}

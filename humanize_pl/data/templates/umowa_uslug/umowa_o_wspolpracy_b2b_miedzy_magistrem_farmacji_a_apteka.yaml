@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 33, end: 46, italic: true}]}
   text: 'Zawarta w dniu ………………… w ………………… (miejscowość), '
   slots:
-  - {id: p3_1, span: [15, 22], type: date, context: Zawarta w dniu ▢ w}
-  - {id: miejscowosc, span: [25, 32], type: place, hint: miejscowość}
+  - {id: p3_1, span: [15, 22], type: date, label: data zawarcia umowy, context: Zawarta w dniu ▢ w}
+  - {id: miejscowosc, span: [25, 32], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [33, 46], text: miejscowość}
 - {p: 4, role: spacer}
@@ -69,14 +69,15 @@ blocks:
     Ewidencji i Informacji o Działalności Gospodarczej, posiadającym numer PESEL ………………………, NIP ……………, REGON ………………………
   slots:
   - {id: imie_i_nazwisko_farmaceuty, span: [0, 12], type: person, hint: imię i nazwisko farmaceuty}
-  - {id: miejscowosc_2, span: [57, 66], type: place, hint: miejscowość}
-  - {id: p16_3, span: [131, 140], type: text, context: osobistym seria i nr ▢ wydanym przez}
-  - {id: p16_4, span: [155, 164], type: person, context: i nr wydanym przez ▢ prowadzącym działalność}
-  - {id: p16_5, span: [212, 225], type: company, context: działalność gospodarczą pod firmą ▢ pod adresem}
-  - {id: p16_6, span: [239, 249], type: address, context: pod firmą pod adresem ▢ na podstawie}
-  - {id: p16_7, span: [361, 370], type: pesel, context: Gospodarczej posiadającym numer PESEL ▢ NIP REGON}
-  - {id: p16_8, span: [376, 381], type: id_number, context: posiadającym numer PESEL NIP ▢ REGON}
-  - {id: p16_9, span: [389, 398], type: id_number, context: numer PESEL NIP REGON ▢}
+  - {id: miejscowosc_2, span: [57, 66], type: place, hint: miejscowość zamieszkania farmaceuty}
+  - {id: p16_3, span: [131, 140], type: text, label: seria i numer dowodu osobistego Usługodawcy, context: osobistym seria i nr ▢ wydanym przez}
+  - {id: p16_4, span: [155, 164], type: person, label: 'organ, który wydał dowód osobisty Usługodawcy', context: i nr wydanym przez ▢ prowadzącym
+      działalność}
+  - {id: p16_5, span: [212, 225], type: company, label: nazwa firmy Usługodawcy, context: działalność gospodarczą pod firmą ▢ pod adresem}
+  - {id: p16_6, span: [239, 249], type: address, label: adres działalności gospodarczej Usługodawcy, context: pod firmą pod adresem ▢ na podstawie}
+  - {id: p16_7, span: [361, 370], type: pesel, label: PESEL Usługodawcy, context: Gospodarczej posiadającym numer PESEL ▢ NIP REGON}
+  - {id: p16_8, span: [376, 381], type: id_number, label: NIP Usługodawcy, context: posiadającym numer PESEL NIP ▢ REGON}
+  - {id: p16_9, span: [389, 398], type: id_number, label: REGON Usługodawcy, context: numer PESEL NIP REGON ▢}
   inline_hints:
   - {span: [13, 41], text: imię i nazwisko farmaceuty}
   - {span: [67, 80], text: miejscowość}
@@ -125,13 +126,13 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
   text: …………………………………………………………
   slots:
-  - {id: p28_1, span: [0, 22], type: text, context: ▢}
+  - {id: p28_1, span: [0, 22], type: text, label: usługa farmaceutyczna świadczona przez Usługodawcę, context: ▢}
 - p: 29
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 6), kind: decimal, src: auto, level: 0}}
   text: …………………………………………………………
   slots:
-  - {id: p29_1, span: [0, 22], type: text, context: ▢}
+  - {id: p29_1, span: [0, 22], type: text, label: usługa farmaceutyczna świadczona przez Usługodawcę, context: ▢}
 - p: 30
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 12, bold: true}, {start: 78,
@@ -139,8 +140,8 @@ blocks:
   text: Usługodawca zobowiązuje się do wykonywania czynności określonych w umowie dla Usługobiorcy w lokalu Apteki usytuowanym przy ul. ………………
     w …………………… .
   slots:
-  - {id: p30_1, span: [128, 134], type: address, context: Apteki usytuowanym przy ul. ▢ w}
-  - {id: p30_2, span: [137, 146], type: place, context: usytuowanym przy ul. w ▢}
+  - {id: p30_1, span: [128, 134], type: address, label: ulica i numer lokalu Apteki, context: Apteki usytuowanym przy ul. ▢ w}
+  - {id: p30_2, span: [137, 146], type: place, label: miejscowość położenia Apteki, context: usytuowanym przy ul. w ▢}
 - {p: 31, role: spacer}
 - {p: 32, role: spacer}
 - p: 33
@@ -186,8 +187,9 @@ blocks:
     prawa do wynagrodzenia w wysokości odpowiadającej ……… godzinom świadczenia usług (według wynagrodzenia z § 6 ust. 1 umowy) za jeden dzień
     możliwości nieświadczenia usług.
   slots:
-  - {id: p40_1, span: [95, 104], type: date, context: umową przez okres do ▢ dni roboczych}
-  - {id: p40_2, span: [191, 194], type: text, context: wynagrodzenia w wysokości odpowiadającej ▢ godzinom świadczenia}
+  - {id: p40_1, span: [95, 104], type: date, label: liczba dni roboczych nieświadczenia usług w roku, context: umową przez okres do ▢ dni roboczych}
+  - {id: p40_2, span: [191, 194], type: text, label: liczba godzin wynagradzanych za dzień nieświadczenia usług, context: wynagrodzenia w wysokości
+      odpowiadającej ▢ godzinom świadczenia}
 - p: 41
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}, spans: [{start: 43, end: 54, bold: true}, {start: 101,
@@ -236,7 +238,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 6), kind: decimal, src: auto, level: 0}}
   text: ………………………………… .
   slots:
-  - {id: p51_1, span: [0, 14], type: text, context: ▢}
+  - {id: p51_1, span: [0, 14], type: text, label: dodatkowy obowiązek Usługodawcy, context: ▢}
 - {p: 52, role: spacer}
 - p: 53
   role: clause_heading
@@ -256,7 +258,8 @@ blocks:
     OC w zakresie świadczonych usług i niezmniejszania jego sumy gwarancyjnej (minimum ……………) przez cały okres obowiązywania umowy. Dowód zawarcia
     umowy ubezpieczenia (polisa) stanowi załącznik nr 1 do niniejszej umowy.
   slots:
-  - {id: p55_1, span: [217, 222], type: text, context: jego sumy gwarancyjnej minimum ▢ przez cały}
+  - {id: p55_1, span: [217, 222], type: text, label: kwota minimalnej sumy gwarancyjnej ubezpieczenia OC, context: jego sumy gwarancyjnej minimum
+      ▢ przez cały}
 - p: 56
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 13, bold: true}, {start: 78,
@@ -274,10 +277,10 @@ blocks:
   text: 'Umowa zostaje zawarta na czas nieokreślony i wchodzi w życie w dniu ………………………… / na czas określony, tj. w okresie od …………………. do …………………
     . (należy wskazać terminy dotyczące umowy – od kiedy ma obowiązywać, na jaki czas) '
   slots:
-  - {id: p59_1, span: [68, 78], type: date, context: w życie w dniu ▢ na czas}
-  - {id: p59_2, span: [117, 125], type: date, context: tj. w okresie od ▢ do}
+  - {id: p59_1, span: [68, 78], type: date, label: data wejścia umowy w życie, context: w życie w dniu ▢ na czas}
+  - {id: p59_2, span: [117, 125], type: date, label: data początku obowiązywania umowy, context: tj. w okresie od ▢ do}
   - {id: nalezy_wskazac_terminy_dotyczace_umowy_od_kiedy, span: [129, 137], type: date, hint: 'należy wskazać terminy dotyczące umowy – od kiedy
-      ma obowiązywać, na jaki czas'}
+      ma obowiązywać, na jaki czas', label: data końca obowiązywania umowy}
   inline_hints:
   - {span: [139, 219], text: 'należy wskazać terminy dotyczące umowy – od kiedy ma obowiązywać, na jaki czas'}
 - p: 60
@@ -310,7 +313,8 @@ blocks:
 
     w szczególności gdy Usługobiorca jest w zwłoce z wypłatą wynagrodzenia za okres …… miesięcy.'
   slots:
-  - {id: p65_1, span: [161, 163], type: text, context: wypłatą wynagrodzenia za okres ▢ miesięcy.}
+  - {id: p65_1, span: [161, 163], type: text, label: 'liczba miesięcy, za które Usługobiorca zwleka z wynagrodzeniem', context: wypłatą wynagrodzenia
+      za okres ▢ miesięcy.}
 - p: 66
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
@@ -334,7 +338,8 @@ blocks:
     …………………………) złotych brutto za każdą przepracowaną godzinę przez Usługodawcę, na podstawie prawidłowo wystawionej przez Usługodawcę faktury
     VAT.'
   slots:
-  - {id: p70_1, span: [123, 129], type: text, context: Usługodawcy wynagrodzenie w kwocie ▢ złotych brutto}
+  - {id: p70_1, span: [123, 129], type: text, label: wynagrodzenie brutto Usługodawcy za godzinę pracy, context: Usługodawcy wynagrodzenie w kwocie
+      ▢ złotych brutto}
   - {id: p70_2, span: [140, 150], type: amount, context: wynagrodzenie w kwocie słownie ▢ złotych brutto}
 - p: 71
   role: item
@@ -347,13 +352,14 @@ blocks:
 
     za miesiąc poprzedni.'
   slots:
-  - {id: p72_1, span: [59, 62], type: date, context: 1 płatne będzie do ▢ dnia każdego}
+  - {id: p72_1, span: [59, 62], type: date, label: 'dzień miesiąca, do którego płatne jest wynagrodzenie', context: 1 płatne będzie do ▢ dnia
+      każdego}
 - p: 73
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 86, end: 97, bold: true}]}
   text: Płatność wynagrodzenia, o którym mowa w § 6 ust. 3 nastąpi przelewem na konto bankowe Usługodawcy o numerze …………………………………………………………… .
   slots:
-  - {id: p73_1, span: [108, 132], type: text, context: bankowe Usługodawcy o numerze ▢}
+  - {id: p73_1, span: [108, 132], type: text, label: numer rachunku bankowego Usługodawcy, context: bankowe Usługodawcy o numerze ▢}
 - p: 74
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 76, end: 88, bold: true}]}

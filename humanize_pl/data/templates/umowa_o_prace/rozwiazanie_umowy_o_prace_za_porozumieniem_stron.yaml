@@ -19,8 +19,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 61, end: 67, italic: true}]}
   text: 'Zawarte dnia ………………………………… (miejscowość) w dniu ……………………………. (data) pomiędzy:'
   slots:
-  - {id: miejscowosc, span: [13, 26], type: date, hint: miejscowość}
-  - {id: data, span: [48, 60], type: date, hint: data}
+  - {id: miejscowosc, span: [13, 26], type: date, hint: miejscowość zawarcia umowy}
+  - {id: data, span: [48, 60], type: date, hint: data zawarcia umowy}
   inline_hints:
   - {span: [27, 40], text: miejscowość}
   - {span: [61, 67], text: data}
@@ -35,10 +35,10 @@ blocks:
     wydał dokument), '
   slots:
   - {id: imie_i_nazwisko_pracownika, span: [0, 37], type: person, hint: imię i nazwisko pracownika}
-  - {id: p5_2, span: [90, 103], type: address, context: zamieszkałym przy ul. ▢ w PESEL}
+  - {id: p5_2, span: [90, 103], type: address, label: ulica i numer domu Pracownika, context: zamieszkałym przy ul. ▢ w PESEL}
   - {id: adres_pracownika, span: [106, 117], type: address, hint: adres pracownika}
-  - {id: p5_4, span: [145, 164], type: pesel, context: przy ul. w PESEL ▢ legitymującym się}
-  - {id: p5_5, span: [217, 231], type: text, context: osobistym seria i numer ▢ wydanym przez}
+  - {id: p5_4, span: [145, 164], type: pesel, label: PESEL Pracownika, context: przy ul. w PESEL ▢ legitymującym się}
+  - {id: p5_5, span: [217, 231], type: text, label: seria i numer dowodu osobistego Pracownika, context: osobistym seria i numer ▢ wydanym przez}
   - {id: organ_ktory_wydal_dokument, span: [247, 261], type: id_number, hint: 'organ, który wydał dokument'}
   inline_hints:
   - {span: [38, 66], text: imię i nazwisko pracownika}
@@ -109,7 +109,7 @@ blocks:
     ……………………. (w tym miejscu należy wskazać, zobowiązania, jakie zostały nałożone na pracownika w wyniku zawarcia umowy o pracę)
   slots:
   - {id: w_tym_miejscu_nalezy_wskazac_zobowiazania_jakie, span: [146, 155], type: text, hint: 'w tym miejscu należy wskazać, zobowiązania, jakie
-      zostały nałożone na pracownika w wyniku zawarcia umowy o pracę'}
+      zostały nałożone na pracownika w wyniku zawarcia umowy o pracę', label: zobowiązania Pracownika wygasające z rozwiązaniem umowy o pracę}
   inline_hints:
   - {span: [156, 270], text: 'w tym miejscu należy wskazać, zobowiązania, jakie zostały nałożone na pracownika w wyniku zawarcia umowy o pracę'}
 - {p: 19, role: spacer}
@@ -124,7 +124,8 @@ blocks:
   slots:
   - {id: fakultatywnie_w_niniejszym_porozumieniu_mozna_za, span: [0, 111], type: text, hint: 'fakultatywnie, w niniejszym porozumieniu można zawrzeć
       kwestię dotyczącą urlopu wypoczynkowego, w tym zobligować pracownika do skorzystania z urlopu wypoczynkowego we wskazanym okresie lub zamieścić
-      wzmiankę o obowiązku pracodawcy do wypłaty ekwiwalentu pracownikowi za niewykorzystany urlop wypoczynkowy'}
+      wzmiankę o obowiązku pracodawcy do wypłaty ekwiwalentu pracownikowi za niewykorzystany urlop wypoczynkowy', label: urlop wypoczynkowy albo
+      ekwiwalent za urlop}
   optional: true
   condition: fakultatywnie, w niniejszym porozumieniu można zawrzeć kwestię dotyczącą urlopu wypoczynkowego, w tym zobligować pracownika do skorzystania
     z urlopu wypoczynkowego we wskazanym okresie lub zamieścić wzmiankę o obowiązku pracodawcy do wypłaty ekwiwalentu pracownikowi za niewykorzystany

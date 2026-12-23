@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 9, end: 22, italic: true}, {start: 37, end: 43, italic: true}]}
   text: …………………… (miejscowość), dnia …………….. (data)
   slots:
-  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość}
-  - {id: data, span: [29, 36], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [29, 36], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [9, 22], text: miejscowość}
   - {span: [37, 43], text: data}
@@ -25,8 +25,8 @@ blocks:
     …-… ……………………..'
   slots:
   - {id: dane_pracownika_imie_i_nazwisko_adres, span: [0, 12], type: address, hint: 'dane Pracownika, imię i nazwisko, adres'}
-  - {id: dane_pracownika_imie_i_nazwisko_adres_2, span: [17, 27], type: address, hint: 'dane Pracownika, imię i nazwisko, adres'}
-  - {id: dane_pracownika_imie_i_nazwisko_adres_3, span: [28, 42], type: address, hint: 'dane Pracownika, imię i nazwisko, adres'}
+  - {id: dane_pracownika_imie_i_nazwisko_adres_2, span: [17, 27], type: address, hint: ulica i numer domu Pracownika}
+  - {id: dane_pracownika_imie_i_nazwisko_adres_3, span: [28, 42], type: address, hint: kod pocztowy i miejscowość Pracownika}
 - p: 3
   role: hint
   layout: {size: 10.0, italic: true}
@@ -81,7 +81,7 @@ blocks:
     pracodawcy) bez zachowania okresu wypowiedzenia, z uwagi na ……………………………………………………….. (powód rozwiązania umowy).
   slots:
   - {id: data_podpisania_umowy_o_prace, span: [175, 184], type: date, hint: data podpisania umowy o pracę}
-  - {id: miejscowosc_2, span: [219, 227], type: place, hint: miejscowość}
+  - {id: miejscowosc_2, span: [219, 227], type: place, hint: miejscowość zawarcia umowy o pracę}
   - {id: okreslenie_pracodawcy, span: [258, 268], type: text, hint: określenie pracodawcy}
   - {id: powod_rozwiazania_umowy, span: [341, 364], type: text, hint: powód rozwiązania umowy}
   inline_hints:
@@ -96,7 +96,8 @@ blocks:
   text: 'Mając na uwadze powyższe, wzywam Pana/Panią/Państwa do zapłaty należnego mi odszkodowania w wysokości ……………………………. zł (słownie: ………………………………..
     złotych), które odpowiada wysokości należnego mi wynagrodzenia za okres wypowiedzenia. '
   slots:
-  - {id: p16_1, span: [102, 114], type: amount, context: mi odszkodowania w wysokości ▢ zł które}
+  - {id: p16_1, span: [102, 114], type: amount, label: kwota odszkodowania należnego Pracownikowi, context: mi odszkodowania w wysokości ▢ zł
+      które}
   - {id: p16_2, span: [128, 142], type: amount, context: w wysokości zł słownie ▢ złotych które}
 - {p: 17, role: spacer}
 - {p: 18, role: spacer}

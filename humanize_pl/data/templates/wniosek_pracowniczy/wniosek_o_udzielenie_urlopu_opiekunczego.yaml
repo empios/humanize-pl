@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: …………………, dnia …………………………
   slots:
-  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: 'miejscowość, data sporządzenia pisma'}
-  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: 'miejscowość, data sporządzenia pisma'}
+  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: miejscowość sporządzenia}
+  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: data sporządzenia}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -88,8 +88,8 @@ blocks:
     w wymiarze ………………………………… (ilość) dni od dnia ……………………. r. do dnia …………………………. r. (okres urlopu), w celu zapewnienia osobistej opieki lub wsparcia
     z poważnych względów medycznych:'
   slots:
-  - {id: ilosc, span: [147, 160], type: text, hint: ilość}
-  - {id: p17_2, span: [181, 190], type: date, context: wymiarze dni od dnia ▢ r. do}
+  - {id: ilosc, span: [147, 160], type: text, hint: liczba dni wnioskowanego urlopu opiekuńczego}
+  - {id: p17_2, span: [181, 190], type: date, label: data początku urlopu opiekuńczego, context: wymiarze dni od dnia ▢ r. do}
   - {id: okres_urlopu, span: [202, 213], type: date, hint: okres urlopu}
   inline_hints:
   - {span: [161, 168], text: ilość}
@@ -99,7 +99,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
   text: '……………………………………………… (imię i nazwisko) - mojemu/mojej ……………………… (stopień pokrewieństwa - syn, córka, matka, ojciec lub małżonek); '
   slots:
-  - {id: imie_i_nazwisko, span: [0, 18], type: person, hint: imię i nazwisko}
+  - {id: imie_i_nazwisko, span: [0, 18], type: person, hint: imię i nazwisko członka rodziny wymagającego opieki}
   - {id: stopien_pokrewienstwa_syn_corka_matka_ojciec_lub, span: [52, 61], type: text, hint: 'stopień pokrewieństwa - syn, córka, matka, ojciec
       lub małżonek'}
   inline_hints:
@@ -111,8 +111,10 @@ blocks:
   text: ……………………………………………… (imię i nazwisko) zamieszkującemu/zamieszkującej w tym samym gospodarstwie domowym, tj. ………………………………………………. (adres
     zamieszkania).
   slots:
-  - {id: nalezy_wybrac_opcje_a_lub_b, span: [0, 18], type: text, hint: należy wybrać opcję a) lub b)}
-  - {id: nalezy_wybrac_opcje_a_lub_b_2, span: [107, 126], type: text, hint: należy wybrać opcję a) lub b)}
+  - {id: nalezy_wybrac_opcje_a_lub_b, span: [0, 18], type: text, hint: należy wybrać opcję a) lub b), label: imię i nazwisko osoby z tego samego
+      gospodarstwa domowego}
+  - {id: nalezy_wybrac_opcje_a_lub_b_2, span: [107, 126], type: text, hint: należy wybrać opcję a) lub b), label: adres zamieszkania osoby wymagającej
+      opieki lub wsparcia}
   inline_hints:
   - {span: [19, 36], text: imię i nazwisko}
   - {span: [127, 147], text: adres zamieszkania}
@@ -130,7 +132,7 @@ blocks:
     (można opisać zwięźle przyczynę konieczności zapewnienia osobistej opieki lub wsparcia).'
   slots:
   - {id: mozna_opisac_zwiezle_przyczyne_koniecznosci_zape, span: [103, 245], type: text, hint: można opisać zwięźle przyczynę konieczności zapewnienia
-      osobistej opieki lub wsparcia}
+      osobistej opieki lub wsparcia, label: przyczyna konieczności zapewnienia osobistej opieki lub wsparcia}
   inline_hints:
   - {span: [246, 333], text: można opisać zwięźle przyczynę konieczności zapewnienia osobistej opieki lub wsparcia}
 - {p: 23, role: spacer}
@@ -140,7 +142,7 @@ blocks:
   text: Jednocześnie informuję, że w bieżącym roku nie korzystałem(am) z urlopu opiekuńczego / korzystałem(am) z urlopu opiekuńczego przez okres ……………………
     (ilość) dni (należy wybrać odpowiednie).
   slots:
-  - {id: ilosc_2, span: [137, 145], type: text, hint: ilość}
+  - {id: ilosc_2, span: [137, 145], type: text, hint: liczba dni urlopu opiekuńczego wykorzystanych w bieżącym roku}
   inline_hints:
   - {span: [146, 153], text: ilość}
 - {p: 25, role: spacer}

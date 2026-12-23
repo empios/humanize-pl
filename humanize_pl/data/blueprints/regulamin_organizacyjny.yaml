@@ -68,7 +68,7 @@ document:
     text: '............................ jest podmiotem leczniczym działającym na podstawie ustawy z dnia 15 kwietnia 2011 r. o działalności leczniczej
       (dalej jako u.d.l.).'
     slots:
-    - {id: p8_1, span: [0, 28], type: text, context: ▢ jest podmiotem}
+    - {id: p8_1, span: [0, 28], type: text, label: nazwa podmiotu leczniczego, context: ▢ jest podmiotem}
   - p: 9
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -140,7 +140,7 @@ document:
     text: Celem działalności jest udzielanie świadczeń zdrowotnych, a także promocja zdrowia, prowadzenie działalności profilaktyczno-leczniczej
       w zakresie ………………………….
     slots:
-    - {id: p27_1, span: [146, 157], type: text, context: profilaktyczno leczniczej w zakresie ▢}
+    - {id: p27_1, span: [146, 157], type: text, label: zakres działalności profilaktyczno-leczniczej, context: profilaktyczno leczniczej w zakresie ▢}
   - {p: 28, role: spacer}
   - p: 29
     role: clause_heading
@@ -152,25 +152,26 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: 'Podstawowym zadaniem podmiotu leczniczego jest sprawowanie opieki zdrowotnej w dziedzinie …………………… w zakresie podstawowym. Do zadań należy:'
     slots:
-    - {id: p31_1, span: [90, 98], type: text, context: opieki zdrowotnej w dziedzinie ▢ w zakresie}
+    - {id: p31_1, span: [90, 98], type: text, label: dziedzina podstawowej opieki zdrowotnej podmiotu, context: opieki zdrowotnej w dziedzinie ▢ w zakresie}
   - p: 32
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: zapewnienie pacjentom kompleksowej diagnostyki oraz ciągłości leczenia ze szczególnym uwzględnieniem …………………………;
     slots:
-    - {id: p32_1, span: [101, 111], type: text, context: leczenia ze szczególnym uwzględnieniem ▢}
+    - {id: p32_1, span: [101, 111], type: text, label: obszar szczególnie uwzględniany w diagnostyce i leczeniu, context: leczenia ze szczególnym uwzględnieniem
+        ▢}
   - p: 33
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: udzielanie świadczeń ……………………………;
     slots:
-    - {id: p33_1, span: [21, 32], type: text, context: udzielanie świadczeń ▢}
+    - {id: p33_1, span: [21, 32], type: text, label: rodzaj udzielanych świadczeń, context: udzielanie świadczeń ▢}
   - p: 34
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}, tabs: 1}
     text: "udział w działaniach z zakresu promocji zdrowia …………………………..;\t"
     slots:
-    - {id: p34_1, span: [48, 60], type: text, context: z zakresu promocji zdrowia ▢}
+    - {id: p34_1, span: [48, 60], type: text, label: 'obszar promocji zdrowia, w którym działa podmiot', context: z zakresu promocji zdrowia ▢}
   - p: 35
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
@@ -199,31 +200,31 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
-    - {id: p43_1, span: [0, 12], type: text, context: ▢}
+    - {id: p43_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}
   - p: 44
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 6), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
-    - {id: p44_1, span: [0, 12], type: text, context: ▢}
+    - {id: p44_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}
   - p: 45
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 7), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
-    - {id: p45_1, span: [0, 12], type: text, context: ▢}
+    - {id: p45_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}
   - p: 46
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 8), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
-    - {id: p46_1, span: [0, 12], type: text, context: ▢}
+    - {id: p46_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}
   - p: 47
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 9), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
-    - {id: p47_1, span: [0, 12], type: text, context: ▢}
+    - {id: p47_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}
   - p: 48
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -240,7 +241,8 @@ document:
 
       w myśl ustawy z dnia 27 sierpnia 2004 r. o świadczeniach opieki zdrowotnej finansowanej ze środków publicznych (dalej jako u.ś.o.);'
     slots:
-    - {id: p50_1, span: [65, 75], type: text, context: zdrowotnych z zakresu leczenia ▢ w myśl}
+    - {id: p50_1, span: [65, 75], type: text, label: zakres leczenia w ramach świadczeń gwarantowanych, context: zdrowotnych z zakresu leczenia ▢ w
+        myśl}
   - p: 51
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
@@ -261,13 +263,14 @@ document:
     text: "Świadczenia zdrowotne są udzielane przez osoby posiadające przewidziane prawem uprawnienia \ni kwalifikacje zawodowe, przy zachowaniu\
       \ wszelkich wymagań świadczenia usług określonych przepisami prawa i zgodnie z zasadami ………………………."
     slots:
-    - {id: p56_1, span: [219, 229], type: text, context: i zgodnie z zasadami ▢}
+    - {id: p56_1, span: [219, 229], type: text, label: 'zasady, zgodnie z którymi udzielane są świadczenia', context: i zgodnie z zasadami ▢}
   - p: 57
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: Podmiot wdraża standardy postępowania i procedury …………………………… w celu zapewnienia właściwego poziomu i jakości świadczonych usług zdrowotnych.
     slots:
-    - {id: p57_1, span: [50, 61], type: text, context: standardy postępowania i procedury ▢ w celu}
+    - {id: p57_1, span: [50, 61], type: text, label: rodzaj wdrażanych standardów i procedur postępowania, context: standardy postępowania i procedury
+        ▢ w celu}
   - {p: 58, role: spacer}
   - p: 59
     role: clause_heading
@@ -283,13 +286,13 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: '..................................................................................................................'
     slots:
-    - {id: p62_1, span: [0, 114], type: text, context: ▢}
+    - {id: p62_1, span: [0, 114], type: text, label: miejsce udzielania świadczeń zdrowotnych, context: ▢}
   - p: 63
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: '..................................................................................................................'
     slots:
-    - {id: p63_1, span: [0, 114], type: text, context: ▢}
+    - {id: p63_1, span: [0, 114], type: text, label: miejsce udzielania świadczeń zdrowotnych, context: ▢}
   - {p: 64, role: spacer}
   - p: 65
     role: clause_heading
@@ -301,7 +304,8 @@ document:
     layout: {align: justify, size: 10.0}
     text: 'W ramach podmiotu leczniczego funkcjonują następujące zakłady lecznicze, jednostki i komórki organizacyjne: ……………………………………………………………………………………………………..'
     slots:
-    - {id: p67_1, span: [108, 148], type: text, context: jednostki i komórki organizacyjne ▢}
+    - {id: p67_1, span: [108, 148], type: text, label: 'zakłady lecznicze, jednostki i komórki organizacyjne', context: jednostki i komórki organizacyjne
+        ▢}
   - {p: 68, role: spacer}
   - p: 69
     role: body
@@ -340,33 +344,37 @@ document:
     layout: {align: justify, size: 10.0}
     text: 'Do podstawowych zadań ……………………… należy w szczególności:'
     slots:
-    - {id: p80_1, span: [22, 31], type: text, context: Do podstawowych zadań ▢ należy w}
+    - {id: p80_1, span: [22, 31], type: text, label: 'nazwa komórki organizacyjnej, której dotyczą zadania', context: Do podstawowych zadań ▢ należy
+        w}
   - p: 81
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: udzielanie świadczeń zdrowotnych z zakresu ………………………. pacjentom uprawnionym do korzystania ze świadczeń opieki zdrowotnej finansowanych
       ze środków publicznych;
     slots:
-    - {id: p81_1, span: [43, 53], type: text, context: świadczeń zdrowotnych z zakresu ▢ pacjentom uprawnionym}
+    - {id: p81_1, span: [43, 53], type: text, label: zakres świadczeń finansowanych ze środków publicznych, context: świadczeń zdrowotnych z zakresu
+        ▢ pacjentom uprawnionym}
   - p: 82
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: udzielanie świadczeń zdrowotnych z zakresu ………………………….. w trybie usług świadczonych odpłatnie, w pełnym zakresie określonym w cenniku
       opłat za świadczenia zdrowotne inne niż finansowane ze środków publicznych;
     slots:
-    - {id: p82_1, span: [43, 55], type: text, context: świadczeń zdrowotnych z zakresu ▢ w trybie}
+    - {id: p82_1, span: [43, 55], type: text, label: zakres świadczeń odpłatnych, context: świadczeń zdrowotnych z zakresu ▢ w trybie}
   - p: 83
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
     text: udzielanie świadczeń zdrowotnych z zakresu ……………………… pacjentom korzystającym ze świadczeń wynikających z odrębnych umów;
     slots:
-    - {id: p83_1, span: [43, 52], type: text, context: świadczeń zdrowotnych z zakresu ▢ pacjentom korzystającym}
+    - {id: p83_1, span: [43, 52], type: text, label: zakres świadczeń wynikających z odrębnych umów, context: świadczeń zdrowotnych z zakresu ▢ pacjentom
+        korzystającym}
   - p: 84
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
     text: udzielanie świadczeń zdrowotnych z zakresu ……………………… w formie usług diagnostycznych, leczniczych i profilaktycznych;
     slots:
-    - {id: p84_1, span: [43, 52], type: text, context: świadczeń zdrowotnych z zakresu ▢ w formie}
+    - {id: p84_1, span: [43, 52], type: text, label: 'zakres usług diagnostycznych, leczniczych i profilaktycznych', context: świadczeń zdrowotnych
+        z zakresu ▢ w formie}
   - p: 85
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
@@ -424,7 +432,8 @@ document:
     text: Podmiot udziela gwarantowanych świadczeń zdrowotnych z zakresu …………………. wszystkim ubezpieczonym i uprawnionym, w myśl u.ś.o. Szczegółowy
       zakres świadczeń określają odrębne przepisy.
     slots:
-    - {id: p102_1, span: [63, 71], type: text, context: świadczeń zdrowotnych z zakresu ▢ wszystkim ubezpieczonym}
+    - {id: p102_1, span: [63, 71], type: text, label: zakres gwarantowanych świadczeń zdrowotnych, context: świadczeń zdrowotnych z zakresu ▢ wszystkim
+        ubezpieczonym}
   - p: 103
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -455,7 +464,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: Niezbędne informacje w zakresie dostępu do świadczeń zdrowotnych można uzyskać …………………………
     slots:
-    - {id: p110_1, span: [79, 89], type: text, context: świadczeń zdrowotnych można uzyskać ▢}
+    - {id: p110_1, span: [79, 89], type: text, label: sposób uzyskania informacji o dostępie do świadczeń, context: świadczeń zdrowotnych można uzyskać
+        ▢}
   - p: 111
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -471,20 +481,22 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: Pacjent zamierzający skorzystać z usług ……………….. jest umawiany na wizytę.
     slots:
-    - {id: p115_1, span: [40, 48], type: text, context: zamierzający skorzystać z usług ▢ jest umawiany}
+    - {id: p115_1, span: [40, 48], type: text, label: 'komórka, z której usług korzysta umawiany pacjent', context: zamierzający skorzystać z usług
+        ▢ jest umawiany}
   - p: 116
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: Liczba przyjęć w danym dniu pacjentów jest zmienna i zależy od harmonogramu pracy ……………..
     slots:
-    - {id: p116_1, span: [82, 89], type: text, context: zależy od harmonogramu pracy ▢}
+    - {id: p116_1, span: [82, 89], type: text, label: czyj harmonogram pracy wpływa na liczbę przyjęć, context: zależy od harmonogramu pracy ▢}
   - p: 117
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
     text: Pacjentowi zgłaszającemu się z bólem świadczenia zdrowotne udzielane są w dniu zgłoszenia. Ocena zakresu udzielanego świadczenia należy
       do ……………………... Pacjent taki jest przyjmowany pomiędzy wizytami innych pacjentów, w sposób jak najmniej zakłócający udzielanie świadczeń planowanych.
     slots:
-    - {id: p117_1, span: [139, 150], type: date, context: udzielanego świadczenia należy do ▢ Pacjent taki}
+    - {id: p117_1, span: [139, 150], type: date, label: osoba oceniająca zakres świadczenia dla pacjenta z bólem, context: udzielanego świadczenia należy
+        do ▢ Pacjent taki}
   - {p: 118, role: spacer}
   - p: 119
     role: clause_heading
@@ -571,19 +583,22 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: jedna strona wyciągu lub odpisu dokumentacji medycznej – ......... zł,
     slots:
-    - {id: p140_1, span: [57, 66], type: text, context: lub odpisu dokumentacji medycznej ▢ zł}
+    - {id: p140_1, span: [57, 66], type: text, label: cena strony wyciągu lub odpisu dokumentacji medycznej, context: lub odpisu dokumentacji medycznej
+        ▢ zł}
   - p: 141
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: jedna strona kopii albo wydruku dokumentacji medycznej – ......... zł,
     slots:
-    - {id: p141_1, span: [57, 66], type: text, context: albo wydruku dokumentacji medycznej ▢ zł}
+    - {id: p141_1, span: [57, 66], type: text, label: cena strony kopii albo wydruku dokumentacji medycznej, context: albo wydruku dokumentacji medycznej
+        ▢ zł}
   - p: 142
     role: item
     layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
     text: dokumentacja medyczna na elektronicznym nośniku danych – ......... zł.
     slots:
-    - {id: p142_1, span: [57, 66], type: text, context: na elektronicznym nośniku danych ▢ zł.}
+    - {id: p142_1, span: [57, 66], type: text, label: cena dokumentacji medycznej na elektronicznym nośniku danych, context: na elektronicznym nośniku
+        danych ▢ zł.}
   - p: 143
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}

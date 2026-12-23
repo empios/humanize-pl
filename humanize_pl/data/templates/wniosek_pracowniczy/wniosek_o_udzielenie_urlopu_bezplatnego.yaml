@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: …………………, dnia …………………………
   slots:
-  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: 'miejscowość, data sporządzenia pisma'}
-  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: 'miejscowość, data sporządzenia pisma'}
+  - {id: miejscowosc_data_sporzadzenia_pisma, span: [0, 7], type: date, hint: miejscowość sporządzenia}
+  - {id: miejscowosc_data_sporzadzenia_pisma_2, span: [14, 24], type: date, hint: data sporządzenia}
 - p: 1
   role: hint
   layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -87,8 +87,8 @@ blocks:
   text: Na podstawie art. 174 § 1 ustawy z dnia 26 czerwca 1974 r. - Kodeks pracy, zwracam się z wnioskiem o udzielenie mi urlopu bezpłatnego
     w dniach od ……………………… (data) do dnia ……………………… (data).
   slots:
-  - {id: data, span: [146, 155], type: date, hint: data}
-  - {id: data_2, span: [171, 180], type: date, hint: data}
+  - {id: data, span: [146, 155], type: date, hint: data początku urlopu bezpłatnego}
+  - {id: data_2, span: [171, 180], type: date, hint: data końca urlopu bezpłatnego}
   inline_hints:
   - {span: [156, 162], text: data}
   - {span: [181, 187], text: data}
@@ -105,7 +105,7 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Niniejszy wniosek motywuję tym, że ……………………………………………………………………………………………
   slots:
-  - {id: p22_1, span: [35, 70], type: text, context: wniosek motywuję tym że ▢}
+  - {id: p22_1, span: [35, 70], type: text, label: uzasadnienie wniosku o urlop bezpłatny, context: wniosek motywuję tym że ▢}
   optional: true
   condition: opcjonalnie należy sporządzić uzasadnienie wniosku i wskazać, z jakich przyczyn pracownik wnioskuje o udzielenie urlopu
 - p: 23
@@ -114,7 +114,7 @@ blocks:
   text: ……………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………………
   slots:
   - {id: opcjonalnie_nalezy_sporzadzic_uzasadnienie_wnios, span: [0, 110], type: text, hint: 'opcjonalnie należy sporządzić uzasadnienie wniosku
-      i wskazać, z jakich przyczyn pracownik wnioskuje o udzielenie urlopu'}
+      i wskazać, z jakich przyczyn pracownik wnioskuje o udzielenie urlopu', label: przyczyna wniosku o urlop bezpłatny}
   optional: true
   condition: opcjonalnie należy sporządzić uzasadnienie wniosku i wskazać, z jakich przyczyn pracownik wnioskuje o udzielenie urlopu
 - p: 24

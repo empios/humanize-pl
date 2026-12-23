@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0}
   text: …….………. (miejscowość), …………. (data)
   slots:
-  - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość}
-  - {id: data, span: [23, 28], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 7], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [23, 28], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [8, 21], text: miejscowość}
   - {span: [29, 35], text: data}
@@ -62,7 +62,7 @@ blocks:
   layout: {indent: {left: 4820}, size: 10.0}
   text: '.................................'
   slots:
-  - {id: p10_1, span: [0, 33], type: text, context: ▢}
+  - {id: p10_1, span: [0, 33], type: text, label: dane pracodawcy, context: ▢}
 - p: 11
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}
@@ -88,9 +88,10 @@ blocks:
   text: Zwracam się z wnioskiem o wydanie mi świadectwa pracy dotyczącego łącznego okresu zatrudnienia w związku z zatrudnieniem mnie w dniu ……………………….
     r. na podstawie umowy o (należy wskazać rodzaj umowy) o numerze ………………….. w …………………………
   slots:
-  - {id: p17_1, span: [133, 143], type: date, context: zatrudnieniem mnie w dniu ▢ r. na}
-  - {id: p17_2, span: [208, 217], type: text, context: umowy o o numerze ▢ w}
-  - {id: p17_3, span: [220, 230], type: place, context: o o numerze w ▢}
+  - {id: p17_1, span: [133, 143], type: date, label: data zatrudnienia wnioskodawcy, context: zatrudnieniem mnie w dniu ▢ r. na}
+  - {id: p17_2, span: [208, 217], type: text, label: 'numer umowy, na podstawie której zatrudniono wnioskodawcę', context: umowy o o numerze ▢
+      w}
+  - {id: p17_3, span: [220, 230], type: place, label: miejscowość zawarcia umowy o pracę, context: o o numerze w ▢}
 - {p: 18, role: spacer}
 - {p: 19, role: spacer}
 - p: 20

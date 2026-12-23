@@ -61,9 +61,9 @@ document:
     text: Niniejszy Regulamin określa warunki wynajmu krótkoterminowego lokalu położonego w ……….. przy ul. ……………. w …………………………………………… Warunkiem
       rezerwacji jest zaakceptowanie postanowień niniejszego regulaminu.
     slots:
-    - {id: p8_1, span: [82, 87], type: place, context: krótkoterminowego lokalu położonego w ▢ przy ul.}
-    - {id: p8_2, span: [97, 103], type: address, context: położonego w przy ul. ▢ w Warunkiem}
-    - {id: p8_3, span: [106, 123], type: place, context: w przy ul. w ▢ Warunkiem rezerwacji}
+    - {id: p8_1, span: [82, 87], type: place, label: miejscowość położenia lokalu, context: krótkoterminowego lokalu położonego w ▢ przy ul.}
+    - {id: p8_2, span: [97, 103], type: address, label: ulica i numer lokalu, context: położonego w przy ul. ▢ w Warunkiem}
+    - {id: p8_3, span: [106, 123], type: place, label: 'nazwa obiektu, w którym znajduje się lokal', context: w przy ul. w ▢ Warunkiem rezerwacji}
   - {p: 9, role: spacer}
   - p: 10
     role: clause_heading
@@ -75,8 +75,8 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: Doba rozpoczyna się o godzinie ………….. w dniu przyjazdu, kończy o godzinie ……………. dnia następnego.
     slots:
-    - {id: p12_1, span: [31, 37], type: text, context: rozpoczyna się o godzinie ▢ w dniu}
-    - {id: p12_2, span: [74, 80], type: text, context: przyjazdu kończy o godzinie ▢ dnia następnego.}
+    - {id: p12_1, span: [31, 37], type: text, label: godzina rozpoczęcia doby w dniu przyjazdu, context: rozpoczyna się o godzinie ▢ w dniu}
+    - {id: p12_2, span: [74, 80], type: text, label: godzina zakończenia doby w dniu następnym, context: przyjazdu kończy o godzinie ▢ dnia następnego.}
   - p: 13
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -125,7 +125,7 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}}
     text: przestrzeganie ciszy nocnej, w godzinach ……………;
     slots:
-    - {id: p26_1, span: [41, 46], type: text, context: ciszy nocnej w godzinach ▢}
+    - {id: p26_1, span: [41, 46], type: text, label: godziny obowiązywania ciszy nocnej, context: ciszy nocnej w godzinach ▢}
   - p: 27
     role: item
     layout: {align: justify, size: 10.0, marker: {text: e), kind: lowerLetter, src: auto, level: 0}}
@@ -160,7 +160,7 @@ document:
     layout: {align: justify, size: 10.0}
     text: W przypadku zgubienia kluczy, Najemca będzie zobowiązany do uiszczenia kary umownej w wysokości …………..
     slots:
-    - {id: p37_1, span: [96, 102], type: amount, context: kary umownej w wysokości ▢}
+    - {id: p37_1, span: [96, 102], type: amount, label: kara umowna za zgubienie kluczy, context: kary umownej w wysokości ▢}
   - {p: 38, role: spacer}
   - p: 39
     role: clause_heading

@@ -15,8 +15,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 25, end: 38, italic: true}]}
   text: 'zawarta w …………………………………. (miejscowość) w dniu ……………………………….. roku, '
   slots:
-  - {id: miejscowosc, span: [10, 24], type: place, hint: miejscowość}
-  - {id: p3_2, span: [46, 60], type: date, context: zawarta w w dniu ▢ roku}
+  - {id: miejscowosc, span: [10, 24], type: place, hint: miejscowość zawarcia umowy}
+  - {id: p3_2, span: [46, 60], type: date, label: data zawarcia umowy, context: zawarta w w dniu ▢ roku}
   inline_hints:
   - {span: [25, 38], text: miejscowość}
 - {p: 4, role: spacer}
@@ -68,14 +68,15 @@ blocks:
     do Centralnej Ewidencji i Informacji o Działalności Gospodarczej, posiadającym numer PESEL ………………………., NIP ……………, REGON ……………………..
   slots:
   - {id: imie_i_nazwisko_fizjoterapeuty, span: [0, 12], type: person, hint: imię i nazwisko fizjoterapeuty}
-  - {id: miejscowosc_2, span: [61, 69], type: place, hint: miejscowość}
-  - {id: p15_3, span: [134, 144], type: text, context: osobistym seria i nr ▢ wydanym przez}
-  - {id: p15_4, span: [159, 168], type: person, context: i nr wydanym przez ▢ prowadzącym działalność}
-  - {id: p15_5, span: [216, 229], type: company, context: działalność gospodarczą pod firmą ▢ pod adresem}
-  - {id: p15_6, span: [243, 255], type: address, context: pod firmą pod adresem ▢ na podstawie}
-  - {id: p15_7, span: [367, 377], type: pesel, context: Gospodarczej posiadającym numer PESEL ▢ NIP REGON}
-  - {id: p15_8, span: [383, 388], type: id_number, context: posiadającym numer PESEL NIP ▢ REGON}
-  - {id: p15_9, span: [396, 406], type: id_number, context: numer PESEL NIP REGON ▢}
+  - {id: miejscowosc_2, span: [61, 69], type: place, hint: miejscowość zamieszkania fizjoterapeuty}
+  - {id: p15_3, span: [134, 144], type: text, label: seria i numer dowodu osobistego Usługodawcy, context: osobistym seria i nr ▢ wydanym przez}
+  - {id: p15_4, span: [159, 168], type: person, label: 'organ, który wydał dowód osobisty Usługodawcy', context: i nr wydanym przez ▢ prowadzącym
+      działalność}
+  - {id: p15_5, span: [216, 229], type: company, label: nazwa firmy Usługodawcy, context: działalność gospodarczą pod firmą ▢ pod adresem}
+  - {id: p15_6, span: [243, 255], type: address, label: adres działalności gospodarczej Usługodawcy, context: pod firmą pod adresem ▢ na podstawie}
+  - {id: p15_7, span: [367, 377], type: pesel, label: PESEL Usługodawcy, context: Gospodarczej posiadającym numer PESEL ▢ NIP REGON}
+  - {id: p15_8, span: [383, 388], type: id_number, label: NIP Usługodawcy, context: posiadającym numer PESEL NIP ▢ REGON}
+  - {id: p15_9, span: [396, 406], type: id_number, label: REGON Usługodawcy, context: numer PESEL NIP REGON ▢}
   inline_hints:
   - {span: [13, 45], text: imię i nazwisko fizjoterapeuty}
   - {span: [70, 83], text: miejscowość}
@@ -105,7 +106,7 @@ blocks:
     \ B2B)."
   slots:
   - {id: nalezy_wskazac_jakie_uslugi_bedzie_swiadczyl_fiz, span: [180, 198], type: content, hint: należy wskazać jakie usługi będzie świadczył
-      fizjoterapeuta w ramach współpracy B2B}
+      fizjoterapeuta w ramach współpracy B2B, label: zakres świadczeń zdrowotnych udzielanych przez fizjoterapeutę}
   inline_hints:
   - {span: [199, 284], text: należy wskazać jakie usługi będzie świadczył fizjoterapeuta w ramach współpracy B2B}
 - p: 23
@@ -116,8 +117,8 @@ blocks:
     przy ul. …………..……… w ……………………………... . (miejscowość)
   slots:
   - {id: okreslenie_podmiotu_leczniczego, span: [85, 105], type: text, hint: określenie podmiotu leczniczego}
-  - {id: p23_2, span: [149, 158], type: address, context: umowy jest przy ul. ▢ w}
-  - {id: miejscowosc_3, span: [161, 176], type: place, hint: miejscowość}
+  - {id: p23_2, span: [149, 158], type: address, label: ulica i numer podmiotu leczniczego, context: umowy jest przy ul. ▢ w}
+  - {id: miejscowosc_3, span: [161, 176], type: place, hint: miejscowość położenia podmiotu leczniczego}
   inline_hints:
   - {span: [106, 139], text: określenie podmiotu leczniczego}
   - {span: [178, 191], text: miejscowość}
@@ -190,7 +191,8 @@ blocks:
   text: W razie wystąpienia potrzeby ustanowienia zastępstwa przez osobę trzecią, Usługodawca zobowiązany jest o tym fakcie powiadomić na piśmie
     Usługobiorcę z co najmniej …..-dniowym wyprzedzeniem z jednoczesnym wskazaniem osoby zastępującej.
   slots:
-  - {id: p37_1, span: [164, 167], type: text, context: Usługobiorcę z co najmniej ▢ dniowym wyprzedzeniem}
+  - {id: p37_1, span: [164, 167], type: text, label: liczba dni wyprzedzenia przy zawiadomieniu o zastępstwie, context: Usługobiorcę z co najmniej
+      ▢ dniowym wyprzedzeniem}
 - p: 38
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 198, end: 210, bold: true}]}
@@ -215,13 +217,13 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: …………………………………………
   slots:
-  - {id: p43_1, span: [0, 16], type: text, context: ▢}
+  - {id: p43_1, span: [0, 16], type: text, label: składnik wynagrodzenia Usługodawcy, context: ▢}
 - p: 44
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ………………………………………..
   slots:
-  - {id: p44_1, span: [0, 17], type: text, context: ▢}
+  - {id: p44_1, span: [0, 17], type: text, label: składnik wynagrodzenia Usługodawcy, context: ▢}
 - p: 45
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 6, bold: true}]}
@@ -233,15 +235,17 @@ blocks:
 
     za miesiąc poprzedni.'
   slots:
-  - {id: p46_1, span: [59, 62], type: date, context: 1 płatne będzie do ▢ dnia każdego}
+  - {id: p46_1, span: [59, 62], type: date, label: 'dzień miesiąca, do którego płatne jest wynagrodzenie', context: 1 płatne będzie do ▢ dnia
+      każdego}
 - p: 47
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 58, end: 70, bold: true}]}
   text: Płatność wynagrodzenia nastąpi przelewem na konto bankowe Usługodawcy prowadzone przez bank ……………………. o numerze rachunku ………………………………………………………
     .
   slots:
-  - {id: p47_1, span: [92, 101], type: text, context: Usługodawcy prowadzone przez bank ▢ o numerze}
-  - {id: p47_2, span: [121, 143], type: text, context: bank o numerze rachunku ▢}
+  - {id: p47_1, span: [92, 101], type: text, label: nazwa banku prowadzącego rachunek Usługodawcy, context: Usługodawcy prowadzone przez bank
+      ▢ o numerze}
+  - {id: p47_2, span: [121, 143], type: text, label: numer rachunku bankowego Usługodawcy, context: bank o numerze rachunku ▢}
 - p: 48
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 72, end: 84, bold: true}]}
@@ -257,9 +261,9 @@ blocks:
   text: Umowa jest zawarta na czas nieokreślony i wchodzi w życie w dniu …………………………./ na czas określony, tj. w okresie od …………………. do …………………..
     .
   slots:
-  - {id: p51_1, span: [65, 76], type: date, context: w życie w dniu ▢ na czas}
-  - {id: p51_2, span: [114, 122], type: date, context: tj. w okresie od ▢ do}
-  - {id: p51_3, span: [126, 136], type: date, context: w okresie od do ▢}
+  - {id: p51_1, span: [65, 76], type: date, label: data wejścia umowy w życie, context: w życie w dniu ▢ na czas}
+  - {id: p51_2, span: [114, 122], type: date, label: data początku obowiązywania umowy, context: tj. w okresie od ▢ do}
+  - {id: p51_3, span: [126, 136], type: date, label: data końca obowiązywania umowy, context: w okresie od do ▢}
 - p: 52
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 13, end: 26, bold: true}]}
@@ -267,8 +271,9 @@ blocks:
     rocznie z zachowaniem prawa do wynagrodzenia w wysokości odpowiadającej …………… godzinom świadczenia usług (według wynagrodzenia z § 4 ust.
     1 umowy) za jeden dzień możliwości nieświadczenia usług.'
   slots:
-  - {id: p52_1, span: [109, 118], type: date, context: umową przez okres do ▢ dni roboczych}
-  - {id: p52_2, span: [205, 210], type: text, context: wynagrodzenia w wysokości odpowiadającej ▢ godzinom świadczenia}
+  - {id: p52_1, span: [109, 118], type: date, label: liczba dni roboczych nieświadczenia usług w roku, context: umową przez okres do ▢ dni roboczych}
+  - {id: p52_2, span: [205, 210], type: text, label: liczba godzin wynagradzanych za dzień nieświadczenia usług, context: wynagrodzenia w wysokości
+      odpowiadającej ▢ godzinom świadczenia}
 - p: 53
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 57, end: 68, bold: true}, {start: 115,

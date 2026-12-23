@@ -16,8 +16,8 @@ blocks:
   layout: {size: 10.0, spans: [{start: 19, end: 38, italic: true}, {start: 52, end: 65, italic: true}]}
   text: W dniu …………………………… (dzień/miesiąc/rok) w ………………………… (miejscowość)
   slots:
-  - {id: dzien_miesiac_rok, span: [7, 18], type: date, hint: dzień/miesiąc/rok}
-  - {id: miejscowosc, span: [41, 51], type: place, hint: miejscowość}
+  - {id: dzien_miesiac_rok, span: [7, 18], type: date, hint: data zawarcia umowy}
+  - {id: miejscowosc, span: [41, 51], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [19, 38], text: dzień/miesiąc/rok}
   - {span: [52, 65], text: miejscowość}
@@ -131,9 +131,10 @@ blocks:
     (należy wskazać dotychczasowy adres www strony), prowadzonego w ramach działalności gospodarczej Sprzedawcy polegającej na ……………………………… (należy
     opisać w jakim celu prowadzono dotychczas niniejszą stronę).'
   slots:
-  - {id: nalezy_wskazac_dotychczasowy_adres_www_strony, span: [122, 132], type: text, hint: należy wskazać dotychczasowy adres www strony}
+  - {id: nalezy_wskazac_dotychczasowy_adres_www_strony, span: [122, 132], type: text, hint: należy wskazać dotychczasowy adres www strony, label: dotychczasowy
+      adres www sprzedawanego serwisu}
   - {id: nalezy_opisac_w_jakim_celu_prowadzono_dotychczas, span: [256, 268], type: text, hint: należy opisać w jakim celu prowadzono dotychczas
-      niniejszą stronę}
+      niniejszą stronę, label: 'działalność Sprzedawcy i cel, w jakim prowadzono stronę'}
   inline_hints:
   - {span: [133, 180], text: należy wskazać dotychczasowy adres www strony}
   - {span: [269, 336], text: należy opisać w jakim celu prowadzono dotychczas niniejszą stronę}
@@ -163,25 +164,25 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………;
   slots:
-  - {id: p39_1, span: [0, 18], type: text, context: ▢}
+  - {id: p39_1, span: [0, 18], type: text, label: składnik sprzedawanego serwisu internetowego, context: ▢}
 - p: 40
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………;
   slots:
-  - {id: p40_1, span: [0, 18], type: text, context: ▢}
+  - {id: p40_1, span: [0, 18], type: text, label: składnik sprzedawanego serwisu internetowego, context: ▢}
 - p: 41
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………;
   slots:
-  - {id: p41_1, span: [0, 18], type: text, context: ▢}
+  - {id: p41_1, span: [0, 18], type: text, label: składnik sprzedawanego serwisu internetowego, context: ▢}
 - p: 42
   role: item
   layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………… .
   slots:
-  - {id: p42_1, span: [0, 19], type: text, context: ▢}
+  - {id: p42_1, span: [0, 19], type: text, label: składnik sprzedawanego serwisu internetowego, context: ▢}
 - p: 43
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
@@ -214,7 +215,7 @@ blocks:
   text: 'Sprzedawca sprzedaje, a Kupujący nabywa serwis internetowy opisany w § 1 Umowy za cenę ......................... zł (słownie: …………………..
     złotych).'
   slots:
-  - {id: p52_1, span: [87, 112], type: text, context: 1 Umowy za cenę ▢ zł}
+  - {id: p52_1, span: [87, 112], type: text, label: cena sprzedaży serwisu internetowego, context: 1 Umowy za cenę ▢ zł}
   - {id: p52_2, span: [126, 135], type: amount, context: za cenę zł słownie ▢ złotych}
 - p: 53
   role: item
@@ -223,7 +224,7 @@ blocks:
 
     o numerze ………………………………… .'
   slots:
-  - {id: p53_1, span: [97, 111], type: text, context: bankowy Sprzedawcy o numerze ▢}
+  - {id: p53_1, span: [97, 111], type: text, label: numer rachunku bankowego Sprzedawcy, context: bankowy Sprzedawcy o numerze ▢}
 - p: 54
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
@@ -250,7 +251,7 @@ blocks:
   text: Wydanie przedmiotu Umowy nastąpi w dniu .........................., pod warunkiem otrzymania przez Sprzedawcę całości ceny określonej
     w § 4 ust. 1 Umowy.
   slots:
-  - {id: p60_1, span: [40, 66], type: date, context: Umowy nastąpi w dniu ▢ pod warunkiem}
+  - {id: p60_1, span: [40, 66], type: date, label: data wydania przedmiotu umowy, context: Umowy nastąpi w dniu ▢ pod warunkiem}
 - p: 61
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -279,10 +280,12 @@ blocks:
     w każdy dzień roboczy w godzinach od …… do …… i winno być przesłane drogą elektroniczną poprzez wysłanie e-mail na adres Sprzedawcy: …………………………
     (należy wskazać adres e-mail).'
   slots:
-  - {id: p66_1, span: [219, 221], type: text, context: ramach gwarancji w terminie ▢ dni od}
-  - {id: p66_2, span: [406, 408], type: date, context: roboczy w godzinach od ▢ do i}
-  - {id: p66_3, span: [412, 414], type: date, context: w godzinach od do ▢ i winno}
-  - {id: nalezy_wskazac_adres_e_mail, span: [502, 512], type: text, hint: należy wskazać adres e-mail}
+  - {id: p66_1, span: [219, 221], type: text, label: liczba dni na usunięcie błędu w ramach gwarancji, context: ramach gwarancji w terminie ▢
+      dni od}
+  - {id: p66_2, span: [406, 408], type: date, label: godzina rozpoczęcia przyjmowania zgłoszeń błędów, context: roboczy w godzinach od ▢ do i}
+  - {id: p66_3, span: [412, 414], type: date, label: godzina zakończenia przyjmowania zgłoszeń błędów, context: w godzinach od do ▢ i winno}
+  - {id: nalezy_wskazac_adres_e_mail, span: [502, 512], type: text, hint: należy wskazać adres e-mail, label: adres e-mail Sprzedawcy do zgłaszania
+      błędów}
   inline_hints:
   - {span: [513, 542], text: należy wskazać adres e-mail}
 - p: 67
@@ -291,7 +294,8 @@ blocks:
   text: 'Sprzedawca udziela Kupującemu gwarancji na serwis internetowy będący przedmiotem umowy. Gwarancja, o której mowa w zdaniu pierwszym,
     zostanie udzielona na okres ……… (słownie: ……) miesięcy, począwszy od daty odebrania serwisu internetowego przez Kupującego.'
   slots:
-  - {id: p67_1, span: [161, 164], type: text, context: zostanie udzielona na okres ▢ miesięcy począwszy}
+  - {id: p67_1, span: [161, 164], type: text, label: liczba miesięcy gwarancji na serwis internetowy, context: zostanie udzielona na okres ▢ miesięcy
+      począwszy}
   - {id: p67_2, span: [175, 177], type: amount, context: udzielona na okres słownie ▢ miesięcy począwszy}
 - p: 68
   role: item
@@ -352,7 +356,8 @@ blocks:
   text: Autorskie prawa osobiste związane z projektem, poszczególnymi elementami graficznymi indywidualizującymi serwis internetowy pozostają
     przy podmiocie, który serwis wykonał, tj. …………………………………………………………… (należy oznaczyć podmiot, który wykonał stronę).
   slots:
-  - {id: nalezy_oznaczyc_podmiot_ktory_wykonal_strone, span: [176, 199], type: text, hint: 'należy oznaczyć podmiot, który wykonał stronę'}
+  - {id: nalezy_oznaczyc_podmiot_ktory_wykonal_strone, span: [176, 199], type: text, hint: 'należy oznaczyć podmiot, który wykonał stronę', label: 'podmiot,
+      który wykonał serwis internetowy'}
   inline_hints:
   - {span: [200, 247], text: 'należy oznaczyć podmiot, który wykonał stronę'}
 - p: 83
@@ -391,7 +396,7 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Dla sporów wynikłych na tle niniejszej Umowy właściwy będzie Sąd w ...................................
   slots:
-  - {id: p90_1, span: [67, 102], type: place, context: właściwy będzie Sąd w ▢}
+  - {id: p90_1, span: [67, 102], type: place, label: miejscowość siedziby sądu, context: właściwy będzie Sąd w ▢}
 - p: 91
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}

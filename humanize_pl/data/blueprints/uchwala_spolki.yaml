@@ -55,8 +55,8 @@ document:
     layout: {align: right, indent: {first: 708}, size: 10.0}
     text: ……………………………, dnia …………………… r.
     slots:
-    - {id: miejscowosc_i_data, span: [0, 11], type: place_date, hint: miejscowość i data}
-    - {id: miejscowosc_i_data_2, span: [18, 26], type: place_date, hint: miejscowość i data}
+    - {id: miejscowosc_i_data, span: [0, 11], type: place_date, hint: miejscowość sporządzenia}
+    - {id: miejscowosc_i_data_2, span: [18, 26], type: place_date, hint: data sporządzenia}
   - p: 1
     role: hint
     layout: {align: right, indent: {first: 708}, size: 10.0, italic: true}
@@ -69,20 +69,20 @@ document:
     layout: {align: center, size: 14.0, bold: true}
     text: UCHWAŁA nr …………………
     slots:
-    - {id: p3_1, span: [11, 18], type: text, context: UCHWAŁA nr ▢}
+    - {id: p3_1, span: [11, 18], type: text, label: numer uchwały, context: UCHWAŁA nr ▢}
   - p: 4
     role: body
     layout: {align: center, size: 14.0, bold: true}
     text: z dnia ………………………
     slots:
-    - {id: p4_1, span: [7, 16], type: date, context: z dnia ▢}
+    - {id: p4_1, span: [7, 16], type: date, label: data podjęcia uchwały, context: z dnia ▢}
   - p: 5
     role: body
     layout: {align: center, size: 14.0, bold: true}
     text: 'Wspólników Spółki ……………………………… '
     slots:
-    - {id: nalezy_wskazac_nazwe_spolki_oraz_jej_forme_prawn, span: [18, 30], type: text, hint: należy wskazać nazwę spółki oraz jej formę prawną
-        np. z ograniczoną odpowiedzialnością}
+    - {id: nalezy_wskazac_nazwe_spolki_oraz_jej_forme_prawn, span: [18, 30], type: text, hint: należy wskazać nazwę spółki oraz jej formę prawną np.
+        z ograniczoną odpowiedzialnością, label: nazwa Spółki wraz z formą prawną}
   - p: 6
     role: hint
     layout: {align: justify, size: 10.0}
@@ -99,20 +99,20 @@ document:
     layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: ……………………………………………………………………………………………………………………………………
     slots:
-    - {id: p9_1, span: [0, 50], type: text, context: ▢}
+    - {id: p9_1, span: [0, 50], type: text, label: treść § 1 ust. 1 uchwały, context: ▢}
   - p: 10
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: ……………………………………………………………………………………………………………………………………
     slots:
-    - {id: p10_1, span: [0, 50], type: text, context: ▢}
+    - {id: p10_1, span: [0, 50], type: text, label: treść § 1 ust. 2 uchwały, context: ▢}
   - p: 11
     role: item
     layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
     text: ……………………………………………………………………………………………………………………………………
     slots:
     - {id: przedmiot_podjetej_uchwaly_powinien_w_sposob_jed, span: [0, 50], type: text, hint: przedmiot podjętej uchwały powinien w sposób jednoznaczny  określać
-        decyzję podjętą przez wspólników}
+        decyzję podjętą przez wspólników, label: treść § 1 ust. 3 uchwały}
   - p: 12
     role: hint
     layout: {align: justify, size: 10.0}
@@ -135,8 +135,8 @@ document:
     layout: {align: justify, size: 10.0}
     text: Uchwała została podjęta w głosowaniu jawnym/tajnym jednogłośnie/za uchwałą oddano ……… głosów za, ……… głosów przeciw.
     slots:
-    - {id: p18_1, span: [82, 85], type: text, context: jednogłośnie za uchwałą oddano ▢ głosów za}
-    - {id: p18_2, span: [97, 100], type: text, context: uchwałą oddano głosów za ▢ głosów przeciw.}
+    - {id: p18_1, span: [82, 85], type: text, label: liczba głosów za uchwałą, context: jednogłośnie za uchwałą oddano ▢ głosów za}
+    - {id: p18_2, span: [97, 100], type: text, label: liczba głosów przeciw uchwale, context: uchwałą oddano głosów za ▢ głosów przeciw.}
   - {p: 19, role: spacer}
   - {p: 20, role: spacer}
   - p: 21

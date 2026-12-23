@@ -18,8 +18,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 41, end: 54, italic: true}]}
   text: 'zawarta w dniu ……………………… roku w …………………… (miejscowość), pomiędzy:'
   slots:
-  - {id: p3_1, span: [15, 24], type: date, context: zawarta w dniu ▢ roku w}
-  - {id: miejscowosc, span: [32, 40], type: place, hint: miejscowość}
+  - {id: p3_1, span: [15, 24], type: date, label: data zawarcia umowy, context: zawarta w dniu ▢ roku w}
+  - {id: miejscowosc, span: [32, 40], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [41, 54], text: miejscowość}
 - {p: 4, role: spacer}
@@ -64,10 +64,10 @@ blocks:
   layout: {align: justify, size: 10.0, tabs: 1}
   text: "lek. med. ………………………………………………………… prowadzącym Indywidualną Praktykę Lekarską\nz siedzibą w ……………………, NIP …………………………, REGON ……………………………………\t"
   slots:
-  - {id: p14_1, span: [10, 32], type: text, context: lek. med. ▢ prowadzącym Indywidualną}
-  - {id: p14_2, span: [89, 97], type: place, context: Lekarską z siedzibą w ▢ NIP REGON}
-  - {id: p14_3, span: [103, 113], type: id_number, context: z siedzibą w NIP ▢ REGON}
-  - {id: p14_4, span: [121, 135], type: id_number, context: siedzibą w NIP REGON ▢}
+  - {id: p14_1, span: [10, 32], type: text, label: imię i nazwisko Przyjmującego zamówienie, context: lek. med. ▢ prowadzącym Indywidualną}
+  - {id: p14_2, span: [89, 97], type: place, label: miejscowość siedziby Przyjmującego zamówienie, context: Lekarską z siedzibą w ▢ NIP REGON}
+  - {id: p14_3, span: [103, 113], type: id_number, label: NIP Przyjmującego zamówienie, context: z siedzibą w NIP ▢ REGON}
+  - {id: p14_4, span: [121, 135], type: id_number, label: REGON Przyjmującego zamówienie, context: siedzibą w NIP REGON ▢}
 - {p: 15, role: spacer}
 - p: 16
   role: party_alias
@@ -92,9 +92,10 @@ blocks:
   text: Udzielający zamówienia powierza, a Przyjmujący zamówienie przyjmuje do wykonania udzielanie świadczeń zdrowotnych w zakresie ……………………………………
     w podmiocie leczniczym Udzielającego zamówienia przy ul. ……………………………… w ……...................
   slots:
-  - {id: p21_1, span: [125, 139], type: content, context: świadczeń zdrowotnych w zakresie ▢ w podmiocie}
-  - {id: p21_2, span: [197, 209], type: address, context: Udzielającego zamówienia przy ul. ▢ w}
-  - {id: p21_3, span: [212, 233], type: place, context: zamówienia przy ul. w ▢}
+  - {id: p21_1, span: [125, 139], type: content, label: zakres udzielanych świadczeń zdrowotnych, context: świadczeń zdrowotnych w zakresie ▢
+      w podmiocie}
+  - {id: p21_2, span: [197, 209], type: address, label: ulica i numer podmiotu leczniczego, context: Udzielającego zamówienia przy ul. ▢ w}
+  - {id: p21_3, span: [212, 233], type: place, label: miejscowość położenia podmiotu leczniczego, context: zamówienia przy ul. w ▢}
 - p: 22
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 157, end: 182, bold: true}]}
@@ -119,8 +120,9 @@ blocks:
     z zachowaniem prawa do wynagrodzenia w wysokości odpowiadającej ……….. godzinom świadczenia usług (wg wynagrodzenia z § 7 ust. 1 umowy za świadczenie
     usług medycznych) za jeden dzień możliwości nieświadczenia usług.
   slots:
-  - {id: p25_1, span: [108, 117], type: date, context: umową przez okres do ▢ dni roboczych}
-  - {id: p25_2, span: [204, 209], type: text, context: wynagrodzenia w wysokości odpowiadającej ▢ godzinom świadczenia}
+  - {id: p25_1, span: [108, 117], type: date, label: liczba dni roboczych nieświadczenia usług w roku, context: umową przez okres do ▢ dni roboczych}
+  - {id: p25_2, span: [204, 209], type: text, label: liczba godzin wynagradzanych za dzień nieświadczenia usług, context: wynagrodzenia w wysokości
+      odpowiadającej ▢ godzinom świadczenia}
 - p: 26
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}, spans: [{start: 43, end: 65, bold: true}, {start: 112,
@@ -314,19 +316,19 @@ blocks:
   layout: {align: justify, indent: {left: 1080}, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ………
   slots:
-  - {id: p67_1, span: [0, 3], type: text, context: ▢}
+  - {id: p67_1, span: [0, 3], type: text, label: składnik wynagrodzenia Przyjmującego zamówienie, context: ▢}
 - p: 68
   role: item
   layout: {align: justify, indent: {left: 1080}, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ………
   slots:
-  - {id: p68_1, span: [0, 3], type: text, context: ▢}
+  - {id: p68_1, span: [0, 3], type: text, label: składnik wynagrodzenia Przyjmującego zamówienie, context: ▢}
 - p: 69
   role: item
   layout: {align: justify, indent: {left: 1080}, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: ………
   slots:
-  - {id: p69_1, span: [0, 3], type: text, context: ▢}
+  - {id: p69_1, span: [0, 3], type: text, label: składnik wynagrodzenia Przyjmującego zamówienie, context: ▢}
 - p: 70
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
@@ -339,8 +341,10 @@ blocks:
     miesiącu rozliczeniowym, na podstawie złożonej Udzielającemu zamówienia przez Przyjmującego zamówienie prawidłowo wystawionej faktury za wykonane
     świadczenia, najpóźniej do …… dnia miesiąca następującego po miesiącu rozliczeniowym.
   slots:
-  - {id: p71_1, span: [91, 95], type: date, context: comiesięcznie w terminie do ▢ dnia miesiąca}
-  - {id: p71_2, span: [312, 314], type: date, context: wykonane świadczenia najpóźniej do ▢ dnia miesiąca}
+  - {id: p71_1, span: [91, 95], type: date, label: 'dzień miesiąca, do którego wypłacane jest wynagrodzenie', context: comiesięcznie w terminie
+      do ▢ dnia miesiąca}
+  - {id: p71_2, span: [312, 314], type: date, label: 'dzień miesiąca, do którego najpóźniej składana jest faktura', context: wykonane świadczenia
+      najpóźniej do ▢ dnia miesiąca}
 - p: 72
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 54, end: 78, bold: true}]}
@@ -348,7 +352,8 @@ blocks:
 
     o numerze rachunku: ……………………………… .'
   slots:
-  - {id: p72_1, span: [99, 112], type: text, context: zamówienie o numerze rachunku ▢}
+  - {id: p72_1, span: [99, 112], type: text, label: numer rachunku bankowego Przyjmującego zamówienie, context: zamówienie o numerze rachunku
+      ▢}
 - p: 73
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 57, end: 82, bold: true}]}
@@ -391,9 +396,9 @@ blocks:
   layout: {align: justify, size: 10.0}
   text: Umowa jest zawarta na czas nieokreślony i wchodzi w życie w dniu …………… / określony i obowiązuje od dnia ……………… r. do dnia …………………… r.
   slots:
-  - {id: p83_1, span: [65, 70], type: date, context: w życie w dniu ▢ określony i}
-  - {id: p83_2, span: [104, 110], type: date, context: i obowiązuje od dnia ▢ r. do}
-  - {id: p83_3, span: [122, 130], type: date, context: dnia r. do dnia ▢ r.}
+  - {id: p83_1, span: [65, 70], type: date, label: data wejścia umowy w życie, context: w życie w dniu ▢ określony i}
+  - {id: p83_2, span: [104, 110], type: date, label: data początku obowiązywania umowy, context: i obowiązuje od dnia ▢ r. do}
+  - {id: p83_3, span: [122, 130], type: date, label: data końca obowiązywania umowy, context: dnia r. do dnia ▢ r.}
 - {p: 84, role: spacer}
 - p: 85
   role: clause_heading

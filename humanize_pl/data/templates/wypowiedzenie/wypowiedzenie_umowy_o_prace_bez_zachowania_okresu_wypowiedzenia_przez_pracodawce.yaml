@@ -9,8 +9,8 @@ blocks:
   layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 9, end: 22, italic: true}, {start: 37, end: 43, italic: true}]}
   text: …………………… (miejscowość), dnia …………….. (data)
   slots:
-  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość}
-  - {id: data, span: [29, 36], type: date, hint: data}
+  - {id: miejscowosc, span: [0, 8], type: place, hint: miejscowość sporządzenia}
+  - {id: data, span: [29, 36], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [9, 22], text: miejscowość}
   - {span: [37, 43], text: data}
@@ -107,7 +107,7 @@ blocks:
   text: Jednocześnie informuje, iż w terminie 21 dni od dnia doręczenia niniejszego pisma przysługuje Pani/Panu prawo do wniesienia odwołania
     do Sądu Pracy – Sądu Rejonowego w ……………………… (miejscowość) Wydział ………… (numer wydziału), ul. ………………………………………………… (adres sądu). 
   slots:
-  - {id: miejscowosc_2, span: [168, 177], type: place, hint: miejscowość}
+  - {id: miejscowosc_2, span: [168, 177], type: place, hint: miejscowość siedziby sądu pracy}
   - {id: numer_wydzialu, span: [200, 204], type: text, hint: numer wydziału}
   - {id: adres_sadu, span: [227, 246], type: address, hint: adres sądu}
   inline_hints:

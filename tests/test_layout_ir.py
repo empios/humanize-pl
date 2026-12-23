@@ -477,6 +477,39 @@ def _labels(row) -> dict[str, str]:
     return {s["id"]: s["label"] for b in row.document["blocks"] for s in b["slots"] if s["label"]}
 
 
+def test_every_blank_in_a_sentence_has_a_name() -> None:
+    """Cut from its sentence, a label said "Umowy zawartej na czas określony od" for the day a
+    lease starts. A sum in words is named by the sum before it."""
+    bare = re.compile(r"data|miejscowość|dzień/miesiąc/rok|miejscowość, data .*", re.I)
+    for row in templates():
+        for block in row.document["blocks"]:
+            for slot in block["slots"]:
+                where = f"{row.id} {slot['id']}"
+                name = slot["hint"] or slot["label"]
+                context = slot["context"] or ""
+                example = any(
+                    note["start"] < slot["start"] < note["end"] for note in block["inline_hints"]
+                )
+                if re.search(r"[^\W\d_]", context) and "słownie" not in context and not example:
+                    assert name, where
+                assert not name or not bare.fullmatch(name), where
+                assert not re.search(r"[…▢\n]", slot["label"] or ""), where
+
+
+def test_the_day_a_contract_is_made_has_one_name_wherever_it_is_asked() -> None:
+    """§ 9 of the lease asks it again, § 4 of the preliminary contract the day of the promised
+    one: another name is another day."""
+    rows = {row.id: row for row in templates()}
+
+    def dates(template_id: str) -> list[str]:
+        slots = [s for b in rows[template_id].document["blocks"] for s in b["slots"]]
+        return [s["hint"] for s in slots if s["type"] == "date" and s["hint"]]
+
+    lease = dates("umowa_najmu/umowa_najmu_okazjonalnego_lokalu")
+    assert lease.count("data zawarcia umowy") == 2
+    assert dates("umowa_przedwstepna").count("data zawarcia umowy przyrzeczonej") == 3
+
+
 def test_a_contract_term_is_a_choice_between_two_dated_variants() -> None:
     """ "na czas nieoznaczony od dnia …/oznaczony od … do …" has two parts, too few
     for `_alternatives`: the template marks each variant and names each date by
@@ -918,12 +951,9 @@ def test_the_blanks_of_either_way_say_what_they_are_for() -> None:
         "nazwa_banku_2": "nazwa banku Pożyczkodawcy",
         "numer_rachunku_2": "numer rachunku bankowego Pożyczkodawcy",
     }
-    assert _labels(rows["umowa_najmu/umowa_najmu_instytucjonalnego"]) == {
-        "p67_1": "liczba dni na wpłatę kaucji od podpisania umowy"
-    }
-    assert _labels(rows["umowa_najmu/umowa_najmu_okazjonalnego_lokalu"]) == {
-        "p58_1": "liczba dni na wpłatę kaucji od podpisania umowy"
-    }
+    deposit = "liczba dni na wpłatę kaucji od podpisania umowy"
+    assert _labels(rows["umowa_najmu/umowa_najmu_instytucjonalnego"])["p67_1"] == deposit
+    assert _labels(rows["umowa_najmu/umowa_najmu_okazjonalnego_lokalu"])["p58_1"] == deposit
     cleaning = _labels(rows["umowa_uslug/umowa_o_swiadczenie_uslug_sprzatania"])
     assert {k: v for k, v in cleaning.items() if k.startswith("p38")} == {
         "p38_1": "wynagrodzenie miesięczne",
@@ -992,10 +1022,105 @@ def test_the_notice_clause_says_which_lease_it_is_for(
         assert block["spans"] == []
 
 
+@pytest.mark.parametrize(
+    ("p", "settled", "emphasis"),
+    [
+        (
+            41,
+            [
+                "Licencja jest niewyłączna i uprawnia do korzystania z Utworu przez "
+                "Licencjobiorcę bez ograniczeń terytorialnych. ",
+                "Licencja jest wyłączna i uprawnia do korzystania z Utworu przez "
+                "Licencjobiorcę bez ograniczeń terytorialnych. ",
+            ],
+            ["niewyłączna/wyłączna"],
+        ),
+        (
+            42,
+            [
+                "Licencja na korzystanie z Utworu zostaje udzielona na czas oznaczony od dnia "
+                "{{data_poczatku_licencji_na_czas_oznaczony}} do dnia "
+                "{{data_konca_licencji_na_czas_oznaczony}}.",
+                "Licencja na korzystanie z Utworu zostaje udzielona na czas nieoznaczony.",
+            ],
+            ["oznaczony", "nieoznaczony"],
+        ),
+        (
+            47,
+            [
+                "Licencjobiorca jest uprawniony do udzielania dalszej licencji osobom trzecim. ",
+                "Licencjobiorca nie jest uprawniony do udzielania dalszej licencji osobom "
+                "trzecim. ",
+            ],
+            ["jest", "nie jest"],
+        ),
+        (
+            51,
+            [
+                "Korzystanie z Utworu zgodnie z postanowieniami niniejszej umowy będzie odbywać "
+                "się odpłatnie.",
+                "Korzystanie z Utworu zgodnie z postanowieniami niniejszej umowy będzie odbywać "
+                "się nieodpłatnie.",
+            ],
+            ["odpłatnie/ nieodpłatnie"],
+        ),
+    ],
+)
+def test_a_licence_keeps_one_side_of_each_slash(
+    p: int, settled: list[str], emphasis: list[str]
+) -> None:
+    """ "niewyłączny/wyłączny", "jest/nie jest": unmarked, both stayed in the contract. A
+    licence for a term has its dates, one without a term has none."""
+    block = _block("umowa_o_dzielo/umowa_licencji", p)
+    assert _settled(block) == settled
+    assert [block["text"][s["start"] : s["end"]] for s in block["spans"]] == emphasis
+
+
+def test_the_word_for_each_side_of_a_licence_stands_only_in_its_variant() -> None:
+    """ "wyłączny" told nothing of the licence, as its § 2 has a "wyłącznym właścicielem": a
+    request with both words in it got the "niewyłączny" one. No other clause says "wyłączna"."""
+    row = next(r for r in templates() if r.id == "umowa_o_dzielo/umowa_licencji")
+    assert "jest wyłącznym właścicielem praw" in _block(row.id, 31)["text"]
+    for word, p in (("wyłączna", 41), ("oznaczony", 42), ("odpłatnie", 51)):
+        for side in (word, f"nie{word}"):
+            said = [b["p"] for b in row.document["blocks"] if re.search(rf"\b{side}\b", b["text"])]
+            assert said == [p], side
+
+
+def test_the_fee_of_a_licence_is_paid_only_when_there_is_one() -> None:
+    """ "[opcjonalnie w przypadku wersji odpłatnej]" stands by the fee alone; how it is paid
+    was agreed for a free licence too."""
+    fee, payment = (_block("umowa_o_dzielo/umowa_licencji", p) for p in (52, 53))
+    assert fee["text"].startswith("[opcjonalnie w przypadku wersji odpłatnej] Tytułem wynagrodzenia")
+    assert written(payment) == (
+        "Jeżeli korzystanie z Utworu jest odpłatne, wynagrodzenie zostanie przekazane "
+        "Licencjodawcy przelewem bankowym  w terminie {{p53_1}} dni  od podpisania niniejszej "
+        "umowy, na rachunek bankowy Licencjodawcy o numerze: {{p53_2}}."
+    )
+
+
+def test_the_licence_names_its_blanks() -> None:
+    """Cut from its sentence, a label said "Autorskim i prawach pokrewnych, który stanowi …"."""
+    row = next(r for r in templates() if r.id == "umowa_o_dzielo/umowa_licencji")
+    assert _labels(row) == {
+        "w_tym_miejscu_nalezy_wskazac_co_jest_przedmiotem": "utwór będący przedmiotem licencji",
+        "p37_1": "pole eksploatacji",
+        "p38_1": "pole eksploatacji",
+        "w_tym_postanowieniu_nalezy_okreslic_pola_eksploa": "pole eksploatacji",
+        "data_poczatku_licencji_na_czas_oznaczony": "data początku licencji na czas oznaczony",
+        "data_konca_licencji_na_czas_oznaczony": "data końca licencji na czas oznaczony",
+        "p52_1": "wynagrodzenie za korzystanie z Utworu",
+        "p52_2": "wynagrodzenie za korzystanie z Utworu słownie",
+        "p53_1": "liczba dni na zapłatę wynagrodzenia od podpisania umowy",
+        "p53_2": "numer rachunku bankowego Licencjodawcy",
+    }
+
+
 def test_the_parking_lease_names_its_blanks() -> None:
     """Cut from its sentence, a label said "Góry w terminie do … dnia każdego"."""
     row = next(r for r in templates() if r.id == "umowa_najmu/umowa_najmu_miejsca_parkingowego")
     assert _labels(row) == {
+        "numer_miejsca_parkingowego": "numer miejsca parkingowego",
         "p29_2": "ulica i numer nieruchomości",
         "p30_1": "powierzchnia miejsca parkingowego w m2",
         "p30_2": "numer księgi wieczystej",
@@ -1016,6 +1141,22 @@ def test_the_parking_lease_names_its_blanks() -> None:
         "p49_6": "liczba dni na zwrot kaucji po zakończeniu najmu",
         "p59_1": "liczba dni na zwrot miejsca parkingowego",
     }
+    # a bare "miejscowość" is where the contract is made, so the other town says whose it is
+    towns = [s for b in row.document["blocks"] for s in b["slots"] if s["type"] == "place"]
+    assert {s["id"]: s["hint"] for s in towns} == {
+        "miejscowosc": "miejscowość zawarcia umowy",
+        "miejscowosc_2": "miejscowość położenia nieruchomości",
+    }
+
+
+def test_the_parking_lease_asks_which_space_it_lets() -> None:
+    """ "miejsce parkingowe nr 12" of a request had no blank to go to."""
+    plot = _block("umowa_najmu/umowa_najmu_miejsca_parkingowego", 29)
+    assert written(plot) == (
+        "Wynajmujący oświadcza, że jest właścicielem miejsca parkingowego nr "
+        "{{numer_miejsca_parkingowego}} znajdującego się na terenie nieruchomości położonej w "
+        "[miejscowość] {{miejscowosc_2}} przy ul. {{p29_2}}."
+    )
 
 
 def test_the_lease_of_a_movable_names_its_blanks() -> None:

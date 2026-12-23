@@ -14,8 +14,8 @@ blocks:
   layout: {align: justify, size: 10.0, spans: [{start: 49, end: 62, italic: true}]}
   text: 'Zawarta w dniu …………………………… 2025 r. w …………………………… (miejscowość), '
   slots:
-  - {id: p2_1, span: [15, 26], type: date, context: Zawarta w dniu ▢ 2025 r.}
-  - {id: miejscowosc, span: [37, 48], type: place, hint: miejscowość}
+  - {id: p2_1, span: [15, 26], type: date, label: data zawarcia umowy, context: Zawarta w dniu ▢ 2025 r.}
+  - {id: miejscowosc, span: [37, 48], type: place, hint: miejscowość zawarcia umowy}
   inline_hints:
   - {span: [49, 62], text: miejscowość}
 - {p: 3, role: spacer}
@@ -94,20 +94,21 @@ blocks:
   layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
   text: ………………………………………………………………………………………………………………………………..;
   slots:
-  - {id: p23_1, span: [0, 50], type: content, context: ▢}
+  - {id: p23_1, span: [0, 50], type: content, label: działalność uznawana za konkurencyjną, context: ▢}
 - p: 24
   role: item
   layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
   text: ………………………………………………………………………………………………………………………………..;
   slots:
-  - {id: p24_1, span: [0, 50], type: content, context: ▢}
+  - {id: p24_1, span: [0, 50], type: content, label: działalność uznawana za konkurencyjną, context: ▢}
 - p: 25
   role: item
   layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………………………………….. .
   slots:
   - {id: opisanie_dzialalnosci_konkurencyjnej_moze_polega, span: [0, 51], type: content, hint: opisanie działalności konkurencyjnej może polegać
-      w szczególności na wskazaniu świadczeń jakich Zleceniobiorca nie może udzielać w związku z zawartą umową o świadczenie usług}
+      w szczególności na wskazaniu świadczeń jakich Zleceniobiorca nie może udzielać w związku z zawartą umową o świadczenie usług, label: działalność
+      uznawana za konkurencyjną}
 - p: 26
   role: hint
   layout: {align: justify, indent: {left: 360}, size: 10.0, italic: true}
@@ -128,9 +129,10 @@ blocks:
     po zakończeniu trwania tego stosunku przez ………………. (np. miesięcy, lat – w orzecznictwie podkreśla się możliwość ustanowienia zakazu konkurencji
     również na okres po zakończeniu trwania umowy). Zleceniobiorca powstrzyma się od działań konkurencyjnych, a w szczególności nie będzie:'
   slots:
-  - {id: p30_1, span: [109, 120], type: date, context: świadczenie usług z dnia ▢ a także}
+  - {id: p30_1, span: [109, 120], type: date, label: data zawarcia umowy o świadczenie usług, context: świadczenie usług z dnia ▢ a także}
   - {id: np_miesiecy_lat_w_orzecznictwie_podkresla_sie_mo, span: [183, 190], type: person, hint: 'np. miesięcy, lat – w orzecznictwie podkreśla
-      się możliwość ustanowienia zakazu konkurencji również na okres po zakończeniu trwania umowy'}
+      się możliwość ustanowienia zakazu konkurencji również na okres po zakończeniu trwania umowy', label: okres zakazu konkurencji po zakończeniu
+      współpracy Stron}
   inline_hints:
   - {span: [191, 330], text: 'np. miesięcy, lat – w orzecznictwie podkreśla się możliwość ustanowienia zakazu konkurencji również na okres po
       zakończeniu trwania umowy'}
@@ -166,16 +168,16 @@ blocks:
   text: 'Za każde naruszenie przez Zleceniobiorcę postanowień niniejszej umowy w zakresie podejmowania działalności konkurencyjnej, Zleceniodawcy
     będzie przysługiwać kara umowna w wysokości ………….. zł (słownie: ……….. złotych).'
   slots:
-  - {id: p37_1, span: [181, 187], type: amount, context: kara umowna w wysokości ▢ zł}
+  - {id: p37_1, span: [181, 187], type: amount, label: kara umowna za naruszenie zakazu konkurencji, context: kara umowna w wysokości ▢ zł}
   - {id: p37_2, span: [201, 206], type: amount, context: w wysokości zł słownie ▢ złotych}
 - p: 38
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 100, end: 113, bold: true}]}
   text: 'Karma umowna, o której mowa w ust. 1 będzie płatna w ciągu …….. dni od dnia ……… na rachunek bankowy Zleceniodawcy: …….. .'
   slots:
-  - {id: p38_1, span: [59, 63], type: text, context: będzie płatna w ciągu ▢ dni od}
-  - {id: p38_2, span: [76, 79], type: date, context: ciągu dni od dnia ▢ na rachunek}
-  - {id: p38_3, span: [115, 120], type: text, context: na rachunek bankowy Zleceniodawcy ▢}
+  - {id: p38_1, span: [59, 63], type: text, label: liczba dni na zapłatę kary umownej, context: będzie płatna w ciągu ▢ dni od}
+  - {id: p38_2, span: [76, 79], type: date, label: 'data, od której biegnie termin zapłaty kary umownej', context: ciągu dni od dnia ▢ na rachunek}
+  - {id: p38_3, span: [115, 120], type: text, label: numer rachunku bankowego Zleceniodawcy, context: na rachunek bankowy Zleceniodawcy ▢}
 - {p: 39, role: spacer}
 - p: 40
   role: clause_heading

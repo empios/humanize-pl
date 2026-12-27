@@ -186,15 +186,18 @@ blocks:
 - {p: 36, role: spacer}
 - p: 37
   role: body
-  layout: {align: justify, size: 10.0, spans: [{start: 232, end: 320, italic: true}]}
-  text: 'Jednocześnie informuję, że Pozwany podjął próbę mediacji lub innego pozasądowego sposobu rozwiązania sporu. Niemniej pozwany, pomimo
-    otrzymania przez Niego wezwania do zaprzestania dokonywania naruszeń dóbr osobistych z dnia ……………… (tutaj należy wskazać datę przesłania przedsądowego
-    wezwania wystosowanego do Pozwanego), nie zaprzestał powyższego. '
+  layout: {align: justify, size: 10.0, spans: [{start: 34, end: 153, italic: true}, {start: 270, end: 358, italic: true}]}
+  text: 'Jednocześnie informuję, że ……………… (czy strony podjęły próbę mediacji lub innego pozasądowego sposobu rozwiązania sporu, a jeżeli nie,
+    z jakiej przyczyny). Pozwany, pomimo otrzymania przez Niego wezwania do zaprzestania dokonywania naruszeń dóbr osobistych z dnia ……………… (tutaj
+    należy wskazać datę przesłania przedsądowego wezwania wystosowanego do Pozwanego), nie zaprzestał powyższego. '
   slots:
-  - {id: tutaj_nalezy_wskazac_date_przeslania_przedsadowe, span: [225, 231], type: date, hint: tutaj należy wskazać datę przesłania przedsądowego
+  - {id: proba_pozasadowego_rozwiazania_sporu, span: [27, 33], type: text, hint: 'czy strony podjęły próbę mediacji lub innego pozasądowego sposobu
+      rozwiązania sporu, a jeżeli nie, z jakiej przyczyny', label: próba mediacji lub innego pozasądowego rozwiązania sporu}
+  - {id: tutaj_nalezy_wskazac_date_przeslania_przedsadowe, span: [263, 269], type: date, hint: tutaj należy wskazać datę przesłania przedsądowego
       wezwania wystosowanego do Pozwanego, label: data wezwania do zaprzestania naruszeń dóbr osobistych}
   inline_hints:
-  - {span: [232, 320], text: tutaj należy wskazać datę przesłania przedsądowego wezwania wystosowanego do Pozwanego}
+  - {span: [34, 153], text: 'czy strony podjęły próbę mediacji lub innego pozasądowego sposobu rozwiązania sporu, a jeżeli nie, z jakiej przyczyny'}
+  - {span: [270, 358], text: tutaj należy wskazać datę przesłania przedsądowego wezwania wystosowanego do Pozwanego}
 - {p: 38, role: spacer}
 - p: 39
   role: body

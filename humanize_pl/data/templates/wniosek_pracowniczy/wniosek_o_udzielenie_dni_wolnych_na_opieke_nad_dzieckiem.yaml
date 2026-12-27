@@ -102,9 +102,15 @@ blocks:
 - {p: 18, role: spacer}
 - p: 19
   role: body
-  layout: {align: justify, size: 10.0}
+  layout: {align: justify, size: 10.0, spans: [{start: 185, end: 248, italic: true}]}
   text: 'Jednocześnie informuję, że w bieżącym roku nie korzystałam(em) / korzystałam(em) ze zwolnienia od pracy na opiekę nad wymienionym dzieckiem.
-    Drugi rodzic dziecka w bieżącym roku nie korzystał i nie będzie korzystał ze zwolnienia od pracy z tytułu opieki nad wymienionym dzieckiem. '
+    Drugi rodzic dziecka w bieżącym roku ……………… (czy drugi rodzic korzystał lub będzie korzystał ze zwolnienia) ze zwolnienia od pracy z tytułu
+    opieki nad wymienionym dzieckiem. '
+  slots:
+  - {id: drugi_rodzic_korzystal, span: [178, 184], type: text, hint: czy drugi rodzic korzystał lub będzie korzystał ze zwolnienia, label: korzystanie
+      drugiego rodzica ze zwolnienia (korzystał albo nie korzystał i nie będzie korzystał)}
+  inline_hints:
+  - {span: [185, 248], text: czy drugi rodzic korzystał lub będzie korzystał ze zwolnienia}
 - {p: 20, role: spacer}
 - {p: 21, role: spacer}
 - p: 22

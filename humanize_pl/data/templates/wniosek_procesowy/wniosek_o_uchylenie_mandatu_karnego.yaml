@@ -7,10 +7,10 @@ blocks:
 - p: 0
   role: body
   layout: {align: right, indent: {first: 708}, size: 10.0}
-  text: ……………..………………, dnia ……… 2025r.
+  text: ……………..………………, dnia ………
   slots:
-  - {id: p0_1, span: [0, 13], type: text, label: miejscowość sporządzenia, context: ▢ dnia 2025r.}
-  - {id: p0_2, span: [20, 23], type: date, label: data sporządzenia, context: dnia ▢ 2025r.}
+  - {id: p0_1, span: [0, 13], type: text, label: miejscowość sporządzenia, context: ▢ dnia}
+  - {id: p0_2, span: [20, 23], type: date, label: data sporządzenia, context: dnia ▢}
 - {p: 1, role: spacer}
 - p: 2
   role: blank_line

@@ -48,13 +48,13 @@ document:
   - {p: 1, role: spacer}
   - p: 2
     role: body
-    layout: {align: justify, size: 10.0, spans: [{start: 49, end: 62, italic: true}]}
-    text: 'Zawarta w dniu …………………………… 2025 r. w …………………………… (miejscowość), '
+    layout: {align: justify, size: 10.0, spans: [{start: 41, end: 54, italic: true}]}
+    text: 'Zawarta w dniu …………………………… w …………………………… (miejscowość), '
     slots:
-    - {id: p2_1, span: [15, 26], type: date, label: data zawarcia umowy, context: Zawarta w dniu ▢ 2025 r.}
-    - {id: miejscowosc, span: [37, 48], type: place, hint: miejscowość zawarcia umowy}
+    - {id: p2_1, span: [15, 26], type: date, label: data zawarcia umowy, context: Zawarta w dniu ▢}
+    - {id: miejscowosc, span: [29, 40], type: place, hint: miejscowość zawarcia umowy}
     inline_hints:
-    - {span: [49, 62], text: miejscowość}
+    - {span: [41, 54], text: miejscowość}
   - {p: 3, role: spacer}
   - p: 4
     role: party_connector

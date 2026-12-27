@@ -409,6 +409,39 @@ def test_no_template_leaves_two_spaces_beside_a_blank_or_a_caption() -> None:
                 )
 
 
+def test_no_template_prints_a_year_beside_a_blank_for_the_day() -> None:
+    """A day written into "…… 2025 r." read "5 stycznia 2027 r. 2025 r."."""
+    for row in templates():
+        for b in row.document["blocks"]:
+            for s in b["slots"]:
+                after = b["text"][s["end"] : s["end"] + 12]
+                assert not re.match(r"\s*(?:19|20)\d\d", after), f"{row.id} p{b['p']}: {after!r}"
+
+
+@pytest.mark.parametrize(
+    "template_id, stated, asked",
+    [
+        (
+            "pozew/pozew_o_ochrone_dobr_osobistych",
+            "podjął próbę mediacji",
+            "czy strony podjęły próbę mediacji lub innego pozasądowego sposobu rozwiązania"
+            " sporu, a jeżeli nie, z jakiej przyczyny",
+        ),
+        (
+            "wniosek_pracowniczy/wniosek_o_udzielenie_dni_wolnych_na_opieke_nad_dzieckiem",
+            "nie będzie korzystał",
+            "czy drugi rodzic korzystał lub będzie korzystał ze zwolnienia",
+        ),
+    ],
+)
+def test_a_template_states_no_fact_nobody_gave(template_id: str, stated: str, asked: str) -> None:
+    """The claim said the defendant had tried mediation, the leave request that the other
+    parent took no days: whether they did is a blank."""
+    [document] = [row.document for row in templates() if row.id == template_id]
+    assert not any(stated in b["text"] for b in document["blocks"])
+    assert asked in [s["hint"] for b in document["blocks"] for s in b["slots"]]
+
+
 def test_a_caption_broken_over_paragraphs_names_the_dots_above_it() -> None:
     blocks = layout_ir.from_text(
         "………………\n"

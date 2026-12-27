@@ -6,14 +6,14 @@ page: {size: [11906, 16838], margins: {top: 2269, bottom: 2268, left: 1418, righ
 blocks:
 - p: 0
   role: body
-  layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 12, end: 26, italic: true}, {start: 46, end: 52, italic: true}]}
-  text: …………………………… (miejscowość), dnia …………… 2025 r. (data)
+  layout: {align: right, indent: {first: 708}, size: 10.0, spans: [{start: 12, end: 26, italic: true}, {start: 38, end: 44, italic: true}]}
+  text: …………………………… (miejscowość), dnia …………… (data)
   slots:
   - {id: miejscowosc, span: [0, 11], type: place, hint: miejscowość sporządzenia}
   - {id: data, span: [32, 37], type: date, hint: data sporządzenia}
   inline_hints:
   - {span: [12, 25], text: miejscowość}
-  - {span: [46, 52], text: data}
+  - {span: [38, 44], text: data}
 - {p: 1, role: spacer}
 - p: 2
   role: blank_line

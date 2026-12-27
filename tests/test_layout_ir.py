@@ -424,8 +424,8 @@ def test_no_template_prints_a_year_beside_a_blank_for_the_day() -> None:
         (
             "pozew/pozew_o_ochrone_dobr_osobistych",
             "podjął próbę mediacji",
-            "czy strony podjęły próbę mediacji lub innego pozasądowego sposobu rozwiązania"
-            " sporu, a jeżeli nie, z jakiej przyczyny",
+            "czy strony podjęły próbę mediacji lub innego pozasądowego rozwiązania sporu,"
+            " a jeżeli nie, z jakiej przyczyny",
         ),
         (
             "wniosek_pracowniczy/wniosek_o_udzielenie_dni_wolnych_na_opieke_nad_dzieckiem",
@@ -439,7 +439,7 @@ def test_a_template_states_no_fact_nobody_gave(template_id: str, stated: str, as
     parent took no days: whether they did is a blank."""
     [document] = [row.document for row in templates() if row.id == template_id]
     assert not any(stated in b["text"] for b in document["blocks"])
-    assert asked in [s["hint"] for b in document["blocks"] for s in b["slots"]]
+    assert asked in [s["label"] or s["hint"] for b in document["blocks"] for s in b["slots"]]
 
 
 def test_a_caption_broken_over_paragraphs_names_the_dots_above_it() -> None:

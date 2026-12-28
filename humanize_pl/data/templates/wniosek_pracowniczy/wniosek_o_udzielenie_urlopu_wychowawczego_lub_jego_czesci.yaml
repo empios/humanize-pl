@@ -89,12 +89,11 @@ blocks:
     na podstawie art. 186 ustawy z dnia 26 czerwca 1974 r. - Kodeks pracy, zwracam się z wnioskiem o udzielenie mi urlopu wychowawczego w wymiarze
     ………………………………… (ilość) dni/tygodni/miesięcy (należy wybrać odpowiednie) od dnia ……………………. r. do dnia …………………………. (okres urlopu) r.'
   slots:
-  - {id: imie_i_nazwisko_dziecka, span: [56, 69], type: person, hint: imię i nazwisko dziecka, label: W celu zapewnienia osobistej opieki nad
-      moim dzieckiem}
-  - {id: data_urodzenia, span: [107, 115], type: date, hint: data urodzenia, label: W celu zapewnienia osobistej opieki nad moim dzieckiem}
-  - {id: ilosc, span: [277, 290], type: text, hint: ilość, label: W celu zapewnienia osobistej opieki nad moim dzieckiem}
-  - {id: w_celu_zapewnienia_osobistej_opieki_nad_moim_dzi, span: [356, 365], type: date, label: W celu zapewnienia osobistej opieki nad moim dzieckiem}
-  - {id: okres_urlopu, span: [377, 388], type: date, hint: okres urlopu, label: W celu zapewnienia osobistej opieki nad moim dzieckiem}
+  - {id: imie_i_nazwisko_dziecka, span: [56, 69], type: person, hint: imię i nazwisko dziecka}
+  - {id: data_urodzenia, span: [107, 115], type: date, hint: data urodzenia, label: data urodzenia dziecka}
+  - {id: ilosc, span: [277, 290], type: text, hint: ilość, label: wymiar urlopu wychowawczego}
+  - {id: w_celu_zapewnienia_osobistej_opieki_nad_moim_dzi, span: [356, 365], type: date, label: data początku urlopu wychowawczego}
+  - {id: okres_urlopu, span: [377, 388], type: date, hint: okres urlopu, label: data końca urlopu wychowawczego}
   inline_hints:
   - {span: [70, 95], text: imię i nazwisko dziecka}
   - {span: [116, 132], text: data urodzenia}

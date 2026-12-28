@@ -41,7 +41,8 @@ blocks:
   slots:
   - {id: dzien_miesiac_rok, span: [41, 52], type: date, hint: data zawarcia umowy najmu}
   - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz, span: [89, 107], type: text, hint: 'imię i nazwisko/firma, miejsce zamieszkania/siedziba
-      i adres; nr i seria dokumentu tożsamości; PESEL; NIP wynajmującego'}
+      i adres; nr i seria dokumentu tożsamości; PESEL; NIP wynajmującego', label: 'Wynajmujący: imię i nazwisko lub firma, miejsce zamieszkania
+      lub siedziba i adres'}
   - {id: miejscowosc, span: [305, 316], type: place, hint: miejscowość położenia wynajmowanego lokalu}
   - {id: ulica_numer_domu_mieszkania_kod_pocztowy, span: [340, 347], type: address, hint: 'ulica, numer i kod pocztowy wynajmowanego lokalu'}
   inline_hints:

@@ -455,6 +455,36 @@ def test_a_template_states_no_fact_nobody_gave(template_id: str, stated: str, as
     assert asked in [s["label"] or s["hint"] for b in document["blocks"] for s in b["slots"]]
 
 
+@pytest.mark.parametrize(
+    "template_id, asked",
+    [
+        (
+            "umowa_najmu/umowa_najmu_okazjonalnego_lokalu_oswiadczenie_o_poddaniu_sie_egzekucji",
+            ["Wynajmujący: imię i nazwisko lub firma, miejsce zamieszkania lub siedziba i adres"],
+        ),
+        (
+            "wniosek_pracowniczy/wniosek_o_udzielenie_urlopu_opiekunczego",
+            ["data początku urlopu opiekuńczego", "data końca urlopu opiekuńczego"],
+        ),
+        (
+            "wniosek_pracowniczy/wniosek_o_udzielenie_urlopu_wychowawczego_lub_jego_czesci",
+            [
+                "imię i nazwisko dziecka",
+                "data urodzenia dziecka",
+                "wymiar urlopu wychowawczego",
+                "data początku urlopu wychowawczego",
+                "data końca urlopu wychowawczego",
+            ],
+        ),
+    ],
+)
+def test_a_blank_says_whose_or_which_it_is(template_id: str, asked: list[str]) -> None:
+    """The tenant stood as the landlord too, and a leave ran "do dnia od 11 stycznia …"."""
+    [document] = [row.document for row in templates() if row.id == template_id]
+    labels = [s["label"] or s["hint"] for b in document["blocks"] for s in b["slots"]]
+    assert [label for label in labels if label in asked] == asked
+
+
 def test_a_caption_broken_over_paragraphs_names_the_dots_above_it() -> None:
     blocks = layout_ir.from_text(
         "………………\n"

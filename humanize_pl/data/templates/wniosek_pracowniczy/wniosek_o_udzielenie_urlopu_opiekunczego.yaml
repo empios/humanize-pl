@@ -90,7 +90,7 @@ blocks:
   slots:
   - {id: ilosc, span: [147, 160], type: text, hint: liczba dni wnioskowanego urlopu opiekuńczego}
   - {id: p17_2, span: [181, 190], type: date, label: data początku urlopu opiekuńczego, context: wymiarze dni od dnia ▢ r. do}
-  - {id: okres_urlopu, span: [202, 213], type: date, hint: okres urlopu}
+  - {id: okres_urlopu, span: [202, 213], type: date, hint: okres urlopu, label: data końca urlopu opiekuńczego}
   inline_hints:
   - {span: [161, 168], text: ilość}
   - {span: [217, 231], text: okres urlopu}

@@ -75,35 +75,11 @@ blocks:
   text: (imię i nazwisko/firma; miejsce zamieszkania/siedziba i adres; nr i seria dokumentu tożsamości; PESEL)
   hint_for: 15
   hint_kind: instruction
-- {p: 17, role: spacer}
-- p: 18
-  role: party_connector
-  layout: {align: justify, size: 10.0}
-  text: oraz
-- p: 19
-  role: blank_line
-  layout: {align: justify, size: 10.0}
-  text: …………………………………………………………………………………………………………………………………………………
-  slots:
-  - {id: p19_1, span: [0, 55], type: text, context: ▢}
-- p: 20
-  role: blank_line
-  layout: {align: justify, size: 10.0}
-  text: …………………………………………………………………………………………………………………………………………………
-  slots:
-  - {id: imie_i_nazwisko_firma_miejsce_zamieszkania_siedz_3, span: [0, 55], type: text, hint: imię i nazwisko/firma; miejsce zamieszkania/siedziba
-      i adres; nr i seria dokumentu tożsamości; PESEL}
-- p: 21
-  role: hint
-  layout: {align: justify, size: 10.0, italic: true}
-  text: (imię i nazwisko/firma; miejsce zamieszkania/siedziba i adres; nr i seria dokumentu tożsamości; PESEL)
-  hint_for: 20
-  hint_kind: instruction
 - {p: 22, role: spacer}
 - p: 23
   role: party_alias
-  layout: {align: justify, size: 10.0, spans: [{start: 23, end: 33, bold: true}]}
-  text: 'zwanymi w treści umowy Kupującym, '
+  layout: {align: justify, size: 10.0, spans: [{start: 22, end: 32, bold: true}]}
+  text: zwanym w treści umowy Kupującym,
   alias: Kupującym
 - {p: 24, role: spacer}
 - p: 25
@@ -155,7 +131,7 @@ blocks:
 - {p: 37, role: spacer}
 - p: 38
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: 'Sprzedawca oświadcza, że przenosi na Kupującego własność serwisu internetowego wskazanego
 
     w § 1 Umowy, a Kupujący nabywa ww. serwis i zobowiązuje się do zapłaty umówionej ceny. Przedmiot umowy obejmuje:'
@@ -185,11 +161,11 @@ blocks:
   - {id: p42_1, span: [0, 19], type: text, label: składnik sprzedawanego serwisu internetowego, context: ▢}
 - p: 43
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Szczegółowy spis praw majątkowych i niemajątkowych, wchodzących w skład przedmiotu umowy stanowi Załącznik nr 1 do niniejszej Umowy.
 - p: 44
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Sprzedawca oświadcza, że do dnia zawarcia niniejszej Umowy nie zbył ww. serwisu internetowego ani żadnego z jego składników na rzecz innego
     podmiotu niż Kupujący.
 - {p: 45, role: spacer}

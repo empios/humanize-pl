@@ -201,14 +201,14 @@ document:
       – sklasyfikowana zgodnie z Polską Klasyfikacją Działalności obejmuje:'
   - p: 40
     role: item
-    layout: {align: justify, indent: {left: 1134}, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}}
+    layout: {align: justify, indent: {left: 1134}, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
     text: ……… - PKD ……..
     slots:
     - {id: p40_1, span: [0, 3], type: text, label: rodzaj działalności gospodarczej Fundacji, context: ▢ PKD}
     - {id: p40_2, span: [10, 14], type: text, label: numer PKD działalności gospodarczej Fundacji, context: PKD ▢}
   - p: 41
     role: item
-    layout: {align: justify, indent: {left: 1134}, size: 10.0, marker: {text: e), kind: lowerLetter, src: auto, level: 0}}
+    layout: {align: justify, indent: {left: 1134}, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
     text: ……… - PKD ……..
     slots:
     - {id: p41_1, span: [0, 3], type: text, label: rodzaj działalności gospodarczej Fundacji, context: ▢ PKD}
@@ -316,23 +316,23 @@ document:
     text: 'Członkostwo w Radzie wygasa na skutek:'
   - p: 69
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
     text: dobrowolnego ustąpienia, zgłoszonego pisemnie do Przewodniczącego Rady,
   - p: 70
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
     text: utraty praw obywatelskich na skutek skazania prawomocnym wyrokiem sądu za przestępstwo popełnione z winy umyślnej,
   - p: 71
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
     text: odwołania, o którym mowa w punkcie 4. niniejszego paragrafu,
   - p: 72
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '9.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}}
     text: śmierci członka.
   - p: 73
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '10.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
     text: Nie można łączyć członkostwa w Radzie z członkostwem w Zarządzie.
   - {p: 74, role: spacer}
   - p: 75

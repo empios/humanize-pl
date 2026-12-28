@@ -316,7 +316,7 @@ document:
   - {p: 54, role: spacer}
   - p: 55
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 20, bold: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 20, bold: true}]}
     text: 'Administrator danych może rozwiązać niniejszą umowę ze skutkiem natychmiastowym, gdy Podmiot przetwarzający:'
   - p: 56
     role: item

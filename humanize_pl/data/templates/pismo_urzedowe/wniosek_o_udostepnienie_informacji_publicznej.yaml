@@ -99,13 +99,13 @@ blocks:
   text: 'Jeżeli odpowiedź na powyższe pytanie jest twierdząca proszę o udzielenie informacji: '
 - p: 19
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………
   slots:
   - {id: p19_1, span: [0, 38], type: text, label: informacja żądana w razie odpowiedzi twierdzącej, context: ▢}
 - p: 20
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ……………………………………………………………………………………………………
   slots:
   - {id: miejsce_na_wskazanie_zakresu_informacji_publiczn, span: [0, 38], type: text, hint: miejsce na wskazanie zakresu informacji publicznej

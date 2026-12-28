@@ -624,19 +624,19 @@ blocks:
   text: 'Załączniki:'
 - p: 130
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 29, end: 43, bold: true}]}
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 29, end: 43, bold: true}]}
   text: Protokół zdawczo-odbiorczy – Załącznik nr 1;
 - p: 131
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}, spans: [{start: 108, end: 123, bold: true}]}
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 108, end: 123, bold: true}]}
   text: Oświadczenie Najemcy o dobrowolnym poddaniu się egzekucji z opróżnienia lokalu w formie aktu notarialnego – Załącznik nr 2;
 - p: 132
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}, spans: [{start: 117, end: 132, bold: true}]}
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 117, end: 132, bold: true}]}
   text: "Oświadczenie Najemcy dotyczące wskazania lokalu, do którego Najemca przeniesie się \nw przypadku opróżnienia lokalu – Załącznik nr 3;"
 - p: 133
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}, spans: [{start: 187, end: 201, bold: true}]}
+  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 187, end: 201, bold: true}]}
   text: "Oświadczenie właściciela lokalu lub osoby posiadającej tytuł prawny do lokalu, o wyrażeniu zgody na zamieszkanie Najemcy i osób z nim\
     \ zamieszkujących w lokalu wskazanym \nw oświadczeniu - Załącznik nr 4."
 - {p: 134, role: spacer}

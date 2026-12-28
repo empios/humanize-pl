@@ -330,7 +330,7 @@ blocks:
     \ polegające na tworzeniu kopii bezpieczeństwa oraz czynności związane \nz odtwarzaniem z kopii bezpieczeństwa."
 - p: 63
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 122, end: 126, bold: true}]}
+  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 122, end: 126, bold: true}]}
   text: Do przetwarzania danych osobowych mogą być dopuszczone wyłącznie osoby posiadające upoważnienie, o których mowa w art. 29 RODO oraz przeszkolone
     z zakresu przepisów dotyczących ochrony danych osobowych.
 - {p: 64, role: spacer}

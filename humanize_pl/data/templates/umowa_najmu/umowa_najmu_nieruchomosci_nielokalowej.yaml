@@ -256,11 +256,11 @@ blocks:
   text: 'Wynajmujący może w każdym czasie rozwiązać niniejszą Umowę bez zachowania okresu wypowiedzenia w przypadku, gdy:'
 - p: 50
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: 'Najemca używa Nieruchomości w sposób niezgodny z przeznaczeniem; '
 - p: 51
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: Najemca zalega z zapłatą czynszu za co najmniej ……………… (okres czasu);
   slots:
   - {id: okres_czasu, span: [48, 54], type: text, hint: okres czasu}
@@ -268,11 +268,11 @@ blocks:
   - {span: [55, 68], text: okres czasu}
 - p: 52
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 6), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: Najemca oddał Nieruchomość w podnajem lub do używania osobie trzeciej bez zgody Wynajmującego;
 - p: 53
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 7), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
   text: Najemca dokonał w Nieruchomości zmian lub ulepszeń bez zgody Wynajmującego.
 - p: 54
   role: item
@@ -299,15 +299,15 @@ blocks:
 - {p: 61, role: spacer}
 - p: 62
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Wszelkie zmiany niniejszej umowy wymagają formy pisemnej pod rygorem nieważności.
 - p: 63
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: W sprawach nieuregulowanych niniejszą umową zastosowanie znajdą przepisy ustawy z dnia 23 kwietnia 1964 r. - Kodeks cywilny.
 - p: 64
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '9.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Umowę niniejszą sporządzono w dwóch jednobrzmiących egzemplarzach, po jednym dla każdej ze Stron.
 - {p: 65, role: spacer}
 - {p: 66, role: spacer}

@@ -222,11 +222,11 @@ document:
     text: § 5
   - p: 32
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
     text: Wszelkie doręczenia związane z wykonaniem niniejszej Umowy dokonywane będą na adresy stron wypisane w komparycji.
   - p: 33
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: Strony zobowiązują się pisemnie informować o wszelkich zmianach danych adresowych. W razie zaniechania tego obowiązku korespondencja wysłana
       na adres zgodnie z ust. 1 będzie traktowana jako skutecznie doręczona.
   - {p: 34, role: spacer}

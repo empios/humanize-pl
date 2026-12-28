@@ -7,7 +7,7 @@ import pytest
 from docx import Document
 
 from humanize_pl import layout_ir
-from humanize_pl.blueprint import TEMPLATE_DIR, templates
+from humanize_pl.blueprint import TEMPLATE_DIR, blueprints, templates
 
 
 def docx(*paragraphs: str) -> bytes:
@@ -1358,3 +1358,45 @@ def test_a_fee_may_be_paid_by_the_month() -> None:
     """ "2 000 zł miesięcznie zł"."""
     block = _block("umowa_uslug/umowa_o_swiadczenie_uslug_prawnych", 31)
     assert "określa się w kwocie {{p31_1}}, płatnego" in written(block)
+
+
+def test_a_website_is_bought_by_one_buyer() -> None:
+    """The template asked for two, so a sale to one always kept a blank before "oraz"."""
+    name = "umowa_sprzedazy/umowa_sprzedazy_serwisu_internetowego"
+    blocks = next(row for row in templates() if row.id == name).document["blocks"]
+    parties = [b for b in blocks if 6 <= b["p"] <= 23]
+    assert [b["text"] for b in parties if b["role"] == "party_connector"] == ["pomiędzy:", "a"]
+    assert _block(name, 23)["text"] == "zwanym w treści umowy Kupującym,"
+    assert _block(name, 25)["text"].strip() == "zwanymi łącznie w treści umowy Stronami,"
+
+
+def _misnumbered(blocks: list[dict]) -> list[tuple[int, str]]:
+    """Items that do not count on: a list opens at 1 or a, and what "…:" announces is a list
+    of its own, not the next clause."""
+    found, open_lists, before = [], [], None
+    for block in (b for b in blocks if b["text"].strip() or b["slots"]):
+        label = (block["label"] or "").strip()
+        parts = re.fullmatch(r"(\d+|[a-z])([.)]+)", label)
+        if parts is None:
+            if label.startswith("§"):
+                open_lists = []
+            before = block
+            continue
+        number = int(parts[1]) if parts[1].isdigit() else ord(parts[1]) - ord("a") + 1
+        style = (parts[1].isdigit(), parts[2])
+        at = next((i for i, (kind, _) in enumerate(open_lists) if kind == style), None)
+        following = open_lists[at][1] + 1 if at is not None else 1
+        announced = before is not None and before["text"].rstrip().endswith(":")
+        plain = before is None or not before["label"] or before["label"].startswith("§")
+        if number != (1 if announced else following) and not (plain and number == 1):
+            found.append((block["p"], label))
+        open_lists = [*open_lists[:at], (style, number)]
+        before = block
+    return found
+
+
+def test_every_list_of_the_shipped_documents_counts_from_its_beginning() -> None:
+    documents = {row.id: row.document for row in templates()}
+    documents |= {key: row.document for key, row in blueprints().items() if row.document}
+    wrong = {key: found for key, row in documents.items() if (found := _misnumbered(row["blocks"]))}
+    assert wrong == {}

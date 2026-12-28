@@ -142,13 +142,13 @@ blocks:
   - {id: p31_1, span: [13, 21], type: text, label: numer decyzji objętej zarzutami, context: Decyzji o nr ▢ zarzucam naruszenie}
 - p: 32
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………………………………………………………………………………………………………..……………………………………………………………………………………………………………..;
   slots:
   - {id: p32_1, span: [0, 108], type: text, label: przepisy prawa naruszone zaskarżoną decyzją, context: ▢}
 - p: 33
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: ………………………………………………………………………………………………………………………………………………………………………………………………………………………………..………………………………………………………
   slots:
   - {id: w_tej_czesci_odwolujacy_wskazuje_zarzuty_przeciw, span: [0, 107], type: text, hint: w tej części odwołujący wskazuje zarzuty przeciwko
@@ -198,7 +198,7 @@ blocks:
   text: 'Załączniki:'
 - p: 45
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: Decyzja Zakładu Ubezpieczeń Społecznych z dnia ………., nr ………………………………………;
   slots:
   - {id: p45_1, span: [47, 51], type: date, label: data decyzji ZUS wskazanej w załącznikach, context: Ubezpieczeń Społecznych z dnia ▢ nr}

@@ -152,32 +152,32 @@ blocks:
     Biorącego.
 - p: 33
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Wszystkie koszty wynikające z korzystania z przedmiotu użyczenia przez cały czas trwania Umowy poniesie Biorący.
 - p: 34
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: Biorący zobowiązuje się do niezwłocznego informowania Użyczającego o każdym przypadku pogorszenia stanu Przedmiotu użyczenia, jego uszkodzeniu,
     zniszczeniu lub utracie.
 - p: 35
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
   text: 'Biorący zobowiązuje się do okazania Przedmiotu użyczenia na każde wezwanie Użyczającego
 
     w terminie przez niego wyznaczonym. Użyczający może w każdym czasie przeprowadzić kontrolę stanu technicznego Przedmiotu użyczenia. '
 - p: 36
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
   text: "Użyczający nie odpowiada za naruszenie przepisów o ruchu drogowym oraz kary pieniężne nałożone na Biorącego w czasie użytkowania przez\
     \ niego pojazdu. \nW przypadku naruszenia przepisów o których mowa, Biorący zobowiązany jest do pokrycia kar pieniężnych i złożenia stosownych\
     \ zeznań lub wyjaśnień."
 - p: 37
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
   text: Biorący pokrywa koszty ubezpieczenia pojazdu (OC, AC).
 - p: 38
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}}
   text: Wszelkie szkody nieobjęte OC i AC m.in. polegające na odbiegającym od naturalnego zużyciu pojazdu lub wynikające z kradzieży (kradzież
     pojazdu z dokumentami i kluczykami) pokrywa Biorący.
 - {p: 39, role: spacer}
@@ -205,7 +205,7 @@ blocks:
 - {p: 46, role: spacer}
 - p: 47
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 83, end: 132, italic: true},
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 83, end: 132, italic: true},
       {start: 173, end: 209, italic: true}]}
   text: Niniejsza umowa zawarta zostaje na czas oznaczony, od dnia ………………… do dnia ………………… (data początku i zakończenia obowiązywania umowy) /
     nieoznaczony począwszy od dnia ……………… (data początku obowiązywania umowy).
@@ -218,7 +218,7 @@ blocks:
   - {span: [173, 208], text: data początku obowiązywania umowy}
 - p: 48
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 57, italic: true}]}
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 57, italic: true}]}
   text: (postanowienie przy umowie zawartej na czas nieoznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem ………- miesięcznego okresu
     wypowiedzenia ze skutkiem na koniec miesiąca.
   slots:
@@ -226,7 +226,7 @@ blocks:
       ▢ miesięcznego okresu}
 - p: 49
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 54, italic: true}]}
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 54, italic: true}]}
   text: '(postanowienie przy umowie zawartej na czas oznaczony) Każda ze Stron może wypowiedzieć umowę z zachowaniem ………- miesięcznego okresu
     wypowiedzenia ze skutkiem na koniec miesiąca w przypadku wystąpienia ważnych powodów uniemożliwiających dalsze wykonywanie umowy, w szczególności
     takich jak: '
@@ -257,7 +257,7 @@ blocks:
   - {span: [29, 69], text: przykładowe powody wypowiedzenia umowy}
 - p: 53
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
   text: 'Użyczający może w każdym czasie rozwiązać niniejszą umowę bez zachowania okresu wypowiedzenia w przypadku, gdy:'
 - p: 54
   role: item
@@ -269,12 +269,12 @@ blocks:
   text: Biorący oddał Przedmiot użyczenia w podnajem lub do używania osobie trzeciej bez zgody Użyczającego.
 - p: 56
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
   text: 'Biorący ma prawo rozwiązać umowę bez zachowania okresu wypowiedzenia w przypadku, gdy Przedmiot użyczenia okaże się posiadać wady lub
     usterki uniemożliwiające korzystanie z niego zgodnie z przeznaczeniem. '
 - p: 57
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
   text: Wypowiedzenie lub rozwiązanie umowy, pod rygorem nieważności, powinno być dokonane w formie pisemnej.
 - {p: 58, role: spacer}
 - p: 59

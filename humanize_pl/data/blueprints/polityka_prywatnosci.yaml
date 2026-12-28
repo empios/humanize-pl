@@ -152,7 +152,7 @@ document:
     text: 'Dane osobowe są przetwarzane przez Administratora w następujących celach:'
   - p: 11
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 29, end: 46, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 29, end: 46, italic: true}]}
     text: w celu ……………………………………………………… (określenie celu) w ramach prowadzonej przez Administratora działalności gospodarczej;
     slots:
     - {id: okreslenie_celu, span: [7, 28], type: text, hint: określenie celu}
@@ -160,7 +160,7 @@ document:
     - {span: [29, 46], text: określenie celu}
   - p: 12
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}, spans: [{start: 42, end: 55, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 42, end: 55, italic: true}]}
     text: w celu wykonania umowy ……………………………………………… (nazwa umowy)
     slots:
     - {id: nazwa_umowy, span: [23, 41], type: text, hint: 'nazwa umowy, której wykonaniu służy przetwarzanie'}
@@ -168,7 +168,7 @@ document:
     - {span: [42, 55], text: nazwa umowy}
   - p: 13
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}, spans: [{start: 306, end: 320, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 306, end: 320, italic: true}]}
     text: "Odbiorcami Pani/Pana danych osobowych mogą być podmioty świadczące na rzecz Administratora w szczególności usługi telekomunikacyjne,\
       \ informatyczne i księgowe oraz inne podmioty, które muszą zostać dopuszczone do przetwarzania Pani/Pana danych osobowych \nw celu należytego\
       \ wykonania umowy …………………………………………… (nazwa umowy)."
@@ -178,11 +178,11 @@ document:
     - {span: [306, 319], text: nazwa umowy}
   - p: 14
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
     text: Pani/Pana dane osobowe nie będą przekazywane do państwa trzeciego lub organizacji międzynarodowej.
   - p: 15
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '9.', kind: decimal, src: auto, level: 0}, spans: [{start: 69, end: 97, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}, spans: [{start: 69, end: 97, italic: true}]}
     text: Pani/Pana dane osobowe będą przetwarzane przez okres ……………………………………… (okres przetwarzania danych).
     slots:
     - {id: okres_przetwarzania_danych, span: [53, 68], type: text, hint: okres przetwarzania danych}
@@ -190,7 +190,7 @@ document:
     - {span: [69, 97], text: okres przetwarzania danych}
   - p: 16
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '10.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}
     text: 'W związku z przetwarzaniem Pani/Pana danych osobowych przysługuje Pani/Panu prawo do:'
   - p: 17
     role: item
@@ -222,7 +222,7 @@ document:
     text: wniesienia skargi do organu nadzorczego – Prezesa Urzędu Ochrony Danych Osobowych.
   - p: 24
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '11.', kind: decimal, src: auto, level: 0}, spans: [{start: 178, end: 218, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: '9.', kind: decimal, src: auto, level: 0}, spans: [{start: 178, end: 218, italic: true}]}
     text: W przypadku pozyskania danych osobowych w sposób inny niż od osoby, której dane dotyczą, źródłem pochodzenia takich danych są …………………………………………………………………
       ………………………………………………………………… (źródła pozyskania danych, np. Internet)
     slots:
@@ -232,7 +232,7 @@ document:
     - {span: [178, 218], text: 'źródła pozyskania danych, np. Internet'}
   - p: 25
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '12.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '10.', kind: decimal, src: auto, level: 0}}
     text: 'Podanie przez Panią/Pana danych osobowych:'
   - p: 26
     role: item
@@ -252,6 +252,6 @@ document:
     - {span: [221, 234], text: nazwa umowy}
   - p: 28
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '13.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '11.', kind: decimal, src: auto, level: 0}}
     text: Pani/Pana dane osobowe nie będą wykorzystywane do zautomatyzowanego podejmowania decyzji, w tym do profilowania.
   - {p: 29, role: spacer}

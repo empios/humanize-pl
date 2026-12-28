@@ -197,31 +197,31 @@ document:
     text: 'Podmiot prowadzi działalność leczniczą i udziela świadczeń zdrowotnych w zakresie:'
   - p: 43
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
     - {id: p43_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}
   - p: 44
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: 6), kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
     - {id: p44_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}
   - p: 45
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: 7), kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
     - {id: p45_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}
   - p: 46
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: 8), kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
     - {id: p46_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}
   - p: 47
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: 9), kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
     text: ………………………………
     slots:
     - {id: p47_1, span: [0, 12], type: text, label: zakres udzielanych świadczeń zdrowotnych, context: ▢}

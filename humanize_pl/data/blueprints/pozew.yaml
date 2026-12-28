@@ -157,7 +157,7 @@ document:
     - {id: p21_4, span: [243, 250], type: text, label: data wymagalności dochodzonych roszczeń, context: się wymagalne z dniem ▢ na co}
   - p: 22
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 31, end: 83, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 31, end: 83, italic: true}]}
     text: odszkodowanie za ………………………………… (należy wskazać podstawę dochodzenia odszkodowania) w wysokości …………… zł;
     slots:
     - {id: nalezy_wskazac_podstawe_dochodzenia_odszkodowani, span: [17, 30], type: text, hint: należy wskazać podstawę dochodzenia odszkodowania, label: podstawa
@@ -167,7 +167,7 @@ document:
     - {span: [31, 82], text: należy wskazać podstawę dochodzenia odszkodowania}
   - p: 23
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 59, end: 113, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 59, end: 113, italic: true}]}
     text: 'zadośćuczynienie w wysokości ………………….. zł z tytułu ………………… (należy wskazać podstawę dochodzenia zadośćuczynienia); '
     slots:
     - {id: p23_1, span: [29, 38], type: amount, label: kwota zadośćuczynienia, context: zadośćuczynienie w wysokości ▢ zł z}
@@ -177,11 +177,11 @@ document:
     - {span: [59, 113], text: należy wskazać podstawę dochodzenia zadośćuczynienia}
   - p: 24
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
     text: Zasądzenie od pozwanego na rzecz powoda zwrotu kosztów postępowania wraz z ustawowymi odsetkami za opóźnienie, według norm przepisanych;
   - p: 25
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 110, end: 179, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 110, end: 179, italic: true}]}
     text: Dopuszczenie dowodu z dokumentów wskazanych w uzasadnieniu niniejszego pozwu na okoliczność ….............……… (należy wskazać okoliczności,
       które mają wynikać z danych dokumentów);
     slots:
@@ -191,7 +191,7 @@ document:
     - {span: [110, 179], text: 'należy wskazać okoliczności, które mają wynikać z danych dokumentów'}
   - p: 26
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}, spans: [{start: 73, end: 146, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 73, end: 146, italic: true}]}
     text: Dopuszczenie dowodu z ….............……… na okoliczność ….............……… (można powołać inne dowody, np. zeznania świadków, opinie biegłych
       itd.);
     slots:
@@ -202,7 +202,7 @@ document:
     - {span: [73, 145], text: 'można powołać inne dowody, np. zeznania świadków, opinie biegłych itd.'}
   - p: 27
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}, spans: [{start: 124, end: 191, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 124, end: 191, italic: true}]}
     text: Dopuszczenie dowodu z przesłuchania stron i przesłuchanie strony powodowej/strony pozwanej na okoliczność ….............……… (należy wskazać
       okoliczności, na które powód/pozwany będą zeznawać);
     slots:
@@ -212,23 +212,23 @@ document:
     - {span: [124, 191], text: 'należy wskazać okoliczności, na które powód/pozwany będą zeznawać'}
   - p: 28
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
     text: Przeprowadzenie postępowania przygotowawczego także pod nieobecność powoda;
   - p: 29
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '9.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}}
     text: Przeprowadzenie rozprawy;
   - p: 30
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '10.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}
     text: Rozpoznanie rozprawy także pod nieobecność powoda;
   - p: 31
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '11.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '9.', kind: decimal, src: auto, level: 0}}
     text: Wydanie wyroku zaocznego w przypadku zaistnienia przesłanek przewidzianych w art. 339 Kodeksu postępowania cywilnego;
   - p: 32
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '12.', kind: decimal, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: '10.', kind: decimal, src: auto, level: 0}}
     text: Nadanie wyrokowi zaocznemu klauzuli natychmiastowej wykonalności.
   - {p: 33, role: spacer}
   - p: 34

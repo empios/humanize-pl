@@ -186,19 +186,19 @@ blocks:
 - {p: 41, role: spacer}
 - p: 42
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: Wszelkie zmiany niniejszej umowy wymagają zachowania formy pisemnej pod rygorem nieważności.
 - p: 43
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: 'Umowa została sporządzona w dwóch jednobrzmiących egzemplarzach, po jednym dla każdej ze stron. '
 - p: 44
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
   text: "W sprawach nieuregulowanych niniejszą umową będą miały zastosowanie przepisy ustawy \nz dnia 23 kwietnia 1964 r. - Kodeks cywilny."
 - p: 45
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}, spans: [{start: 132, end: 163, italic: true},
+  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 132, end: 163, italic: true},
       {start: 163, end: 176, bold: true}, {start: 176, end: 177, italic: true}, {start: 177, end: 191, bold: true}, {start: 191, end: 192, italic: true}]}
   text: 'Wszelkie spory, jakie mogą wyniknąć w związku z niniejszą umową będą rozpatrywane przez sąd powszechny właściwy ze względu na …………… (miejsce
     zamieszkania/siedzibę Zleceniodawcy/Zleceniobiorcy). '

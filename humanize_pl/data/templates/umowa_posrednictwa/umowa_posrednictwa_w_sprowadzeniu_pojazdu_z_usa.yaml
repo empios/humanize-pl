@@ -328,7 +328,7 @@ blocks:
     przekazania przedmiotu Umowy Nabywcy po wcześniejszym przepisaniu pojazdu umowy na Sprzedawcę (pośrednika) przez Nabywcę.
 - p: 77
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
   text: Umowa może ulec rozwiązaniu jedynie w przypadkach w niej określonych.
 - {p: 78, role: spacer}
 - p: 79

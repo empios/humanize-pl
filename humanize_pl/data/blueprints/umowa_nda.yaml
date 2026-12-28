@@ -184,7 +184,7 @@ document:
     text: 'Za informacje poufne traktowane będą w szczególności nieujawnione do wiadomości publicznej:'
   - p: 32
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 34, end: 93, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}, spans: [{start: 34, end: 93, italic: true}]}
     text: ……………………………………………………………………………………… (należy wymienić informacje, które będą uznawane za poufne)
     slots:
     - {id: nalezy_wymienic_informacje_ktore_beda_uznawane_z, span: [0, 33], type: content, hint: 'należy wymienić informacje, które będą uznawane za
@@ -193,7 +193,7 @@ document:
     - {span: [34, 93], text: 'należy wymienić informacje, które będą uznawane za poufne'}
   - p: 33
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 44, end: 52, bold: true}, {start: 111,
+    layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 44, end: 52, bold: true}, {start: 111,
           end: 189, italic: true}]}
     text: 'Za naruszenie tajemnicy lub poufności przez Stronę B uważać się będzie w szczególności ……………………………………………………... (wskazanie czynności uznawanych
       za naruszenie obowiązku zachowania poufności) '
@@ -204,13 +204,13 @@ document:
     - {span: [111, 188], text: wskazanie czynności uznawanych za naruszenie obowiązku zachowania poufności}
   - p: 34
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 45, end: 53, bold: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 45, end: 53, bold: true}]}
     text: Dla uniknięcia wątpliwości informacje poufne Strony A stanowią wszelkie informacje poufne, wymienione w ust. 2, bez względu na sposób
       ich utrwalenia, a w tym w szczególności utrwalone na dokumentach, nośnikach elektronicznych i innych nośnikach pozwalających na ich zapis
       lub upublicznienie.
   - p: 35
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}, spans: [{start: 100, end: 193, italic: true}]}
+    layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 100, end: 193, italic: true}]}
     text: 'Obowiązek zachowania poufności nie dotyczy tych informacji, które: …………………………………………………………………………………. (należy wymienić informacje, które
       nie zostaną uznane za poufne, np. ujawnienie z mocy prawa)'
     slots:

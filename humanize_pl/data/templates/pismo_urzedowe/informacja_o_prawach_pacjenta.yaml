@@ -67,66 +67,66 @@ blocks:
   text: 'Panu/-i przysługują prawa:'
 - p: 13
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: uzyskania potwierdzenia, czy przetwarzamy Pana/-i dane osobowe, a jeżeli ma to miejsce, do uzyskania dostępu do tych danych, po weryfikacji
     tożsamości;
 - p: 14
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: dostępu do swoich danych oraz otrzymania ich kopii, po weryfikacji tożsamości;
 - p: 15
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: do nieodpłatnej pierwszej kopii przetwarzanych danych, wydanie kolejnych kopii jest odpłatne;
 - p: 16
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 6), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
   text: do informacji o przedłużeniu ponad jeden miesiąc terminu na rozpatrzenie żądania osoby;
 - p: 17
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 7), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
   text: do informacji o tym, że obiekt jest monitorowany i odbywa się monitoring wizyjny oraz dźwiękowy, jak również przy wejściu na teren jednostki
     znajduje się tabliczka informująca o monitoringu wizyjnym;
 - p: 18
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 8), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 6), kind: decimal, src: auto, level: 0}}
   text: do informacji o planowanej zmianie celu przetwarzania danych, przy innym celu niż udzielanie świadczeń leczniczych;
 - p: 19
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 9), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 7), kind: decimal, src: auto, level: 0}}
   text: do sprostowania (poprawienia) swoich danych;
 - p: 20
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 10), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 8), kind: decimal, src: auto, level: 0}}
   text: do bycia zapomnianym - nie znajduje tutaj zastosowania wobec danych osobowych przetwarzanych na podstawie art. 9 ust. 2 lit. h RODO, w szczególności
     wobec przetwarzania danych w ramach dokumentacji medycznej przez cały wymagany okres archiwizacji zgodny z art. 29 ust. 1 ustawy o prawach
     pacjenta w zw. z art. 17 ust. 3 lit. b RODO;
 - p: 21
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 11), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 9), kind: decimal, src: auto, level: 0}}
   text: do bycia zapomnianym - w przypadku, gdy dane przetwarzane są na podstawie zgody pacjenta (udzielonej w innym celu niż udzielanie świadczeń
     leczniczych), może Pan/i zrealizować prawo do bycia zapomnianym, w zakresie celu określonego w tej zgodzie;
 - p: 22
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 12), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 10), kind: decimal, src: auto, level: 0}}
   text: do ograniczenia przetwarzania danych - nie ma zastosowania w odniesieniu do Pana/-i danych osobowych przetwarzanych w celach udzielania
     świadczeń medycznych, w szczególności w ramach dokumentacji medycznej, możemy przetwarzać dane w dotychczasowym zakresie, albowiem mogłoby
     to istotnie utrudnić realizację tego celu;
 - p: 23
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 13), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 11), kind: decimal, src: auto, level: 0}}
   text: do cofnięcia zgody na przetwarzanie danych osobowych - w każdej chwili może Pan/i cofnąć zgodę na przetwarzanie danych osobowych w celach
     marketingowych, edukacyjnych, naukowych, reklamowych - o ile takiej zgody Pan/i udzielił/-a nam pisemnie; cofnięcie zgody nie będzie wpływać
     na zgodność z prawem przetwarzania, którego dokonaliśmy na podstawie Pana/-i zgody przed jej wycofaniem;
 - p: 24
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 14), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 12), kind: decimal, src: auto, level: 0}}
   text: 'do udostępnienia dokumentacji medycznej na zasadach określonych w art. 26 i 27 ustawy
 
     z 6 listopada 2008 r. o prawach pacjenta i Rzeczniku Praw Pacjenta;'
 - p: 25
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 15), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 13), kind: decimal, src: auto, level: 0}}
   text: do wniesienia skargi do organu nadzorczego - jeżeli Pan/i uważa, że przetwarzamy dane osobowe niezgodnie z prawem, może Pan/i złożyć skargę
     do Prezesa Urzędu Ochrony Danych Osobowych.
 - p: 26

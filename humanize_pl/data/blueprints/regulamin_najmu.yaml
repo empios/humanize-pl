@@ -118,26 +118,26 @@ document:
     text: 'Do obowiązków Najemcy należy w szczególności: '
   - p: 25
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: a), kind: lowerLetter, src: auto, level: 0}}
     text: utrzymywanie lokalu w stanie, w jakim lokal został mu przekazany, w tym do jego posprzątania;
   - p: 26
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: b), kind: lowerLetter, src: auto, level: 0}}
     text: przestrzeganie ciszy nocnej, w godzinach ……………;
     slots:
     - {id: p26_1, span: [41, 46], type: text, label: godziny obowiązywania ciszy nocnej, context: ciszy nocnej w godzinach ▢}
   - p: 27
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: e), kind: lowerLetter, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: c), kind: lowerLetter, src: auto, level: 0}}
     text: natychmiastowe poinformowania Wynajmującego o ewentualnych uszkodzeniach i brakach zastanych w lokalu;
   - p: 28
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: f), kind: lowerLetter, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: d), kind: lowerLetter, src: auto, level: 0}}
     text: Najemca nie ma prawa bez wcześniejszej zgody Wynajmującego dokonywać jakichkolwiek napraw lub czynić jakichkolwiek nakładów lub zmian
       w lokalu;
   - p: 29
     role: item
-    layout: {align: justify, size: 10.0, marker: {text: g), kind: lowerLetter, src: auto, level: 0}}
+    layout: {align: justify, size: 10.0, marker: {text: e), kind: lowerLetter, src: auto, level: 0}}
     text: 'korzystanie z lokalu w liczbie osób uzgodnionych z Wynajmującym. '
   - {p: 30, role: spacer}
   - p: 31

@@ -271,12 +271,12 @@ blocks:
     dnia zawarcia niniejszej Umowy, Strony zgodnie postanawiają, iż:  '
 - p: 61
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 4), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: niezwłocznie po uzyskaniu informacji, że przeciwko Kupującemu skierowane zostało roszczenie osoby trzeciej, ale nie później jednak niż
     w ciągu 5 dni roboczych – Kupujący zawiadomi Sprzedawcę o tym fakcie w formie co najmniej dokumentowej oraz
 - p: 62
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: 5), kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: Strony będą współpracować ze sobą w dobrej wierze w celu umożliwienia sobie nawzajem skutecznej obrony przed roszczeniem osoby trzeciej.
 - {p: 63, role: spacer}
 - p: 64
@@ -312,19 +312,19 @@ blocks:
   text: 'Powyższy obowiązek nie dotyczy informacji:'
 - p: 72
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 1), kind: decimal, src: auto, level: 0}}
   text: które są lub stają się publicznie znane lub dostępne w sposób inny niż w wyniku naruszenia zobowiązania do zachowania poufności;
 - p: 73
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 2), kind: decimal, src: auto, level: 0}}
   text: na których ujawnienie Strona otrzymała pisemną zgodę drugiej strony pod rygorem nieważności.
 - p: 74
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: 3), kind: decimal, src: auto, level: 0}}
   text: muszą być ujawnione z mocy prawa.
 - p: 75
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '7.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
   text: 'W przypadku naruszenia przez którąkolwiek ze Stron obowiązku zachowania poufności określonego w niniejszej umowie, drugiej Stronie należy
     się kara umowna w wysokości ……………………. zł (słownie: ……………… złotych) za każde naruszenie. '
   slots:
@@ -332,7 +332,7 @@ blocks:
   - {id: p75_2, span: [189, 195], type: amount, context: w wysokości zł słownie ▢ złotych za}
 - p: 76
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '8.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}}
   text: Strony zastrzegają możliwość dochodzenia odszkodowania przewyższającego wysokość kary umownej.
 - {p: 77, role: spacer}
 - p: 78

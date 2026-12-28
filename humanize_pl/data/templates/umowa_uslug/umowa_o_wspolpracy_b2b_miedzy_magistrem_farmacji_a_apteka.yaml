@@ -135,7 +135,7 @@ blocks:
   - {id: p29_1, span: [0, 22], type: text, label: usługa farmaceutyczna świadczona przez Usługodawcę, context: ▢}
 - p: 30
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 12, bold: true}, {start: 78,
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 0, end: 12, bold: true}, {start: 78,
         end: 91, bold: true}]}
   text: Usługodawca zobowiązuje się do wykonywania czynności określonych w umowie dla Usługobiorcy w lokalu Apteki usytuowanym przy ul. ………………
     w …………………… .

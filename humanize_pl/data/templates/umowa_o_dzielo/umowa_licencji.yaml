@@ -145,7 +145,7 @@ blocks:
 - {p: 35, role: spacer}
 - p: 36
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}}
   text: 'Licencjodawca udziela Licencjobiorcy prawa do korzystania z autorskich praw majątkowych do Utworu, w zakresie następujących pól eksploatacji: '
 - p: 37
   role: item
@@ -182,12 +182,12 @@ blocks:
   hint_kind: instruction
 - p: 41
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}, spans: [{start: 14, end: 34, bold: true}]}
+  layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}, spans: [{start: 14, end: 34, bold: true}]}
   text: 'Licencja jest niewyłączna/wyłączna i uprawnia do korzystania z Utworu przez Licencjobiorcę bez ograniczeń terytorialnych. '
   choices: [[14, 25], [26, 34]]
 - p: 42
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '5.', kind: decimal, src: auto, level: 0}, spans: [{start: 59, end: 68, bold: true}, {start: 101,
+  layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}, spans: [{start: 59, end: 68, bold: true}, {start: 101,
         end: 113, bold: true}]}
   text: Licencja na korzystanie z Utworu zostaje udzielona na czas oznaczony od dnia ………………… do dnia …………………/nieoznaczony.
   slots:
@@ -196,7 +196,7 @@ blocks:
   choices: [[59, 100], [101, 113]]
 - p: 43
   role: item
-  layout: {align: justify, size: 10.0, marker: {text: '6.', kind: decimal, src: auto, level: 0}}
+  layout: {align: justify, size: 10.0, marker: {text: '4.', kind: decimal, src: auto, level: 0}}
   text: Licencjobiorca nie ma prawa ingerowania w treść Utworu, oraz nie ma prawa do tworzenia utworów zależnych.
 - {p: 44, role: spacer}
 - p: 45

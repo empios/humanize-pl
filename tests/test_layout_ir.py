@@ -1315,3 +1315,42 @@ def test_an_optional_continuation_makes_its_whole_field_optional() -> None:
         "………………………………": True,
         "…………………": False,
     }
+
+
+def test_the_request_for_another_day_of_a_hearing_suits_the_police_too() -> None:
+    """The witness was written down as the plaintiff and the police as "Sąd Komenda Miejska"."""
+    name = "wniosek_procesowy/wniosek_o_zmiane_terminu_przesluchania"
+    assert written(_block(name, 5)) == "{{p5_1}}"
+    assert written(_block(name, 6)) == "{{adres_sadu_lub_organu}}"
+    assert written(_block(name, 7)) == "{{p7_1}}"
+    assert (_block(name, 9)["text"], _block(name, 15)["text"]) == (
+        "Świadek:", "Strony postępowania:"
+    )
+    assert "osobistego stawiennictwa w dniu {{p28_1}} r., celem" in written(_block(name, 28))
+    row = next(row for row in templates() if row.id == name)
+    labels = {s["id"]: s["label"] or s["hint"] for b in row.document["blocks"] for s in b["slots"]}
+    assert labels["p5_1"] == "sąd lub organ prowadzący przesłuchanie"
+    assert labels["imie_nazwisko"] == "Świadek"
+    assert not any("Powód" in label or "Pozwany" in label for label in labels.values())
+
+
+def test_the_contract_for_a_likeness_is_not_only_for_a_school() -> None:
+    name = "zgoda_rodo/umowa_na_rozpowszechnianie_wizerunku"
+    assert written(_block(name, 3)) == "zawarta w dniu {{data_zawarcia_umowy}} r. pomiędzy:"
+    clause = written(_block(name, 21))
+    assert clause.endswith("w następującym celu: {{cel_wykorzystania_zdjec}}.")
+    assert "szkoły" not in clause
+
+
+def test_the_day_the_price_is_paid_has_a_blank() -> None:
+    for name, number in (("serwisu_internetowego", 53), ("przedsiebiorstwa_praktyki_lekarskiej", 43)):
+        block = _block(f"umowa_sprzedazy/umowa_sprzedazy_{name}", number)
+        assert written(block).startswith(
+            "Zapłata ceny nastąpi w następującym terminie: {{termin_zaplaty_ceny}}, na rachunek"
+        )
+
+
+def test_a_fee_may_be_paid_by_the_month() -> None:
+    """ "2 000 zł miesięcznie zł"."""
+    block = _block("umowa_uslug/umowa_o_swiadczenie_uslug_prawnych", 31)
+    assert "określa się w kwocie {{p31_1}}, płatnego" in written(block)

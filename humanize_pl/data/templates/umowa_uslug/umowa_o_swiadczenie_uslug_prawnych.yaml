@@ -122,11 +122,11 @@ blocks:
 - p: 31
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
-  text: Wysokość wynagrodzenia określa się w kwocie ………... zł, płatnego w terminie ….. dni od wykonania czynności stanowiących przedmiot umowy.
+  text: Wysokość wynagrodzenia określa się w kwocie ………..., płatnego w terminie ….. dni od wykonania czynności stanowiących przedmiot umowy.
   slots:
-  - {id: p31_1, span: [44, 50], type: text, label: wynagrodzenie Kancelarii, context: określa się w kwocie ▢ zł płatnego}
-  - {id: p31_2, span: [75, 78], type: text, label: liczba dni na płatność wynagrodzenia od wykonania czynności, context: zł płatnego w terminie
-      ▢ dni od}
+  - {id: p31_1, span: [44, 50], type: text, label: kwota wynagrodzenia Kancelarii, context: określa się w kwocie ▢ płatnego}
+  - {id: p31_2, span: [72, 75], type: text, label: liczba dni na płatność wynagrodzenia od wykonania czynności, context: płatnego w terminie ▢
+      dni od}
 - p: 32
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

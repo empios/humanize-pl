@@ -20,47 +20,47 @@ blocks:
 - {p: 4, role: spacer}
 - p: 5
   role: body
-  layout: {indent: {left: 4820}, size: 10.0}
-  text: Sąd …………………………
+  layout: {indent: {left: 4820}, size: 10.0, spans: [{start: 11, end: 51, italic: true}]}
+  text: ………………………… (sąd lub organ prowadzący przesłuchanie)
   slots:
-  - {id: p5_1, span: [4, 14], type: text, label: rodzaj sądu, context: Sąd ▢}
+  - {id: p5_1, span: [0, 10], type: text, hint: sąd lub organ prowadzący przesłuchanie}
+  inline_hints:
+  - {span: [11, 51], text: sąd lub organ prowadzący przesłuchanie}
 - p: 6
   role: body
-  layout: {indent: {left: 4820}, size: 10.0, spans: [{start: 13, end: 26, italic: true}]}
-  text: w ………………………… (miejscowość)
+  layout: {indent: {left: 4820}, size: 10.0}
+  text: …………………………
   slots:
-  - {id: miejscowosc_2, span: [2, 12], type: place, hint: miejscowość siedziby sądu}
-  inline_hints:
-  - {span: [13, 26], text: miejscowość}
+  - {id: adres_sadu_lub_organu, span: [0, 10], type: address, label: adres sądu lub organu}
 - p: 7
   role: body
   layout: {indent: {left: 4820}, size: 10.0}
-  text: Wydział ………………………….
+  text: …………………………
   slots:
-  - {id: p7_1, span: [8, 19], type: text, label: numer i nazwa wydziału sądu, context: Wydział ▢}
+  - {id: p7_1, span: [0, 10], type: text, label: wydział sądu lub komórka organu, context: ▢}
 - {p: 8, role: spacer}
 - p: 9
   role: field_header
   layout: {indent: {left: 4820}, size: 10.0}
-  text: 'Powód:'
+  text: 'Świadek:'
 - p: 10
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}
   text: …………………………..………
   slots:
-  - {id: powod, span: [0, 15], type: text, label: Powód}
+  - {id: swiadek, span: [0, 15], type: text, label: Świadek}
 - p: 11
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}
   text: …………………………………..
   slots:
-  - {id: powod_2, span: [0, 15], type: text, label: Powód}
+  - {id: swiadek_2, span: [0, 15], type: text, label: Świadek}
 - p: 12
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}
   text: …………………………………..
   slots:
-  - {id: imie_nazwisko, span: [0, 15], type: person, hint: 'Imię, nazwisko', label: Powód}
+  - {id: imie_nazwisko, span: [0, 15], type: person, hint: 'Imię, nazwisko', label: Świadek}
 - p: 13
   role: hint
   layout: {indent: {left: 4820}, size: 10.0, italic: true}
@@ -71,29 +71,29 @@ blocks:
 - p: 15
   role: field_header
   layout: {indent: {left: 4820}, size: 10.0}
-  text: 'Pozwany:'
+  text: 'Strony postępowania:'
 - p: 16
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}
   text: …………………………..………
   slots:
-  - {id: pozwany, span: [0, 15], type: text, label: Pozwany}
+  - {id: strony, span: [0, 15], type: text, label: Strony postępowania}
 - p: 17
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}
   text: …………………………………..
   slots:
-  - {id: pozwany_2, span: [0, 15], type: text, label: Pozwany}
+  - {id: strony_2, span: [0, 15], type: text, label: Strony postępowania}
 - p: 18
   role: blank_line
   layout: {indent: {left: 4820}, size: 10.0}
   text: …………………………………..
   slots:
-  - {id: imie_nazwisko_2, span: [0, 15], type: person, hint: 'Imię, nazwisko', label: Pozwany}
+  - {id: strony_postepowania, span: [0, 15], type: text, hint: 'imiona i nazwiska, jeżeli są znane', label: Strony postępowania}
 - p: 19
   role: hint
   layout: {indent: {left: 4820}, size: 10.0, italic: true}
-  text: (Imię, nazwisko)
+  text: (imiona i nazwiska, jeżeli są znane)
   hint_for: 18
   hint_kind: label
 - {p: 20, role: spacer}
@@ -118,11 +118,10 @@ blocks:
 - p: 28
   role: body
   layout: {align: justify, indent: {first: 708}, size: 10.0}
-  text: 'Niniejszym działając w imieniu własnym, w związku z odebraniem wezwania do osobistego stawiennictwa na rozprawie, która została wyznaczona
-    na dzień _________ r., celem przesłuchania mojej osoby w charakterze świadka, zwracam się z uprzejmym wnioskiem o zmianę wskazanego terminu
-    przesłuchania. '
+  text: 'Niniejszym działając w imieniu własnym, w związku z odebraniem wezwania do osobistego stawiennictwa w dniu _________ r., celem przesłuchania
+    mojej osoby w charakterze świadka, zwracam się z uprzejmym wnioskiem o zmianę wskazanego terminu przesłuchania. '
   slots:
-  - {id: p28_1, span: [148, 157], type: date, label: data wyznaczonej rozprawy, context: została wyznaczona na dzień ▢ r. celem}
+  - {id: p28_1, span: [107, 116], type: date, label: data wyznaczonego przesłuchania, context: osobistego stawiennictwa w dniu ▢ r. celem}
 - {p: 29, role: spacer}
 - p: 30
   role: body

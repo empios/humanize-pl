@@ -19,9 +19,9 @@ sections:
   - '\(miejscowość\W+(?:i\s+)?data'
   - 'zawart\w*\s+(?:w\s+dniu|dnia)\b'
 - id: sad
-  label_pl: oznaczenie sądu
+  label_pl: oznaczenie sądu lub organu
   severity: required
-  matches: [sąd, wydział]
+  matches: [sąd, wydział, komend, komisaria, prokuratur]
 - id: strony
   label_pl: oznaczenie stron lub wnioskodawcy
   severity: required

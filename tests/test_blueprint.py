@@ -736,3 +736,12 @@ def test_loader_reads_line_patterns_and_rejects_a_broken_one(tmp_path) -> None:
     payload["sections"][0]["patterns"] = ["(unclosed"]
     with pytest.raises(BlueprintError, match="patterns"):
         _load(_write(tmp_path, payload))
+
+
+def test_a_request_to_the_police_names_its_addressee() -> None:
+    text = (
+        "Toruń, dnia 2 stycznia 2027 r.\n\nKomenda Miejska Policji w Toruniu\nul. Grudziądzka 17\n\n"
+        "Imię i nazwisko: Jan Testowy\nSygnatura akt: RSD 12/26\n\nWNIOSEK O ZMIANĘ TERMINU PRZESŁUCHANIA\n\n"
+        "Składam wniosek o zmianę terminu przesłuchania.\nWniosek motywuję pobytem w szpitalu.\n\n(podpis)"
+    )
+    assert check_category(text, "wniosek_procesowy").missing_required == []

@@ -198,12 +198,13 @@ blocks:
 - p: 43
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '2.', kind: decimal, src: auto, level: 0}}
-  text: Zapłata ceny nastąpi w dniu podpisania niniejszej Umowy na rachunek bankowy Sprzedawcy prowadzony w banku ………………………… o numerze ………………………………….
-    .
+  text: 'Zapłata ceny nastąpi w następującym terminie: …………………………, na rachunek bankowy Sprzedawcy prowadzony w banku ………………………… o numerze ………………………………….
+    .'
   slots:
-  - {id: p43_1, span: [106, 116], type: text, label: nazwa banku prowadzącego rachunek Sprzedawcy, context: Sprzedawcy prowadzony w banku ▢ o
+  - {id: termin_zaplaty_ceny, span: [46, 56], type: text, label: termin zapłaty ceny}
+  - {id: p43_1, span: [108, 118], type: text, label: nazwa banku prowadzącego rachunek Sprzedawcy, context: Sprzedawcy prowadzony w banku ▢ o
       numerze}
-  - {id: p43_2, span: [127, 142], type: text, label: numer rachunku bankowego Sprzedawcy, context: w banku o numerze ▢}
+  - {id: p43_2, span: [129, 144], type: text, label: numer rachunku bankowego Sprzedawcy, context: w banku o numerze ▢}
 - p: 44
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '3.', kind: decimal, src: auto, level: 0}}

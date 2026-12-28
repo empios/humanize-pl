@@ -13,12 +13,9 @@ blocks:
 - p: 3
   role: body
   layout: {align: justify, size: 10.0}
-  text: 'zawarta w dniu ……./……./………. r. pomiędzy:'
+  text: 'zawarta w dniu ………………………… r. pomiędzy:'
   slots:
-  - {id: p3_1, span: [15, 18], type: date, label: dzień zawarcia umowy, context: zawarta w dniu ▢ r. pomiędzy}
-  - {id: p3_2, span: [19, 22], type: date, label: miesiąc zawarcia umowy, context: zawarta w dniu ▢ r. pomiędzy}
-  - {id: p3_3, span: [23, 27], type: date, label: rok zawarcia umowy, context: zawarta w dniu ▢ r. pomiędzy}
-  alternatives: 3
+  - {id: data_zawarcia_umowy, span: [15, 25], type: date, label: data zawarcia umowy}
 - {p: 4, role: spacer}
 - p: 5
   role: blank_line
@@ -84,18 +81,17 @@ blocks:
 - p: 21
   role: item
   layout: {align: justify, size: 10.0, marker: {text: '1.', kind: decimal, src: auto, level: 0}, spans: [{start: 184, end: 216, italic: true},
-      {start: 243, end: 266, italic: true}, {start: 301, end: 316, italic: true}]}
-  text: Na mocy niniejszej umowy, Udostępniający wyraża zgodę na rozpowszechnienie swojego wizerunku (dalej jako „Zgoda”) utrwalonego w trakcie
-    sesji zdjęciowej mającej miejsce w ………………………... (miejscowość, opcjonalnie adres) w dniu/dniach ……………………….. (data sesji zdjęciowej) w celu
-    promocji szkoły ………………………… (nazwa szkoły), której właścicielem jest Korzystający.
+      {start: 243, end: 266, italic: true}]}
+  text: 'Na mocy niniejszej umowy, Udostępniający wyraża zgodę na rozpowszechnienie swojego wizerunku (dalej jako „Zgoda”) utrwalonego w trakcie
+    sesji zdjęciowej mającej miejsce w ………………………... (miejscowość, opcjonalnie adres) w dniu/dniach ……………………….. (data sesji zdjęciowej) w następującym
+    celu: __________.'
   slots:
   - {id: miejscowosc_opcjonalnie_adres, span: [171, 183], type: address, hint: 'miejscowość, opcjonalnie adres'}
   - {id: data_sesji_zdjeciowej, span: [231, 242], type: date, hint: data sesji zdjęciowej}
-  - {id: nazwa_szkoly, span: [290, 300], type: text, hint: nazwa szkoły}
+  - {id: cel_wykorzystania_zdjec, span: [288, 298], type: text, label: cel wykorzystania zdjęć}
   inline_hints:
   - {span: [184, 216], text: 'miejscowość, opcjonalnie adres'}
   - {span: [243, 266], text: data sesji zdjęciowej}
-  - {span: [301, 315], text: nazwa szkoły}
   optional: true
   condition: miejscowość, opcjonalnie adres
 - p: 22

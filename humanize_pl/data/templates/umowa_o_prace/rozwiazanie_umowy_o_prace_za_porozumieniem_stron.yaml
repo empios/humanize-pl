@@ -80,23 +80,25 @@ blocks:
 - p: 15
   role: body
   layout: {align: justify, size: 10.0, spans: [{start: 67, end: 98, italic: true}, {start: 110, end: 153, italic: true}, {start: 174, end: 199,
-        italic: true}, {start: 216, end: 244, italic: true}, {start: 333, end: 363, italic: true}, {start: 418, end: 453, italic: true}]}
+        italic: true}, {start: 216, end: 244, italic: true}, {start: 333, end: 363, italic: true}, {start: 428, end: 463, italic: true}]}
   text: Strony zgodnie ustalają, że umowa o pracę zawarta w dniu ………………….. (data podpisania umowy o pracę) w …………………. (miejscowość gdzie została
     podpisana umowa) pomiędzy ………………………. (pełna nazwa pracodawcy), a …………………………….. (imię i nazwisko pracownika) - dalej jako Umowa, ulega rozwiązaniu
-    na mocy porozumienia stron po upływie …………………………. (długość okresu wypowiedzenia) okresu wypowiedzenia. Umowa ulega rozwiązaniu z dniem (data
-    upływu okresu wypowiedzenia).
+    na mocy porozumienia stron po upływie …………………………. (długość okresu wypowiedzenia) okresu wypowiedzenia. Umowa ulega rozwiązaniu z dniem …………………..
+    (data upływu okresu wypowiedzenia).
   slots:
   - {id: data_podpisania_umowy_o_prace, span: [57, 66], type: date, hint: data podpisania umowy o pracę}
   - {id: miejscowosc_gdzie_zostala_podpisana_umowa, span: [101, 109], type: place, hint: miejscowość gdzie została podpisana umowa}
   - {id: pelna_nazwa_pracodawcy, span: [163, 173], type: text, hint: pełna nazwa pracodawcy}
   - {id: imie_i_nazwisko_pracownika_2, span: [202, 215], type: person, hint: imię i nazwisko pracownika}
   - {id: dlugosc_okresu_wypowiedzenia, span: [321, 332], type: text, hint: długość okresu wypowiedzenia}
+  - {id: data_uplywu_okresu_wypowiedzenia, span: [418, 427], type: date, hint: data upływu okresu wypowiedzenia}
   inline_hints:
   - {span: [67, 98], text: data podpisania umowy o pracę}
   - {span: [110, 153], text: miejscowość gdzie została podpisana umowa}
   - {span: [174, 198], text: pełna nazwa pracodawcy}
   - {span: [216, 244], text: imię i nazwisko pracownika}
   - {span: [333, 363], text: długość okresu wypowiedzenia}
+  - {span: [428, 462], text: data upływu okresu wypowiedzenia}
 - {p: 16, role: spacer}
 - p: 17
   role: clause_heading

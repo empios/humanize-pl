@@ -409,6 +409,19 @@ def test_no_template_leaves_two_spaces_beside_a_blank_or_a_caption() -> None:
                 )
 
 
+def test_no_template_names_a_day_it_leaves_no_blank_for() -> None:
+    """The agreement ended the employment "z dniem (data upływu okresu wypowiedzenia)": the
+    day the parties had agreed on had nowhere to go."""
+    for row in templates():
+        for b in row.document["blocks"]:
+            for m in re.finditer(r"\((?:data|dzień|termin)\b", b["text"]):
+                ends = [s["end"] for s in b["slots"] if s["end"] <= m.start()]
+                between = b["text"][max(ends, default=0) : m.start()].replace(" r. ", "")
+                assert ends and not re.search(r"\w", between), (
+                    f"{row.id} p{b['p']}: {b['text'][m.start() :][:60]!r}"
+                )
+
+
 def test_no_template_prints_a_year_beside_a_blank_for_the_day() -> None:
     """A day written into "…… 2025 r." read "5 stycznia 2027 r. 2025 r."."""
     for row in templates():

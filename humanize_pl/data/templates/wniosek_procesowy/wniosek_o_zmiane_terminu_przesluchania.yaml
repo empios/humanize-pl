@@ -126,10 +126,10 @@ blocks:
 - p: 30
   role: body
   layout: {align: justify, size: 10.0}
-  text: 'Powyższy wniosek motywuję faktem, iż we wskazanym dniu będę przebywać _______________. '
+  text: 'Powyższy wniosek motywuję faktem, iż we wskazanym dniu nie mogę się stawić z następującego powodu: _______________. '
   slots:
-  - {id: p30_1, span: [70, 85], type: text, hint: dalej należy szczegółowo opisać powód przez który Klient nie może się stawić w terminie na przesłuchanie.,
-    label: powód niemożności stawienia się na przesłuchanie, context: wskazanym dniu będę przebywać ▢}
+  - {id: p30_1, span: [99, 114], type: text, hint: dalej należy szczegółowo opisać powód przez który Klient nie może się stawić w terminie na
+      przesłuchanie., label: powód niemożności stawienia się na przesłuchanie, context: nie mogę się stawić z następującego powodu ▢}
 - p: 31
   role: hint
   layout: {align: justify, size: 10.0, italic: true}

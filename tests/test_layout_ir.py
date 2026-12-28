@@ -1327,6 +1327,10 @@ def test_the_request_for_another_day_of_a_hearing_suits_the_police_too() -> None
         "Świadek:", "Strony postępowania:"
     )
     assert "osobistego stawiennictwa w dniu {{p28_1}} r., celem" in written(_block(name, 28))
+    # an operation is no place to be in: "będę przebywać mam operację"
+    assert written(_block(name, 30)).strip().endswith(
+        "we wskazanym dniu nie mogę się stawić z następującego powodu: {{p30_1}}."
+    )
     row = next(row for row in templates() if row.id == name)
     labels = {s["id"]: s["label"] or s["hint"] for b in row.document["blocks"] for s in b["slots"]}
     assert labels["p5_1"] == "sąd lub organ prowadzący przesłuchanie"
